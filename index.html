@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>বইঘর - বাংলার সেরা ডিজিটাল লাইব্রেরি | Dev: Nabiul Hasan</title>
+    <meta name="description" content="বইঘর - ফ্রি ডিজিটাল লাইব্রেরি। লক্ষ লক্ষ বই বিনামূল্যে পড়ুন। Developer: Nabiul Hasan">
+    <meta name="author" content="Nabiul Hasan">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --primary-dark: #7c3aed;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --gold: #fbbf24;
+            --green: #10b981;
+            --orange: #f97316;
+            --bg-dark: #0a0a14;
+            --bg-card: rgba(255,255,255,0.04);
+            --bg-card-hover: rgba(255,255,255,0.08);
+            --text: #ffffff;
+            --text-dim: rgba(255,255,255,0.65);
+            --glass: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.12);
+            --glow: rgba(139, 92, 246, 0.5);
+        }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .bg-animation {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+            background: 
+                radial-gradient(ellipse at 10% 10%, rgba(139, 92, 246, 0.2) 0%, transparent 40%),
+                radial-gradient(ellipse at 90% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 90%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+            animation: bgPulse 15s ease-in-out infinite;
+        }
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+            overflow: hidden; pointer-events: none;
+        }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: var(--primary); border-radius: 50%;
+            animation: float 20s infinite;
+            opacity: 0.3;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        header {
+            background: rgba(10, 10, 20, 0.95); backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .header-content {
+            max-width: 1400px; margin: 0 auto; padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 22px; box-shadow: 0 8px 25px var(--glow);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        @keyframes logoGlow {
+            0%, 100% { box-shadow: 0 8px 25px var(--glow); }
+            50% { box-shadow: 0 8px 40px var(--glow), 0 0 60px rgba(139, 92, 246, 0.3); }
+        }
+        .logo h1 {
+            font-size: 24px; font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-tagline { font-size: 9px; color: var(--text-dim); font-weight: 400; }
+        .logo-dev { 
+            font-size: 8px; color: var(--gold); font-weight: 600; margin-top: 2px;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .logo-dev i { font-size: 7px; }
+        
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .header-btn {
+            display: flex; align-items: center; gap: 6px; padding: 10px 16px;
+            background: var(--glass); border: 1px solid var(--border); border-radius: 50px;
+            font-size: 11px; color: var(--text-dim); cursor: pointer; transition: all 0.3s;
+            font-family: inherit; position: relative; overflow: hidden;
+        }
+        .header-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        .header-btn:hover::before { left: 100%; }
+        .header-btn:hover { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: white; border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px var(--glow);
+        }
+        .header-btn i { font-size: 13px; }
+        .header-btn .badge {
+            position: absolute; top: -5px; right: -5px;
+            background: var(--secondary); color: white;
+            font-size: 9px; font-weight: 700; padding: 2px 6px;
+            border-radius: 10px; min-width: 18px; text-align: center;
+        }
+
+        /* Mission Banner */
+        .mission-banner {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.05));
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 10px 15px; text-align: center;
+        }
+        .mission-content {
+            max-width: 600px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            flex-wrap: wrap;
+        }
+        .mission-quote {
+            font-size: 11px; color: rgba(255,255,255,0.7); 
+            font-style: italic; letter-spacing: 0.3px;
+            line-height: 1.5;
+        }
+        .mission-quote .em { 
+            color: var(--gold); font-weight: 600; font-style: normal;
+        }
+        .mission-dot {
+            width: 3px; height: 3px; background: var(--primary);
+            border-radius: 50%; opacity: 0.6;
+        }
+        .mission-author {
+            font-size: 10px; color: var(--primary-light); font-weight: 600;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .mission-author i { font-size: 8px; color: var(--secondary); }
+
+        .hero { padding: 40px 20px 25px; text-align: center; }
+        .hero h2 {
+            font-size: 32px; font-weight: 900; margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 10%, var(--primary-light) 40%, var(--secondary) 70%, var(--accent) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: textShine 3s ease-in-out infinite;
+        }
+        @keyframes textShine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        .hero p { color: var(--text-dim); font-size: 14px; margin-bottom: 25px; }
+        
+        .search-container { max-width: 550px; margin: 0 auto; }
+        .search-box {
+            display: flex; background: rgba(255,255,255,0.07);
+            border: 2px solid var(--border); border-radius: 60px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+        }
+        .search-box:focus-within { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 4px var(--glow), 0 10px 40px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+        .search-box input {
+            flex: 1; padding: 16px 22px; background: transparent; border: none;
+            color: var(--text); font-size: 14px; font-family: inherit;
+        }
+        .search-box input::placeholder { color: var(--text-dim); }
+        .search-box input:focus { outline: none; }
+        .search-box button {
+            padding: 16px 28px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none; color: white; font-size: 13px; font-weight: 700; font-family: inherit;
+            cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s;
+        }
+        .search-box button:hover { filter: brightness(1.15); }
+        
+        .tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .tag {
+            padding: 7px 16px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 25px; font-size: 11px; color: var(--text-dim); cursor: pointer; 
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .tag:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; border-color: transparent; transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px var(--glow);
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px 50px; }
+        .section { margin-bottom: 35px; }
+        .section-header { 
+            display: flex; align-items: center; justify-content: space-between; 
+            margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+        }
+        .section-title { 
+            font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 10px;
+        }
+        .section-title i { color: var(--primary); font-size: 18px; }
+        .section-title.islamic i { color: var(--green); }
+        .section-title.bangla i { color: var(--gold); }
+        .section-title.favorite i { color: var(--secondary); }
+        .section-title.history i { color: var(--accent); }
+        
+        .refresh-btn {
+            display: flex; align-items: center; gap: 6px; padding: 8px 16px;
+            background: var(--glass); border: 1px solid var(--border); border-radius: 25px;
+            color: var(--text-dim); font-size: 11px; font-family: inherit; cursor: pointer; 
+            transition: all 0.3s;
+        }
+        .refresh-btn:hover { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: white; border-color: transparent;
+            transform: translateY(-2px);
+        }
+        .refresh-btn.spinning i { animation: spin 1s linear infinite; }
+
+        .categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+        .cat-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 18px 10px; text-align: center; cursor: pointer; transition: all 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .cat-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .cat-card:hover::before { opacity: 0.1; }
+        .cat-card:hover {
+            transform: translateY(-6px) scale(1.02); border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.25);
+        }
+        .cat-card .emoji { font-size: 28px; margin-bottom: 6px; position: relative; z-index: 1; }
+        .cat-card .name { font-size: 11px; font-weight: 700; position: relative; z-index: 1; }
+
+        .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+        .book-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            overflow: hidden; cursor: pointer; transition: all 0.4s; animation: fadeUp 0.5s ease backwards;
+            position: relative;
+        }
+        .book-card:hover {
+            transform: translateY(-8px) scale(1.03); border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .book-cover {
+            aspect-ratio: 3/4; position: relative; overflow: hidden;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+        }
+        .book-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .book-card:hover .book-cover img { transform: scale(1.12); }
+        .book-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+            display: flex; align-items: flex-end; justify-content: center;
+            padding: 15px; opacity: 0; transition: opacity 0.4s;
+        }
+        .book-card:hover .book-overlay { opacity: 1; }
+        .read-btn {
+            padding: 10px 22px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none; border-radius: 25px; color: white; font-size: 12px; font-weight: 700;
+            font-family: inherit; cursor: pointer; transform: translateY(15px); transition: all 0.4s;
+            box-shadow: 0 5px 20px var(--glow);
+        }
+        .book-card:hover .read-btn { transform: translateY(0); }
+        .book-info { padding: 12px; }
+        .book-title {
+            font-size: 12px; font-weight: 700; margin-bottom: 4px;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden; line-height: 1.5;
+        }
+        .book-author { font-size: 10px; color: var(--text-dim); }
+        
+        .book-badge {
+            position: absolute; top: 10px; right: 10px; z-index: 10;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .progress-badge {
+            background: linear-gradient(135deg, var(--green), #059669); 
+            padding: 4px 10px; border-radius: 12px;
+            font-size: 9px; font-weight: 700; color: white;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+        }
+        .offline-badge {
+            background: linear-gradient(135deg, var(--accent), #0891b2); 
+            padding: 4px 10px; border-radius: 12px;
+            font-size: 9px; font-weight: 700; color: white;
+        }
+        .fav-badge {
+            width: 32px; height: 32px; background: rgba(0,0,0,0.5);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 14px; cursor: pointer; transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .fav-badge:hover { transform: scale(1.2); }
+        .fav-badge.active { 
+            background: var(--secondary); border-color: white;
+            animation: heartBeat 0.6s ease;
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .loading-shimmer { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+        .shimmer-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+        .shimmer-cover {
+            aspect-ratio: 3/4;
+            background: linear-gradient(90deg, #1a1a2e 25%, #2a2a3e 50%, #1a1a2e 75%);
+            background-size: 200% 100%; animation: shimmer 1.5s infinite;
+        }
+        .shimmer-info { padding: 12px; }
+        .shimmer-title { height: 14px; background: #2a2a3e; border-radius: 6px; margin-bottom: 8px; }
+        .shimmer-author { height: 10px; width: 60%; background: #2a2a3e; border-radius: 6px; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .results-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 18px; flex-wrap: wrap; gap: 12px;
+        }
+        .back-btn {
+            display: flex; align-items: center; gap: 8px; padding: 10px 18px;
+            background: var(--glass); border: 1px solid var(--border); border-radius: 50px;
+            color: var(--text); font-size: 12px; font-family: inherit; cursor: pointer; transition: all 0.3s;
+        }
+        .back-btn:hover { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        
+        .loading { text-align: center; padding: 50px 20px; }
+        .spinner {
+            width: 45px; height: 45px; border: 4px solid var(--border); border-top-color: var(--primary);
+            border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 15px;
+        }
+        
+        .no-results { text-align: center; padding: 50px 20px; color: var(--text-dim); }
+        .no-results i { font-size: 45px; margin-bottom: 12px; opacity: 0.3; }
+
+        /* Reader Overlay */
+        .reader-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #050508;
+            z-index: 9999; display: none; flex-direction: column;
+        }
+        .reader-overlay.active { display: flex; }
+        .reader-header {
+            height: 42px; min-height: 42px;
+            background: linear-gradient(90deg, rgba(15,15,25,0.98), rgba(25,20,40,0.98));
+            backdrop-filter: blur(20px);
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 0 10px; flex-shrink: 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+        }
+        .reader-brand { display: flex; align-items: center; gap: 6px; }
+        .reader-logo-icon {
+            width: 28px; height: 28px; 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 7px; display: flex; align-items: center; justify-content: center; 
+            font-size: 14px;
+            box-shadow: 0 2px 8px var(--glow);
+        }
+        .reader-brand-text h3 { font-size: 14px; font-weight: 800; color: white; }
+        .reader-brand-text span { font-size: 8px; color: var(--gold); display: block; margin-top: -1px; }
+        .reader-title {
+            font-size: 12px; color: rgba(255,255,255,0.85); max-width: 250px; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis; text-align: center; flex: 1; padding: 0 12px;
+            font-weight: 500;
+        }
+        .reader-controls { display: flex; align-items: center; gap: 4px; }
+        .page-info {
+            background: rgba(139, 92, 246, 0.25); 
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            padding: 4px 10px; border-radius: 15px;
+            font-size: 10px; font-weight: 700;
+            color: var(--primary-light);
+        }
+        .reader-btn {
+            width: 30px; height: 30px; 
+            background: rgba(255,255,255,0.08); 
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: rgba(255,255,255,0.8); cursor: pointer; 
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s; font-size: 12px;
+        }
+        .reader-btn:hover { 
+            background: rgba(139, 92, 246, 0.4); 
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px var(--glow);
+        }
+        .reader-btn:active { transform: scale(0.92); }
+        .reader-btn.close-btn { 
+            background: rgba(239, 68, 68, 0.2); 
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #f87171;
+        }
+        .reader-btn.close-btn:hover { 
+            background: #ef4444; 
+            border-color: #ef4444;
+            color: white;
+        }
+        .reader-btn.fav-btn { 
+            background: rgba(236, 72, 153, 0.2); 
+            border-color: rgba(236, 72, 153, 0.4);
+            color: #f472b6;
+        }
+        .reader-btn.fav-btn:hover { background: rgba(236, 72, 153, 0.5); }
+        .reader-btn.fav-btn.active { 
+            background: var(--secondary); 
+            border-color: var(--secondary);
+            color: white;
+            box-shadow: 0 2px 10px rgba(236, 72, 153, 0.5);
+        }
+        .reader-btn.offline-btn { 
+            background: rgba(6, 182, 212, 0.2); 
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #22d3ee;
+        }
+        .reader-btn.offline-btn:hover { background: rgba(6, 182, 212, 0.5); }
+        .reader-btn.offline-btn.active { 
+            background: var(--accent); 
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 2px 10px rgba(6, 182, 212, 0.5);
+        }
+        
+        /* Divider between button groups */
+        .reader-divider {
+            width: 1px; height: 20px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);
+            margin: 0 4px;
+        }
+
+        .reader-body {
+            flex: 1; background: #0f0f18; overflow-y: auto; overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        .pages-container {
+            display: flex; flex-direction: column; align-items: center; padding: 25px; gap: 20px;
+        }
+        .page-item {
+            background: white; border-radius: 8px; 
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+            overflow: hidden; max-width: 100%;
+        }
+        .page-item img { display: block; max-width: 100%; height: auto; }
+        .page-number {
+            text-align: center; padding: 10px; 
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.2));
+            font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 600;
+        }
+
+        .book-end {
+            text-align: center; padding: 50px 25px; margin: 25px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(236, 72, 153, 0.2));
+            border-radius: 20px; max-width: 450px;
+            border: 1px solid var(--border);
+        }
+        .book-end i { font-size: 60px; margin-bottom: 20px; }
+        .book-end h3 { font-size: 24px; margin-bottom: 12px; }
+        .book-end p { font-size: 14px; color: var(--text-dim); }
+        .book-end .dev-credit { 
+            margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);
+            font-size: 11px; color: var(--gold);
+        }
+
+        .loading-screen {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #0a0a14, #15152a);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
+        }
+        .loading-screen.hidden { display: none; }
+        .loading-icon { font-size: 70px; margin-bottom: 25px; animation: bounce 1s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .loading-title { font-size: 20px; font-weight: 800; margin-bottom: 25px; }
+        .loading-bar-container { 
+            width: 280px; height: 10px; background: rgba(255,255,255,0.1); 
+            border-radius: 12px; overflow: hidden; 
+        }
+        .loading-bar {
+            height: 100%; width: 0%; border-radius: 12px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transition: width 0.3s;
+        }
+        .loading-percent { font-size: 28px; font-weight: 900; margin-top: 18px; color: var(--primary); }
+        .loading-status { font-size: 13px; color: var(--text-dim); margin-top: 12px; }
+        .loading-dev { font-size: 10px; color: var(--gold); margin-top: 25px; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(15px);
+            z-index: 10000; display: none; align-items: center; justify-content: center;
+            padding: 20px; animation: modalFadeIn 0.3s ease;
+        }
+        @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border: 1px solid var(--border); border-radius: 24px;
+            max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto;
+            animation: modalSlideIn 0.4s ease;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+        }
+        @keyframes modalSlideIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-header {
+            padding: 25px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+        }
+        .modal-header h3 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+        .modal-close {
+            width: 40px; height: 40px; background: rgba(239, 68, 68, 0.2);
+            border: none; border-radius: 50%; color: #ef4444; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+            transition: all 0.3s;
+        }
+        .modal-close:hover { background: #ef4444; color: white; transform: rotate(90deg); }
+        .modal-body { padding: 25px; }
+        
+        /* About Modal */
+        .about-hero {
+            text-align: center; padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.15), rgba(6, 182, 212, 0.1));
+            border-radius: 20px; margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+        .about-avatar {
+            width: 100px; height: 100px; margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 45px; box-shadow: 0 10px 40px var(--glow);
+            animation: avatarFloat 3s ease-in-out infinite;
+        }
+        @keyframes avatarFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .about-name { font-size: 28px; font-weight: 900; margin-bottom: 5px; }
+        .about-title { 
+            font-size: 13px; color: var(--gold); font-weight: 600;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .about-title i { color: var(--secondary); }
+        
+        .about-section { margin-bottom: 25px; }
+        .about-section h4 {
+            font-size: 15px; font-weight: 700; color: var(--primary-light);
+            margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+            padding-bottom: 8px; border-bottom: 1px solid var(--border);
+        }
+        .about-section h4 i { color: var(--secondary); font-size: 16px; }
+        
+        .degree-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .degree-item {
+            padding: 12px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 12px; font-size: 11px; text-align: center;
+            transition: all 0.3s;
+        }
+        .degree-item:hover {
+            border-color: var(--primary); transform: translateY(-3px);
+            box-shadow: 0 5px 20px var(--glow);
+        }
+        .degree-item .icon { font-size: 20px; margin-bottom: 6px; }
+        .degree-item .name { font-weight: 600; color: var(--text); }
+        .degree-item .type { font-size: 9px; color: var(--text-dim); margin-top: 3px; }
+        
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            padding: 8px 14px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 20px; font-size: 10px; color: var(--text-dim);
+            transition: all 0.3s;
+        }
+        .skill-tag:hover { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; border-color: transparent;
+        }
+        
+        .app-info {
+            padding: 20px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 16px; text-align: center;
+        }
+        .app-info h5 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--primary-light); }
+        .app-info p { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
+
+        /* List Items */
+        .list-item {
+            display: flex; align-items: center; gap: 14px; padding: 14px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            margin-bottom: 12px; cursor: pointer; transition: all 0.3s;
+        }
+        .list-item:hover { 
+            border-color: var(--primary); transform: translateX(8px);
+            box-shadow: 0 5px 25px rgba(139, 92, 246, 0.2);
+        }
+        .list-item img {
+            width: 55px; height: 72px; object-fit: cover; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .list-item-info { flex: 1; }
+        .list-item-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+        .list-item-info p { font-size: 11px; color: var(--text-dim); }
+        .list-item-info .progress { 
+            font-size: 10px; color: var(--green); margin-top: 4px;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .list-item-info .offline-tag {
+            font-size: 9px; color: var(--accent); margin-top: 3px;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .list-item-actions { display: flex; gap: 8px; }
+        .list-item-btn {
+            width: 36px; height: 36px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 10px; color: var(--text-dim); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+        }
+        .list-item-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .list-item-btn.delete:hover { background: #ef4444; border-color: #ef4444; }
+        
+        .empty-list { text-align: center; padding: 50px 20px; color: var(--text-dim); }
+        .empty-list i { font-size: 50px; margin-bottom: 15px; opacity: 0.3; }
+        .empty-list h4 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+
+        /* Footer */
+        footer { 
+            background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.9)); 
+            border-top: 1px solid var(--border); padding: 30px 20px; text-align: center; 
+        }
+        .footer-brand { 
+            display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; 
+        }
+        .footer-icon {
+            width: 32px; height: 32px; 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px;
+        }
+        .footer-brand span { font-size: 18px; font-weight: 800; }
+        .footer-dev { 
+            font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 8px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .footer-dev i { color: var(--secondary); }
+        .footer-text { font-size: 11px; color: var(--text-dim); line-height: 1.7; }
+        .footer-text .highlight { color: var(--primary-light); font-weight: 600; }
+        .footer-links { margin-top: 15px; display: flex; justify-content: center; gap: 15px; }
+        .footer-link {
+            padding: 8px 16px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 20px; font-size: 10px; color: var(--text-dim);
+            text-decoration: none; transition: all 0.3s;
+        }
+        .footer-link:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; border-color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            .header-btn span { display: none; }
+            .header-btn { padding: 10px 12px; }
+            .header-btn .badge { top: -3px; right: -3px; }
+            .hero h2 { font-size: 24px; }
+            .hero p { font-size: 12px; }
+            .search-box button span { display: none; }
+            .books-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .loading-shimmer { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .reader-title { display: none; }
+            .page-info { padding: 6px 10px; font-size: 11px; }
+            .mission-banner { padding: 12px 15px; }
+            .mission-text { font-size: 11px; }
+            .degree-grid { grid-template-columns: 1fr; }
+            .categories { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .cat-card { padding: 12px 6px; }
+            .cat-card .emoji { font-size: 22px; }
+            .cat-card .name { font-size: 9px; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a14; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary), var(--secondary)); border-radius: 6px; }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">
+                    <h1>বইঘর</h1>
+                    <span class="logo-tagline">আপনার ডিজিটাল লাইব্রেরি</span>
+                    <span class="logo-dev"><i class="fas fa-code"></i> Dev: Nabiul Hasan</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="openHistoryModal()" id="historyBtn">
+                    <i class="fas fa-history"></i> <span>পড়া হয়েছে</span>
+                    <span class="badge hidden" id="historyBadge">0</span>
+                </button>
+                <button class="header-btn" onclick="openFavoritesModal()" id="favBtn">
+                    <i class="fas fa-heart"></i> <span>পছন্দের</span>
+                    <span class="badge hidden" id="favBadge">0</span>
+                </button>
+                <button class="header-btn" onclick="openAboutModal()">
+                    <i class="fas fa-user-circle"></i> <span>পরিচিতি</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mission Banner -->
+    <div class="mission-banner">
+        <div class="mission-content">
+            <span class="mission-quote">
+                "জ্ঞানের আলো ছড়িয়ে দিতে <span class="em">বইঘর</span> — সবার জন্য, সম্পূর্ণ বিনামূল্যে"
+            </span>
+            <span class="mission-dot"></span>
+            <span class="mission-author"><i class="fas fa-feather-alt"></i> Nabiul Hasan</span>
+        </div>
+    </div>
+
+    <section class="hero" id="hero">
+        <h2>📖 লক্ষ বই, এক অ্যাপে</h2>
+        <p>বিশ্বের সেরা বইগুলো এখন আপনার হাতের মুঠোয় — সম্পূর্ণ বিনামূল্যে!</p>
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="বই, লেখক বা যেকোনো কিছু লিখুন..." onkeydown="if(event.key==='Enter')search()">
+                <button onclick="search()"><i class="fas fa-search"></i> <span>খুঁজুন</span></button>
+            </div>
+            <div class="tags">
+                <span class="tag" onclick="quickSearch('humayun ahmed')">হুমায়ূন আহমেদ</span>
+                <span class="tag" onclick="quickSearch('rabindranath tagore')">রবীন্দ্রনাথ</span>
+                <span class="tag" onclick="quickSearch('quran bangla')">কুরআন</span>
+                <span class="tag" onclick="quickSearch('sherlock holmes')">শার্লক হোমস</span>
+                <span class="tag" onclick="quickSearch('bengali novel')">বাংলা উপন্যাস</span>
+                <span class="tag" onclick="quickSearch('python programming')">প্রোগ্রামিং</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="section" id="catSection">
+            <div class="section-header"><h3 class="section-title"><i class="fas fa-th-large"></i> 📂 বিভাগসমূহ</h3></div>
+            <div class="categories">
+                <div class="cat-card" onclick="quickSearch('bengali novel fiction')"><div class="emoji">📖</div><div class="name">উপন্যাস</div></div>
+                <div class="cat-card" onclick="quickSearch('bangla poetry poems')"><div class="emoji">✍️</div><div class="name">কবিতা</div></div>
+                <div class="cat-card" onclick="quickSearch('islamic bangla quran hadith')"><div class="emoji">🕌</div><div class="name">ইসলামিক</div></div>
+                <div class="cat-card" onclick="quickSearch('science bengali physics chemistry')"><div class="emoji">🔬</div><div class="name">বিজ্ঞান</div></div>
+                <div class="cat-card" onclick="quickSearch('history bengali world')"><div class="emoji">🏛️</div><div class="name">ইতিহাস</div></div>
+                <div class="cat-card" onclick="quickSearch('children stories bangla fairy tales')"><div class="emoji">🧒</div><div class="name">শিশু সাহিত্য</div></div>
+                <div class="cat-card" onclick="quickSearch('programming coding javascript python')"><div class="emoji">💻</div><div class="name">প্রোগ্রামিং</div></div>
+                <div class="cat-card" onclick="quickSearch('biography bengali autobiography')"><div class="emoji">👤</div><div class="name">জীবনী</div></div>
+                <div class="cat-card" onclick="quickSearch('thriller mystery detective bengali')"><div class="emoji">🔍</div><div class="name">রহস্য</div></div>
+                <div class="cat-card" onclick="quickSearch('medical health doctor bangla')"><div class="emoji">🏥</div><div class="name">চিকিৎসা</div></div>
+                <div class="cat-card" onclick="quickSearch('economics business finance')"><div class="emoji">📊</div><div class="name">অর্থনীতি</div></div>
+                <div class="cat-card" onclick="quickSearch('philosophy bengali psychology')"><div class="emoji">🧠</div><div class="name">দর্শন</div></div>
+            </div>
+        </section>
+
+        <section class="section" id="islamicSection">
+            <div class="section-header">
+                <h3 class="section-title islamic"><i class="fas fa-mosque"></i> 🕌 ইসলামিক বই</h3>
+                <button class="refresh-btn" onclick="refreshIslamicBooks()" id="islamicRefreshBtn">
+                    <i class="fas fa-sync-alt"></i> নতুন বই
+                </button>
+            </div>
+            <div class="books-grid" id="islamicBooks"></div>
+        </section>
+
+        <section class="section" id="banglaSection">
+            <div class="section-header">
+                <h3 class="section-title bangla"><i class="fas fa-book-open"></i> 📚 বাংলা সাহিত্য</h3>
+                <button class="refresh-btn" onclick="refreshBanglaBooks()" id="banglaRefreshBtn">
+                    <i class="fas fa-sync-alt"></i> নতুন বই
+                </button>
+            </div>
+            <div class="books-grid" id="banglaBooks"></div>
+        </section>
+
+        <section class="section" id="featuredSection">
+            <div class="section-header">
+                <h3 class="section-title"><i class="fas fa-fire"></i> 🔥 জনপ্রিয় বই</h3>
+                <button class="refresh-btn" onclick="refreshFeaturedBooks()" id="featuredRefreshBtn">
+                    <i class="fas fa-sync-alt"></i> নতুন বই
+                </button>
+            </div>
+            <div class="books-grid" id="featuredBooks"></div>
+        </section>
+
+        <section class="section hidden" id="resultsSection">
+            <div class="results-header">
+                <h3 class="section-title" id="resultsTitle"><i class="fas fa-search"></i> ফলাফল</h3>
+                <button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</button>
+            </div>
+            <div class="books-grid" id="resultsBooks"></div>
+            <div class="loading hidden" id="loading"><div class="spinner"></div><p>বই খোঁজা হচ্ছে...</p></div>
+            <div class="no-results hidden" id="noResults"><i class="fas fa-book-open"></i><h3>কোনো বই পাওয়া যায়নি</h3><p>অন্য কিছু দিয়ে চেষ্টা করুন</p></div>
+        </section>
+    </main>
+
+    <!-- Book Reader -->
+    <div class="reader-overlay" id="reader">
+        <div class="reader-header">
+            <div class="reader-brand">
+                <div class="reader-logo-icon">📚</div>
+                <div class="reader-brand-text">
+                    <h3>বইঘর</h3>
+                    <span>Nabiul Hasan</span>
+                </div>
+            </div>
+            <div class="reader-title" id="readerTitle">বই পড়ুন</div>
+            <div class="reader-controls">
+                <div class="page-info"><span id="currentPage">0</span>/<span id="totalPages">0</span></div>
+                <div class="reader-divider"></div>
+                <button class="reader-btn fav-btn" onclick="toggleFavoriteFromReader()" id="readerFavBtn" title="পছন্দে"><i class="fas fa-heart"></i></button>
+                <button class="reader-btn offline-btn" onclick="saveForOffline()" id="offlineBtn" title="সংরক্ষণ"><i class="fas fa-download"></i></button>
+                <div class="reader-divider"></div>
+                <button class="reader-btn" onclick="zoomOut()" title="ছোট"><i class="fas fa-minus"></i></button>
+                <button class="reader-btn" onclick="zoomIn()" title="বড়"><i class="fas fa-plus"></i></button>
+                <div class="reader-divider"></div>
+                <button class="reader-btn close-btn" onclick="closeReader()" title="বন্ধ"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="reader-body" id="readerBody">
+            <div class="loading-screen" id="loadingScreen">
+                <div class="loading-icon">📖</div>
+                <div class="loading-title">বই লোড হচ্ছে...</div>
+                <div class="loading-bar-container"><div class="loading-bar" id="loadingBar"></div></div>
+                <div class="loading-percent" id="loadingPercent">0%</div>
+                <div class="loading-status" id="loadingStatus">শুরু হচ্ছে...</div>
+                <div class="loading-dev">📚 বইঘর — Dev: Nabiul Hasan</div>
+            </div>
+            <div class="pages-container" id="pagesContainer"></div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-circle" style="color: var(--primary);"></i> পরিচিতি</h3>
+                <button class="modal-close" onclick="closeAboutModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="about-hero">
+                    <div class="about-avatar">👨‍💻</div>
+                    <h2 class="about-name">Nabiul Hasan</h2>
+                    <div class="about-title">
+                        <i class="fas fa-star"></i> Full Stack Developer & Educator <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="about-section">
+                    <h4><i class="fas fa-graduation-cap"></i> শিক্ষাগত যোগ্যতা</h4>
+                    <div class="degree-grid">
+                        <div class="degree-item"><div class="icon">🎓</div><div class="name">B.A in English</div><div class="type">Bachelor's Degree</div></div>
+                        <div class="degree-item"><div class="icon">🎓</div><div class="name">M.A in English</div><div class="type">Master's Degree</div></div>
+                        <div class="degree-item"><div class="icon">🎓</div><div class="name">B.A in Arabic</div><div class="type">Bachelor's Degree</div></div>
+                        <div class="degree-item"><div class="icon">🎓</div><div class="name">B.Ed</div><div class="type">Bachelor of Education</div></div>
+                    </div>
+                </div>
+                
+                <div class="about-section">
+                    <h4><i class="fas fa-laptop-code"></i> প্রযুক্তিগত দক্ষতা ও সার্টিফিকেশন</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">🌐 Web Development</span>
+                        <span class="skill-tag">🎨 Web Design</span>
+                        <span class="skill-tag">💻 CCST (Client Server Technology)</span>
+                        <span class="skill-tag">📊 DFAS (Financial Accounting)</span>
+                        <span class="skill-tag">🖥️ CWD (Web Designing)</span>
+                        <span class="skill-tag">🎬 DMAVE (Animation & Video)</span>
+                        <span class="skill-tag">📈 Tally ERP9</span>
+                        <span class="skill-tag">📐 AutoCAD (Advanced)</span>
+                        <span class="skill-tag">💾 Software Application (Adv.)</span>
+                        <span class="skill-tag">👨‍🏫 Primary Teachers Training</span>
+                        <span class="skill-tag">🎥 Multimedia</span>
+                        <span class="skill-tag">✨ Animation</span>
+                    </div>
+                </div>
+                
+                <div class="about-section">
+                    <h4><i class="fas fa-certificate"></i> ডিপ্লোমা ও সার্টিফিকেট</h4>
+                    <div class="degree-grid">
+                        <div class="degree-item"><div class="icon">💻</div><div class="name">Adv. Diploma in Computer</div><div class="type">Computer Application</div></div>
+                        <div class="degree-item"><div class="icon">📐</div><div class="name">Adv. Diploma in AutoCAD</div><div class="type">Design & Drafting</div></div>
+                        <div class="degree-item"><div class="icon">📊</div><div class="name">Tally ERP9</div><div class="type">Accounting Software</div></div>
+                        <div class="degree-item"><div class="icon">🎬</div><div class="name">Multimedia & Animation</div><div class="type">DMAVE</div></div>
+                    </div>
+                </div>
+                
+                <div class="app-info">
+                    <h5>📚 বইঘর সম্পর্কে</h5>
+                    <p>
+                        বইঘর হলো একটি <strong>সম্পূর্ণ বিনামূল্যের</strong> ডিজিটাল লাইব্রেরি। 
+                        আমার লক্ষ্য হলো জ্ঞানের আলো সবার কাছে পৌঁছে দেওয়া। 
+                        এখানে আপনি লক্ষ লক্ষ বই ফ্রিতে পড়তে পারবেন।
+                        <br><br>
+                        <strong style="color: var(--gold);">— Nabiul Hasan</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-history" style="color: var(--accent);"></i> পড়া হয়েছে</h3>
+                <button class="modal-close" onclick="closeHistoryModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="historyList"></div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div class="modal-overlay" id="favoritesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart" style="color: var(--secondary);"></i> পছন্দের বই</h3>
+                <button class="modal-close" onclick="closeFavoritesModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="favoritesList"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-brand"><div class="footer-icon">📚</div><span>বইঘর</span></div>
+        <div class="footer-dev"><i class="fas fa-code"></i> Developed by: <strong>Nabiul Hasan</strong> <i class="fas fa-heart"></i></div>
+        <p class="footer-text">
+            <span class="highlight">জ্ঞান অর্জন করুন, নিজেকে সমৃদ্ধ করুন।</span><br>
+            সম্পূর্ণ বিনামূল্যে লক্ষ লক্ষ বই পড়ুন। 📖✨
+        </p>
+        <div class="footer-links">
+            <a href="#" class="footer-link" onclick="openAboutModal(); return false;"><i class="fas fa-user"></i> পরিচিতি</a>
+            <a href="#" class="footer-link" onclick="openFavoritesModal(); return false;"><i class="fas fa-heart"></i> পছন্দের</a>
+            <a href="#" class="footer-link" onclick="openHistoryModal(); return false;"><i class="fas fa-history"></i> ইতিহাস</a>
+        </div>
+    </footer>
+
+    <script>
+        const API = 'https://archive.org';
+        const CACHE_NAME = 'boighor-cache-v1';
+        
+        // State
+        let currentBookId = null;
+        let currentBookTitle = null;
+        let currentBookAuthor = null;
+        let currentZoom = 1;
+        let totalLoadedPages = 0;
+        let isLoading = false;
+        let currentReadingPage = 1;
+        let loadedPageImages = {};
+
+        // LocalStorage Keys
+        const STORAGE_KEYS = {
+            HISTORY: 'boighor_history',
+            FAVORITES: 'boighor_favorites',
+            PROGRESS: 'boighor_progress',
+            OFFLINE: 'boighor_offline'
+        };
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ==================== LOCAL STORAGE FUNCTIONS ====================
+        function getFromStorage(key) {
+            try { return JSON.parse(localStorage.getItem(key)) || {}; } 
+            catch { return {}; }
+        }
+
+        function saveToStorage(key, data) {
+            try { localStorage.setItem(key, JSON.stringify(data)); } 
+            catch (e) { console.error('Storage error:', e); }
+        }
+
+        // Reading Progress
+        function saveReadingProgress(bookId, page, totalPages) {
+            const progress = getFromStorage(STORAGE_KEYS.PROGRESS);
+            progress[bookId] = { page, totalPages, timestamp: Date.now() };
+            saveToStorage(STORAGE_KEYS.PROGRESS, progress);
+        }
+
+        function getReadingProgress(bookId) {
+            const progress = getFromStorage(STORAGE_KEYS.PROGRESS);
+            return progress[bookId] || null;
+        }
+
+        // Reading History
+        function addToHistory(bookId, title, author) {
+            const history = getFromStorage(STORAGE_KEYS.HISTORY);
+            history[bookId] = { title, author, timestamp: Date.now() };
+            saveToStorage(STORAGE_KEYS.HISTORY, history);
+            updateBadges();
+        }
+
+        function getHistory() {
+            const history = getFromStorage(STORAGE_KEYS.HISTORY);
+            return Object.entries(history).map(([id, data]) => ({ id, ...data })).sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function removeFromHistory(bookId) {
+            const history = getFromStorage(STORAGE_KEYS.HISTORY);
+            delete history[bookId];
+            saveToStorage(STORAGE_KEYS.HISTORY, history);
+            const progress = getFromStorage(STORAGE_KEYS.PROGRESS);
+            delete progress[bookId];
+            saveToStorage(STORAGE_KEYS.PROGRESS, progress);
+            updateBadges();
+        }
+
+        // Favorites
+        function addToFavorites(bookId, title, author) {
+            const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            favorites[bookId] = { title, author, timestamp: Date.now() };
+            saveToStorage(STORAGE_KEYS.FAVORITES, favorites);
+            updateBadges();
+        }
+
+        function removeFromFavorites(bookId) {
+            const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            delete favorites[bookId];
+            saveToStorage(STORAGE_KEYS.FAVORITES, favorites);
+            updateBadges();
+        }
+
+        function isFavorite(bookId) {
+            const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            return !!favorites[bookId];
+        }
+
+        function getFavorites() {
+            const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            return Object.entries(favorites).map(([id, data]) => ({ id, ...data })).sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function toggleFavorite(bookId, title, author) {
+            if (isFavorite(bookId)) { removeFromFavorites(bookId); return false; }
+            else { addToFavorites(bookId, title, author); return true; }
+        }
+
+        // Offline Storage
+        function saveOfflineData(bookId, pages) {
+            const offline = getFromStorage(STORAGE_KEYS.OFFLINE);
+            offline[bookId] = { pages, timestamp: Date.now() };
+            saveToStorage(STORAGE_KEYS.OFFLINE, offline);
+        }
+
+        function getOfflineData(bookId) {
+            const offline = getFromStorage(STORAGE_KEYS.OFFLINE);
+            return offline[bookId] || null;
+        }
+
+        function isOfflineAvailable(bookId) {
+            return !!getOfflineData(bookId);
+        }
+
+        function updateBadges() {
+            const historyCount = Object.keys(getFromStorage(STORAGE_KEYS.HISTORY)).length;
+            const favCount = Object.keys(getFromStorage(STORAGE_KEYS.FAVORITES)).length;
+            const historyBadge = document.getElementById('historyBadge');
+            const favBadge = document.getElementById('favBadge');
+            if (historyCount > 0) { historyBadge.textContent = historyCount; historyBadge.classList.remove('hidden'); }
+            else { historyBadge.classList.add('hidden'); }
+            if (favCount > 0) { favBadge.textContent = favCount; favBadge.classList.remove('hidden'); }
+            else { favBadge.classList.add('hidden'); }
+        }
+
+        // ==================== SMART SEARCH ====================
+        const corrections = {
+            'রবিন্দ্রনাথ': 'rabindranath tagore', 'রবীন্দ্র': 'rabindranath tagore', 'রবীন্দ্রনাথ': 'rabindranath tagore',
+            'হুমায়ুন': 'humayun ahmed', 'হুমায়ূন': 'humayun ahmed', 'হুমায়ুন আহমেদ': 'humayun ahmed',
+            'নজরুল': 'kazi nazrul islam', 'কাজী নজরুল': 'kazi nazrul islam', 'শরৎচন্দ্র': 'sarat chandra',
+            'বঙ্কিম': 'bankim chandra', 'কোরআন': 'quran bangla', 'কুরআন': 'quran bangla', 'কোরান': 'quran bangla',
+            'হাদিস': 'hadith bangla', 'হাদীস': 'hadith bangla', 'শার্লক': 'sherlock holmes',
+            'পাইথন': 'python programming', 'গণিত': 'mathematics', 'বিজ্ঞান': 'science', 'ইতিহাস': 'history',
+            'উপন্যাস': 'bengali novel', 'কবিতা': 'bangla poetry', 'গল্প': 'bengali story', 'রহস্য': 'mystery thriller',
+            'সায়েন্স ফিকশন': 'science fiction', 'ফিজিক্স': 'physics', 'কেমিস্ট্রি': 'chemistry', 'জীববিজ্ঞান': 'biology',
+            'প্রোগ্রামিং': 'programming', 'জাভাস্ক্রিপ্ট': 'javascript', 'সি প্লাস প্লাস': 'c++ programming'
+        };
+
+        function smartQuery(input) {
+            let q = input.toLowerCase().trim();
+            for (const [bn, en] of Object.entries(corrections)) {
+                if (q.includes(bn.toLowerCase())) return en;
+            }
+            // Fuzzy match - remove common typos
+            q = q.replace(/[।,.?!]/g, '').trim();
+            return q || input;
+        }
+
+        // Shimmer Loading
+        function showShimmer(containerId, count = 6) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = Array(count).fill(`
+                <div class="shimmer-card">
+                    <div class="shimmer-cover"></div>
+                    <div class="shimmer-info"><div class="shimmer-title"></div><div class="shimmer-author"></div></div>
+                </div>
+            `).join('');
+        }
+
+        // Load Books
+        const islamicKeywords = ['quran bangla', 'hadith bangla', 'islamic bangla', 'tafsir bangla', 'seerah'];
+        const banglaKeywords = ['rabindranath tagore', 'humayun ahmed', 'sarat chandra', 'bengali novel', 'bangla'];
+
+        async function loadBooks(containerId, keywords, count = 6) {
+            showShimmer(containerId, count);
+            try {
+                const keyword = keywords[Math.floor(Math.random() * keywords.length)];
+                const page = Math.floor(Math.random() * 5) + 1;
+                const url = `${API}/advancedsearch.php?q=(${encodeURIComponent(keyword)}) AND mediatype:texts&fl[]=identifier&fl[]=title&fl[]=creator&output=json&rows=${count * 2}&page=${page}&sort[]=downloads+desc`;
+                const res = await fetch(url);
+                const data = await res.json();
+                document.getElementById(containerId).innerHTML = '';
+                if (data.response?.docs?.length) {
+                    const books = data.response.docs.sort(() => Math.random() - 0.5).slice(0, count);
+                    renderBooks(books, containerId);
+                }
+            } catch (e) {
+                document.getElementById(containerId).innerHTML = '<p style="color: var(--text-dim); text-align: center; width: 100%;">বই লোড করা যায়নি</p>';
+            }
+        }
+
+        async function loadIslamicBooks() { await loadBooks('islamicBooks', islamicKeywords); }
+        async function loadBanglaBooks() { await loadBooks('banglaBooks', banglaKeywords); }
+        async function loadFeaturedBooks() {
+            showShimmer('featuredBooks', 6);
+            try {
+                const url = `${API}/advancedsearch.php?q=mediatype:texts AND language:(bengali OR bangla OR english)&fl[]=identifier&fl[]=title&fl[]=creator&output=json&rows=12&page=${Math.floor(Math.random() * 10) + 1}&sort[]=downloads+desc`;
+                const res = await fetch(url);
+                const data = await res.json();
+                document.getElementById('featuredBooks').innerHTML = '';
+                if (data.response?.docs?.length) {
+                    renderBooks(data.response.docs.sort(() => Math.random() - 0.5).slice(0, 6), 'featuredBooks');
+                }
+            } catch (e) {}
+        }
+
+        async function refreshIslamicBooks() {
+            document.getElementById('islamicRefreshBtn').classList.add('spinning');
+            await loadIslamicBooks();
+            document.getElementById('islamicRefreshBtn').classList.remove('spinning');
+        }
+        async function refreshBanglaBooks() {
+            document.getElementById('banglaRefreshBtn').classList.add('spinning');
+            await loadBanglaBooks();
+            document.getElementById('banglaRefreshBtn').classList.remove('spinning');
+        }
+        async function refreshFeaturedBooks() {
+            document.getElementById('featuredRefreshBtn').classList.add('spinning');
+            await loadFeaturedBooks();
+            document.getElementById('featuredRefreshBtn').classList.remove('spinning');
+        }
+
+        function search() {
+            const input = document.getElementById('searchInput').value.trim();
+            if (!input) return;
+            document.getElementById('resultsTitle').innerHTML = `<i class="fas fa-search"></i> "${input}" এর ফলাফল`;
+            showResults();
+            fetchBooks(smartQuery(input));
+        }
+
+        function quickSearch(term) {
+            document.getElementById('searchInput').value = term;
+            document.getElementById('resultsTitle').innerHTML = `<i class="fas fa-folder-open"></i> ${term}`;
+            showResults();
+            fetchBooks(term);
+        }
+
+        async function fetchBooks(query) {
+            const grid = document.getElementById('resultsBooks');
+            const loading = document.getElementById('loading');
+            const noResults = document.getElementById('noResults');
+            grid.innerHTML = '';
+            loading.classList.remove('hidden');
+            noResults.classList.add('hidden');
+            try {
+                // Try multiple search strategies
+                let url = `${API}/advancedsearch.php?q=(${encodeURIComponent(query)}) AND mediatype:texts&fl[]=identifier&fl[]=title&fl[]=creator&output=json&rows=50&sort[]=downloads+desc`;
+                let res = await fetch(url);
+                let data = await res.json();
+                
+                // If no results, try broader search
+                if (!data.response?.docs?.length) {
+                    url = `${API}/advancedsearch.php?q=${encodeURIComponent(query)}&fl[]=identifier&fl[]=title&fl[]=creator&output=json&rows=50&sort[]=downloads+desc`;
+                    res = await fetch(url);
+                    data = await res.json();
+                }
+                
+                loading.classList.add('hidden');
+                if (data.response?.docs?.length) renderBooks(data.response.docs, 'resultsBooks');
+                else noResults.classList.remove('hidden');
+            } catch (e) {
+                loading.classList.add('hidden');
+                noResults.classList.remove('hidden');
+            }
+        }
+
+        function renderBooks(books, containerId) {
+            const container = document.getElementById(containerId);
+            books.forEach((book, i) => {
+                const progress = getReadingProgress(book.identifier);
+                const isFav = isFavorite(book.identifier);
+                const isOffline = isOfflineAvailable(book.identifier);
+                const progressPercent = progress ? Math.round((progress.page / progress.totalPages) * 100) : 0;
+                
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.style.animationDelay = `${i * 0.04}s`;
+                card.innerHTML = `
+                    <div class="book-badge">
+                        ${progress ? `<div class="progress-badge">${progressPercent}% পড়া</div>` : ''}
+                        ${isOffline ? `<div class="offline-badge"><i class="fas fa-wifi-slash"></i> অফলাইন</div>` : ''}
+                        <div class="fav-badge ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavoriteCard('${book.identifier}', '${(book.title || '').replace(/'/g, "\\'")}', '${(book.creator || '').replace(/'/g, "\\'")}', this)">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <img src="${API}/services/img/${book.identifier}" alt="${book.title || ''}" loading="lazy" 
+                             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 140%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22140%22/><text x=%2250%22 y=%2270%22 text-anchor=%22middle%22 fill=%22%238b5cf6%22 font-size=%2228%22>📚</text><text x=%2250%22 y=%22100%22 text-anchor=%22middle%22 fill=%22%23666%22 font-size=%228%22>বইঘর</text></svg>'">
+                        <div class="book-overlay"><button class="read-btn">${progress ? '📖 পড়া চালিয়ে যান' : '📖 পড়ুন'}</button></div>
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title || 'শিরোনাম নেই'}</div>
+                        <div class="book-author">${book.creator || 'অজানা লেখক'}</div>
+                    </div>
+                `;
+                card.onclick = () => openBook(book.identifier, book.title || 'বই', book.creator || 'অজানা লেখক');
+                container.appendChild(card);
+            });
+        }
+
+        function toggleFavoriteCard(bookId, title, author, element) {
+            const isFav = toggleFavorite(bookId, title, author);
+            element.classList.toggle('active', isFav);
+        }
+
+        // ==================== BOOK READER ====================
+        async function openBook(bookId, title, author) {
+            if (isLoading) return;
+            isLoading = true;
+            
+            currentBookId = bookId;
+            currentBookTitle = title;
+            currentBookAuthor = author || 'অজানা লেখক';
+            currentZoom = 1;
+            totalLoadedPages = 0;
+            loadedPageImages = {};
+            
+            addToHistory(bookId, title, currentBookAuthor);
+            
+            const savedProgress = getReadingProgress(bookId);
+            const offlineData = getOfflineData(bookId);
+            
+            const reader = document.getElementById('reader');
+            const loadingScreen = document.getElementById('loadingScreen');
+            const pagesContainer = document.getElementById('pagesContainer');
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingPercent = document.getElementById('loadingPercent');
+            const loadingStatus = document.getElementById('loadingStatus');
+            
+            document.getElementById('readerTitle').textContent = title;
+            pagesContainer.innerHTML = '';
+            pagesContainer.style.transform = 'scale(1)';
+            loadingScreen.classList.remove('hidden');
+            loadingBar.style.width = '0%';
+            loadingPercent.textContent = '0%';
+            loadingStatus.textContent = savedProgress ? `পৃষ্ঠা ${savedProgress.page} থেকে শুরু হবে...` : 'শুরু হচ্ছে...';
+            
+            updateReaderFavButton();
+            updateOfflineButton();
+            
+            reader.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Load from offline if available
+            if (offlineData && offlineData.pages) {
+                await loadOfflinePages(offlineData.pages, pagesContainer, loadingBar, loadingPercent, loadingStatus);
+            } else {
+                await loadAllPages(bookId, loadingBar, loadingPercent, loadingStatus, savedProgress);
+            }
+            
+            loadingScreen.classList.add('hidden');
+            
+            if (savedProgress && savedProgress.page > 1) {
+                setTimeout(() => {
+                    const targetPage = document.getElementById(`page-${savedProgress.page - 1}`);
+                    if (targetPage) targetPage.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            } else {
+                document.getElementById('readerBody').scrollTop = 0;
+            }
+            
+            isLoading = false;
+        }
+
+        async function loadOfflinePages(pages, container, loadingBar, loadingPercent, loadingStatus) {
+            loadingStatus.textContent = 'অফলাইন ডাটা লোড হচ্ছে...';
+            
+            for (let i = 0; i < pages.length; i++) {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'page-item';
+                pageDiv.id = `page-${i}`;
+                
+                const img = document.createElement('img');
+                img.src = pages[i];
+                img.alt = `পৃষ্ঠা ${i + 1}`;
+                
+                const pageNumber = document.createElement('div');
+                pageNumber.className = 'page-number';
+                pageNumber.textContent = `পৃষ্ঠা ${i + 1}`;
+                
+                pageDiv.appendChild(img);
+                pageDiv.appendChild(pageNumber);
+                container.appendChild(pageDiv);
+                
+                totalLoadedPages = i + 1;
+                const progress = Math.round(((i + 1) / pages.length) * 100);
+                loadingBar.style.width = `${progress}%`;
+                loadingPercent.textContent = `${progress}%`;
+                loadingStatus.textContent = `পৃষ্ঠা ${i + 1}/${pages.length} লোড হয়েছে`;
+                
+                document.getElementById('totalPages').textContent = totalLoadedPages;
+                
+                if (i === 0) document.getElementById('loadingScreen').classList.add('hidden');
+            }
+            
+            addBookEndMarker(container);
+        }
+
+        function updateReaderFavButton() {
+            const favBtn = document.getElementById('readerFavBtn');
+            favBtn.classList.toggle('active', isFavorite(currentBookId));
+        }
+
+        function updateOfflineButton() {
+            const offlineBtn = document.getElementById('offlineBtn');
+            offlineBtn.classList.toggle('active', isOfflineAvailable(currentBookId));
+        }
+
+        function toggleFavoriteFromReader() {
+            if (!currentBookId) return;
+            toggleFavorite(currentBookId, currentBookTitle, currentBookAuthor);
+            updateReaderFavButton();
+        }
+
+        async function saveForOffline() {
+            if (!currentBookId || Object.keys(loadedPageImages).length === 0) return;
+            
+            const offlineBtn = document.getElementById('offlineBtn');
+            offlineBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            
+            try {
+                const pages = Object.values(loadedPageImages);
+                saveOfflineData(currentBookId, pages);
+                offlineBtn.classList.add('active');
+                offlineBtn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => { offlineBtn.innerHTML = '<i class="fas fa-download"></i>'; }, 2000);
+            } catch (e) {
+                offlineBtn.innerHTML = '<i class="fas fa-times"></i>';
+                setTimeout(() => { offlineBtn.innerHTML = '<i class="fas fa-download"></i>'; }, 2000);
+            }
+        }
+
+        async function loadAllPages(bookId, loadingBar, loadingPercent, loadingStatus, savedProgress) {
+            const pagesContainer = document.getElementById('pagesContainer');
+            let pageNum = 0;
+            let consecutiveErrors = 0;
+            const maxErrors = 5;
+            const maxPages = 1000;
+            
+            loadingStatus.textContent = 'পেজ লোড হচ্ছে...';
+            
+            while (pageNum < maxPages && consecutiveErrors < maxErrors) {
+                if (!document.getElementById('reader').classList.contains('active') || currentBookId !== bookId) return;
+                
+                const result = await loadSinglePage(bookId, pageNum, pagesContainer);
+                
+                if (result.success) {
+                    consecutiveErrors = 0;
+                    totalLoadedPages = pageNum + 1;
+                    loadedPageImages[pageNum] = result.src;
+                    
+                    const progress = Math.min(95, (pageNum + 1) * 3);
+                    loadingBar.style.width = `${progress}%`;
+                    loadingPercent.textContent = `${progress}%`;
+                    loadingStatus.textContent = `পৃষ্ঠা ${pageNum + 1} লোড হয়েছে`;
+                    
+                    document.getElementById('currentPage').textContent = '1';
+                    document.getElementById('totalPages').textContent = totalLoadedPages;
+                    
+                    if (pageNum === 0) document.getElementById('loadingScreen').classList.add('hidden');
+                    
+                    pageNum++;
+                } else {
+                    consecutiveErrors++;
+                }
+            }
+            
+            addBookEndMarker(pagesContainer);
+            
+            loadingBar.style.width = '100%';
+            loadingPercent.textContent = '100%';
+            loadingStatus.textContent = 'সম্পন্ন!';
+        }
+
+        function addBookEndMarker(container) {
+            if (totalLoadedPages > 0) {
+                const endMarker = document.createElement('div');
+                endMarker.className = 'book-end';
+                endMarker.innerHTML = `
+                    <i>📚</i>
+                    <h3>বই শেষ</h3>
+                    <p>মোট ${totalLoadedPages} পৃষ্ঠা পড়া হয়েছে</p>
+                    <div class="dev-credit">📱 বইঘর — Dev: Nabiul Hasan</div>
+                `;
+                container.appendChild(endMarker);
+            }
+        }
+
+        function loadSinglePage(bookId, pageIndex, container) {
+            return new Promise((resolve) => {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'page-item';
+                pageDiv.id = `page-${pageIndex}`;
+                
+                const img = document.createElement('img');
+                img.alt = `পৃষ্ঠা ${pageIndex + 1}`;
+                
+                const pageNumber = document.createElement('div');
+                pageNumber.className = 'page-number';
+                pageNumber.textContent = `পৃষ্ঠা ${pageIndex + 1}`;
+                
+                let resolved = false;
+                const imgSrc = `${API}/download/${bookId}/page/n${pageIndex}_medium.jpg`;
+                
+                img.onload = () => {
+                    if (resolved) return;
+                    resolved = true;
+                    pageDiv.appendChild(img);
+                    pageDiv.appendChild(pageNumber);
+                    container.appendChild(pageDiv);
+                    resolve({ success: true, src: imgSrc });
+                };
+                
+                img.onerror = () => {
+                    if (resolved) return;
+                    resolved = true;
+                    resolve({ success: false });
+                };
+                
+                img.src = imgSrc;
+                
+                setTimeout(() => {
+                    if (!resolved) { resolved = true; resolve({ success: false }); }
+                }, 8000);
+            });
+        }
+
+        function zoomIn() { if (currentZoom >= 2.5) return; currentZoom += 0.25; applyZoom(); }
+        function zoomOut() { if (currentZoom <= 0.5) return; currentZoom -= 0.25; applyZoom(); }
+        function applyZoom() {
+            document.getElementById('pagesContainer').style.transform = `scale(${currentZoom})`;
+            document.getElementById('pagesContainer').style.transformOrigin = 'top center';
+        }
+
+        function closeReader() {
+            if (currentBookId && totalLoadedPages > 0) {
+                saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
+            }
+            document.getElementById('reader').classList.remove('active');
+            document.body.style.overflow = '';
+            currentBookId = null;
+            currentBookTitle = null;
+            currentBookAuthor = null;
+            loadedPageImages = {};
+            document.getElementById('pagesContainer').innerHTML = '';
+        }
+
+        document.getElementById('readerBody').addEventListener('scroll', function() {
+            const pages = document.querySelectorAll('.page-item');
+            const viewHeight = this.clientHeight;
+            
+            for (let i = 0; i < pages.length; i++) {
+                const rect = pages[i].getBoundingClientRect();
+                if (rect.top >= 0 && rect.top < viewHeight / 2) {
+                    currentReadingPage = i + 1;
+                    document.getElementById('currentPage').textContent = currentReadingPage;
+                    if (currentBookId && currentReadingPage % 3 === 0) {
+                        saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
+                    }
+                    break;
+                }
+            }
+        });
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openAboutModal() { document.getElementById('aboutModal').classList.add('active'); }
+        function closeAboutModal() { document.getElementById('aboutModal').classList.remove('active'); }
+
+        function openHistoryModal() {
+            const historyList = document.getElementById('historyList');
+            const history = getHistory();
+            
+            if (history.length === 0) {
+                historyList.innerHTML = `<div class="empty-list"><i class="fas fa-history"></i><h4>কোনো পড়ার ইতিহাস নেই</h4><p>আপনি যে বই পড়বেন সেগুলো এখানে দেখা যাবে</p></div>`;
+            } else {
+                historyList.innerHTML = history.map(book => {
+                    const progress = getReadingProgress(book.id);
+                    const isOffline = isOfflineAvailable(book.id);
+                    const progressText = progress ? `${progress.page}/${progress.totalPages} পৃষ্ঠা (${Math.round((progress.page/progress.totalPages)*100)}%)` : '';
+                    return `
+                        <div class="list-item" onclick="openBookFromList('${book.id}', '${book.title.replace(/'/g, "\\'")}', '${book.author.replace(/'/g, "\\'")}')">
+                            <img src="${API}/services/img/${book.id}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 55 72%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2227%22 y=%2240%22 text-anchor=%22middle%22 fill=%22%238b5cf6%22 font-size=%2220%22>📚</text></svg>'">
+                            <div class="list-item-info">
+                                <h4>${book.title}</h4>
+                                <p>${book.author}</p>
+                                ${progressText ? `<div class="progress"><i class="fas fa-book-reader"></i> ${progressText}</div>` : ''}
+                                ${isOffline ? `<div class="offline-tag"><i class="fas fa-wifi-slash"></i> অফলাইনে আছে</div>` : ''}
+                            </div>
+                            <div class="list-item-actions">
+                                <button class="list-item-btn delete" onclick="event.stopPropagation(); removeHistoryItem('${book.id}')" title="মুছুন"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('historyModal').classList.add('active');
+        }
+        function closeHistoryModal() { document.getElementById('historyModal').classList.remove('active'); }
+        function removeHistoryItem(bookId) { removeFromHistory(bookId); openHistoryModal(); }
+
+        function openFavoritesModal() {
+            const favoritesList = document.getElementById('favoritesList');
+            const favorites = getFavorites();
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = `<div class="empty-list"><i class="fas fa-heart"></i><h4>কোনো পছন্দের বই নেই</h4><p>বইয়ের ❤️ বাটনে ক্লিক করে পছন্দে যোগ করুন</p></div>`;
+            } else {
+                favoritesList.innerHTML = favorites.map(book => {
+                    const progress = getReadingProgress(book.id);
+                    const isOffline = isOfflineAvailable(book.id);
+                    const progressText = progress ? `${progress.page}/${progress.totalPages} পৃষ্ঠা` : '';
+                    return `
+                        <div class="list-item" onclick="openBookFromList('${book.id}', '${book.title.replace(/'/g, "\\'")}', '${book.author.replace(/'/g, "\\'")}')">
+                            <img src="${API}/services/img/${book.id}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 55 72%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2227%22 y=%2240%22 text-anchor=%22middle%22 fill=%22%238b5cf6%22 font-size=%2220%22>📚</text></svg>'">
+                            <div class="list-item-info">
+                                <h4>${book.title}</h4>
+                                <p>${book.author}</p>
+                                ${progressText ? `<div class="progress"><i class="fas fa-book-reader"></i> ${progressText}</div>` : ''}
+                                ${isOffline ? `<div class="offline-tag"><i class="fas fa-wifi-slash"></i> অফলাইনে আছে</div>` : ''}
+                            </div>
+                            <div class="list-item-actions">
+                                <button class="list-item-btn delete" onclick="event.stopPropagation(); removeFavoriteItem('${book.id}')" title="মুছুন"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('favoritesModal').classList.add('active');
+        }
+        function closeFavoritesModal() { document.getElementById('favoritesModal').classList.remove('active'); }
+        function removeFavoriteItem(bookId) { removeFromFavorites(bookId); openFavoritesModal(); }
+
+        function openBookFromList(bookId, title, author) {
+            closeHistoryModal();
+            closeFavoritesModal();
+            openBook(bookId, title, author);
+        }
+
+        // Navigation
+        function showResults() {
+            document.getElementById('hero').classList.add('hidden');
+            document.getElementById('catSection').classList.add('hidden');
+            document.getElementById('islamicSection').classList.add('hidden');
+            document.getElementById('banglaSection').classList.add('hidden');
+            document.getElementById('featuredSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+        }
+
+        function goHome() {
+            document.getElementById('hero').classList.remove('hidden');
+            document.getElementById('catSection').classList.remove('hidden');
+            document.getElementById('islamicSection').classList.remove('hidden');
+            document.getElementById('banglaSection').classList.remove('hidden');
+            document.getElementById('featuredSection').classList.remove('hidden');
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('searchInput').value = '';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('reader').classList.contains('active')) {
+                if (e.key === 'Escape') closeReader();
+                if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomIn(); }
+                if (e.key === '-') { e.preventDefault(); zoomOut(); }
+            }
+            if (e.key === 'Escape') { closeAboutModal(); closeHistoryModal(); closeFavoritesModal(); }
+        });
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
+        });
+
+        // ==================== BACK BUTTON HANDLING ====================
+        let currentState = 'home';
+        history.replaceState({ page: 'home' }, '', '');
+        
+        function pushReaderState() { currentState = 'reader'; history.pushState({ page: 'reader' }, '', ''); }
+        function pushSearchState() { if (currentState !== 'search') { currentState = 'search'; history.pushState({ page: 'search' }, '', ''); } }
+        
+        window.addEventListener('popstate', function(event) {
+            const reader = document.getElementById('reader');
+            const resultsSection = document.getElementById('resultsSection');
+            const aboutModal = document.getElementById('aboutModal');
+            const historyModal = document.getElementById('historyModal');
+            const favoritesModal = document.getElementById('favoritesModal');
+            
+            if (aboutModal.classList.contains('active')) { closeAboutModal(); history.pushState({ page: currentState }, '', ''); return; }
+            if (historyModal.classList.contains('active')) { closeHistoryModal(); history.pushState({ page: currentState }, '', ''); return; }
+            if (favoritesModal.classList.contains('active')) { closeFavoritesModal(); history.pushState({ page: currentState }, '', ''); return; }
+            
+            if (reader.classList.contains('active')) {
+                event.preventDefault();
+                closeReader();
+                if (!resultsSection.classList.contains('hidden')) { currentState = 'search'; history.pushState({ page: 'search' }, '', ''); }
+                else { currentState = 'home'; history.pushState({ page: 'home' }, '', ''); }
+            } else if (!resultsSection.classList.contains('hidden')) {
+                event.preventDefault();
+                goHome();
+                currentState = 'home';
+                history.pushState({ page: 'home' }, '', '');
+            }
+        });
+        
+        const originalShowResults = showResults;
+        showResults = function() { originalShowResults(); pushSearchState(); };
+        
+        const originalOpenBook = openBook;
+        openBook = async function(id, title, author) { pushReaderState(); await originalOpenBook(id, title, author); };
+
+        // Initialize
+        updateBadges();
+        loadIslamicBooks();
+        loadBanglaBooks();
+        loadFeaturedBooks();
+    </script>
+</body>
+</html>
