@@ -8,6 +8,8 @@
     <meta name="author" content="Nabiul Hasan">
     <meta name="theme-color" content="#0b0f19">
     <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="dns-prefetch" href="https://archive.org">
+    <link rel="preconnect" href="https://archive.org" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -677,9 +679,11 @@
             position: relative;
             display: flex;
             flex-direction: column;
+            min-inline-size: 0;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
+            padding: 10px 10px 0;
             overflow: clip;
             cursor: pointer;
             transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
@@ -696,9 +700,26 @@
 
         .book-cover {
             position: relative;
-            aspect-ratio: 3 / 4;
+            inline-size: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 4px 11px 11px 4px;
             overflow: clip;
             background: #12182b;
+            box-shadow:
+                3px 3px 0 rgba(255, 255, 255, 0.09),
+                5px 5px 0 rgba(0, 0, 0, 0.35),
+                0 10px 22px rgba(0, 0, 0, 0.38);
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 0;
+            inline-size: 12px;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0px, rgba(0, 0, 0, 0.32) 4px, rgba(255, 255, 255, 0.1) 7px, transparent 12px);
         }
 
         /* Custom Generated Book Cover (Always present beneath real cover; zero third-party logos) */
@@ -764,8 +785,9 @@
             inline-size: 100%;
             block-size: 100%;
             object-fit: cover;
+            object-position: top center;
             opacity: 0;
-            transition: opacity 0.3s ease, transform 0.45s ease;
+            transition: opacity 0.25s ease, transform 0.45s ease;
         }
 
         .book-cover img.loaded {
@@ -778,8 +800,8 @@
 
         .book-badges {
             position: absolute;
-            top: 8px;
-            inset-inline: 8px;
+            top: 16px;
+            inset-inline: 16px;
             z-index: 3;
             display: flex;
             align-items: flex-start;
@@ -875,7 +897,7 @@
         }
 
         .book-meta {
-            padding: 12px;
+            padding: 12px 4px 12px;
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -907,11 +929,13 @@
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
+            padding: 10px 10px 0;
             overflow: clip;
         }
 
         .shimmer-cover {
-            aspect-ratio: 3 / 4;
+            aspect-ratio: 2 / 3;
+            border-radius: 4px 11px 11px 4px;
             background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-surface-hover) 50%, var(--bg-surface) 75%);
             background-size: 200% 100%;
             @media (prefers-reduced-motion: no-preference) {
@@ -1604,7 +1628,7 @@
             .nav-pill span.label { display: none; }
             .nav-pill { padding: 9px 11px; }
             .search-submit span { display: none; }
-            .books-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
             .categories-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .preview-grid { grid-template-columns: 1fr; }
             .preview-cover { max-inline-size: 150px; margin-inline: auto; }
@@ -1928,14 +1952,17 @@
 
     <script>
         const LIBRARY_API = 'https://archive.org';
-        const READABLE_FILTER = 'mediatype:texts AND format:("Single Page Processed JP2 ZIP")';
+        const READABLE_FILTER = 'mediatype:texts AND format:("Single Page Processed JP2 ZIP") AND format:("JPEG Thumb") AND -access-restricted-item:true';
+        const READABLE_FILTER_BROAD = 'mediatype:texts AND format:("Single Page Processed JP2 ZIP") AND -access-restricted-item:true';
         const STORAGE_KEYS = {
             HISTORY: 'boighor_history',
             FAVORITES: 'boighor_favorites',
             PROGRESS: 'boighor_progress',
             OFFLINE: 'boighor_offline',
             THEME: 'boighor_theme',
-            RECENT_SEARCHES: 'boighor_recent_searches'
+            RECENT_SEARCHES: 'boighor_recent_searches',
+            SHELF_POOL: 'boighor_shelf_pool_v3',
+            SEEN_IDS: 'boighor_seen_ids_v3'
         };
 
         const BOOK_PALETTES = [
@@ -1986,17 +2013,20 @@
             islamic: {
                 container: 'islamicBooks',
                 btn: 'islamicRefreshBtn',
-                keywords: ['quran bangla', 'hadith bangla', 'islamic bangla', 'tafsir bangla', 'bukhari bangla']
+                priority: true,
+                keywords: ['"quran bangla"', '"hadith bangla"', '"tafsir bangla"', 'bangla islamic', 'tafsir', 'seerah bangla']
             },
             bangla: {
                 container: 'banglaBooks',
                 btn: 'banglaRefreshBtn',
-                keywords: ['humayun ahmed', 'rabindranath tagore', 'sarat chandra', 'kazi nazrul islam', 'bengali novel']
+                priority: false,
+                keywords: ['"humayun ahmed"', '"rabindranath tagore"', '"sarat chandra"', '"kazi nazrul islam"', '"bengali novel"', 'bangla golpo', 'bangla sahitya']
             },
             featured: {
                 container: 'featuredBooks',
                 btn: 'featuredRefreshBtn',
-                keywords: ['sherlock holmes', 'python programming', 'bengali story', 'physics textbook', 'world history']
+                priority: false,
+                keywords: ['"sherlock holmes"', '"satyajit ray"', '"bengali story"', 'bangla book', 'feluda', '"science fiction"']
             }
         };
 
@@ -2017,6 +2047,8 @@
         let readerFilterIndex = 0; // 0: normal, 1: sepia, 2: night
         let loadedPageImages = [];
         let renderAbortId = 0;
+        let readerStreamState = null;
+        let pageObserver = null;
 
         // ==================== DIALOG HELPERS & POLYFILL ====================
         if (!('closedBy' in HTMLDialogElement.prototype)) {
@@ -2131,21 +2163,53 @@
             return false;
         }
 
-        function buildCoverMarkup(bookId, title, author) {
+        function handleCoverLoad(img) {
+            if (isSuspiciousPlaceholderImage(img)) {
+                handleCoverError(img);
+                return;
+            }
+            img.classList.add('loaded');
+            const card = img.closest('.book-card');
+            if (card) {
+                card.dataset.hasCover = '1';
+                // Keep real-cover books ahead of any fallback-cover books in the same grid
+                const grid = card.parentElement;
+                if (grid) {
+                    const firstFallback = grid.querySelector('.book-card[data-has-cover="0"]');
+                    if (firstFallback && firstFallback !== card) {
+                        grid.insertBefore(card, firstFallback);
+                    }
+                }
+            }
+        }
+
+        function handleCoverError(img) {
+            const card = img.closest('.book-card');
+            img.remove();
+            if (card) {
+                card.dataset.hasCover = '0';
+                const grid = card.parentElement;
+                if (grid) grid.appendChild(card);
+            }
+        }
+
+        function buildCoverMarkup(bookId, title, author, isPriority = false) {
             const [c1, c2] = getPalette(bookId + title);
             const safeTitle = escapeHtml(title);
             const safeAuthor = escapeHtml(author);
             // Direct __ia_thumb.jpg ONLY (returns 404 when missing instead of serving generic logo)
             const coverSrc = `${LIBRARY_API}/download/${encodeURIComponent(bookId)}/__ia_thumb.jpg`;
+            const loadingAttr = isPriority ? 'eager' : 'lazy';
+            const priorityAttr = isPriority ? ' fetchpriority="high"' : '';
             return `
                 <div class="generated-cover" style="--c1:${c1};--c2:${c2};">
                     <div class="generated-cover-top"><span>বইঘর</span><span>📖</span></div>
                     <div class="generated-cover-title">${safeTitle}</div>
                     <div class="generated-cover-author">${safeAuthor}</div>
                 </div>
-                <img src="${coverSrc}" alt="${safeTitle}" loading="lazy"
-                     onload="if(isSuspiciousPlaceholderImage(this)){this.remove();}else{this.classList.add('loaded');}"
-                     onerror="this.remove();">
+                <img src="${coverSrc}" alt="${safeTitle}" loading="${loadingAttr}" decoding="async"${priorityAttr}
+                     onload="handleCoverLoad(this)"
+                     onerror="handleCoverError(this)">
             `;
         }
 
@@ -2334,8 +2398,8 @@
             `).join('');
         }
 
-        async function queryCatalog(queryString, { rows = 12, page = 1, sort = 'downloads desc' } = {}) {
-            const fullQuery = `(${queryString}) AND ${READABLE_FILTER}`;
+        async function queryCatalog(queryString, { rows = 18, page = 1, sort = 'downloads desc', filter = READABLE_FILTER } = {}) {
+            const fullQuery = `(${queryString}) AND ${filter}`;
             const url = `${LIBRARY_API}/advancedsearch.php?q=${encodeURIComponent(fullQuery)}&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=language&fl[]=year&fl[]=downloads&fl[]=imagecount&output=json&rows=${rows}&page=${page}&sort[]=${encodeURIComponent(sort)}`;
             const res = await fetch(url);
             if (!res.ok) throw new Error('Catalog request failed');
@@ -2352,26 +2416,126 @@
             });
         }
 
-        async function loadShelf(shelfKey) {
+        function getSeenIds() {
+            const arr = getFromStorage(STORAGE_KEYS.SEEN_IDS, []);
+            return Array.isArray(arr) ? arr : [];
+        }
+
+        function markSeenIds(ids) {
+            const prev = getSeenIds();
+            const merged = [...new Set([...prev, ...ids])];
+            saveToStorage(STORAGE_KEYS.SEEN_IDS, merged.slice(-180));
+        }
+
+        async function fetchShelfBatch(shelfKey) {
+            const cfg = shelfConfig[shelfKey];
+            const sortChoices = ['downloads desc', 'week desc', 'month desc'];
+            const shuffledKeywords = [...cfg.keywords].sort(() => Math.random() - 0.5);
+            const sort = sortChoices[Math.floor(Math.random() * sortChoices.length)];
+            const collected = new Map();
+
+            const addDocs = (docs) => {
+                for (const doc of deduplicateDocs(docs)) {
+                    if (doc.identifier && !collected.has(doc.identifier)) {
+                        collected.set(doc.identifier, doc);
+                    }
+                }
+            };
+
+            // Try up to 2 distinct keywords and fallback pages until we have a healthy batch (>= 12 books)
+            for (const keyword of shuffledKeywords.slice(0, 3)) {
+                if (collected.size >= 14) break;
+                const randomPage = Math.floor(Math.random() * 3) + 1;
+                for (const [page, filter] of [[randomPage, READABLE_FILTER], [1, READABLE_FILTER]]) {
+                    try {
+                        const data = await queryCatalog(keyword, { rows: 24, page, sort, filter });
+                        addDocs(data.response?.docs || []);
+                        if (collected.size >= 12) break;
+                    } catch {
+                        // Try next fallback
+                    }
+                }
+            }
+
+            if (collected.size < 6) {
+                try {
+                    const combinedQuery = cfg.keywords.slice(0, 4).join(' OR ');
+                    const data = await queryCatalog(combinedQuery, { rows: 24, page: 1, sort: 'downloads desc', filter: READABLE_FILTER_BROAD });
+                    addDocs(data.response?.docs || []);
+                } catch {
+                    // Ignore network failure
+                }
+            }
+
+            return Array.from(collected.values());
+        }
+
+        async function refillShelfPool(shelfKey) {
+            const pool = getFromStorage(STORAGE_KEYS.SHELF_POOL, {});
+            const fresh = await fetchShelfBatch(shelfKey);
+            if (!fresh.length) return;
+            const seen = new Set(getSeenIds());
+            const existing = Array.isArray(pool[shelfKey]) ? pool[shelfKey] : [];
+            const byId = new Map();
+            [...existing, ...fresh].forEach((doc) => {
+                if (!seen.has(doc.identifier) && !byId.has(doc.identifier)) {
+                    byId.set(doc.identifier, doc);
+                }
+            });
+            pool[shelfKey] = Array.from(byId.values()).slice(0, 42);
+            saveToStorage(STORAGE_KEYS.SHELF_POOL, pool);
+        }
+
+        async function loadShelf(shelfKey, isRefresh = false) {
             const cfg = shelfConfig[shelfKey];
             if (!cfg) return;
-            showShimmer(cfg.container, 6);
             const el = document.getElementById(cfg.container);
-            const keyword = cfg.keywords[Math.floor(Math.random() * cfg.keywords.length)];
+            const pool = getFromStorage(STORAGE_KEYS.SHELF_POOL, {});
+            const seen = new Set(getSeenIds());
+            let candidates = (Array.isArray(pool[shelfKey]) ? pool[shelfKey] : []).filter((d) => !seen.has(d.identifier));
 
-            for (const page of [Math.floor(Math.random() * 2) + 1, 1]) {
-                try {
-                    const data = await queryCatalog(keyword, { rows: 18, page });
-                    const unique = deduplicateDocs(data.response?.docs || []);
-                    if (unique.length) {
-                        const picked = unique.sort(() => Math.random() - 0.5).slice(0, 6);
-                        el.innerHTML = '';
-                        renderBooks(picked, cfg.container);
-                        return;
-                    }
-                } catch {
-                    // Retry on next attempt
+            if (candidates.length >= 6) {
+                const shuffled = candidates.sort(() => Math.random() - 0.5);
+                const picked = shuffled.slice(0, 6);
+                pool[shelfKey] = shuffled.slice(6);
+                saveToStorage(STORAGE_KEYS.SHELF_POOL, pool);
+                markSeenIds(picked.map((d) => d.identifier));
+                el.innerHTML = '';
+                renderBooks(picked, cfg.container, !!cfg.priority);
+                if (pool[shelfKey].length < 12) {
+                    refillShelfPool(shelfKey);
                 }
+                return;
+            }
+
+            showShimmer(cfg.container, 6);
+            const fresh = await fetchShelfBatch(shelfKey);
+            const combined = [...candidates];
+            const existingIds = new Set(combined.map((d) => d.identifier));
+            for (const doc of fresh) {
+                if (!seen.has(doc.identifier) && !existingIds.has(doc.identifier)) {
+                    combined.push(doc);
+                    existingIds.add(doc.identifier);
+                }
+            }
+
+            let unseen = combined;
+            if (unseen.length < 6 && fresh.length) {
+                // Reset seen history if user cycled through available pool
+                saveToStorage(STORAGE_KEYS.SEEN_IDS, []);
+                unseen = fresh;
+            }
+
+            if (unseen.length) {
+                const shuffled = unseen.sort(() => Math.random() - 0.5);
+                const picked = shuffled.slice(0, 6);
+                pool[shelfKey] = shuffled.slice(6);
+                saveToStorage(STORAGE_KEYS.SHELF_POOL, pool);
+                markSeenIds(picked.map((d) => d.identifier));
+                el.innerHTML = '';
+                renderBooks(picked, cfg.container, !!cfg.priority);
+                if (isRefresh && pool[shelfKey].length < 10) refillShelfPool(shelfKey);
+                return;
             }
             el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">নেটওয়ার্ক সমস্যার কারণে বই লোড হয়নি — আবার চেষ্টা করুন</div>';
         }
@@ -2379,7 +2543,7 @@
         async function refreshShelf(shelfKey) {
             const btn = document.getElementById(shelfConfig[shelfKey].btn);
             btn.classList.add('spinning');
-            await loadShelf(shelfKey);
+            await loadShelf(shelfKey, true);
             btn.classList.remove('spinning');
         }
 
@@ -2438,6 +2602,16 @@
                 let docs = data.response?.docs || [];
 
                 if (!append && !docs.length) {
+                    data = await queryCatalog(activeSearchState.query, {
+                        rows: 24,
+                        page: activeSearchState.page,
+                        sort: activeSearchState.sort,
+                        filter: READABLE_FILTER_BROAD
+                    });
+                    docs = data.response?.docs || [];
+                }
+
+                if (!append && !docs.length) {
                     const fallbackUrl = `${LIBRARY_API}/advancedsearch.php?q=(${encodeURIComponent(activeSearchState.query)}) AND mediatype:texts&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=language&fl[]=year&fl[]=downloads&fl[]=imagecount&output=json&rows=24&page=${activeSearchState.page}&sort[]=${encodeURIComponent(activeSearchState.sort)}`;
                     const res = await fetch(fallbackUrl);
                     data = await res.json();
@@ -2447,7 +2621,7 @@
                 if (!append) grid.innerHTML = '';
 
                 if (docs.length) {
-                    renderBooks(docs, 'resultsBooks');
+                    renderBooks(docs, 'resultsBooks', !append);
                     activeSearchState.totalFound = data.response?.numFound || docs.length;
                     titleEl.innerHTML = `<span class="section-badge search"><i class="fas fa-search"></i></span> "${escapeHtml(activeSearchState.label)}" (${activeSearchState.totalFound.toLocaleString('en-US')})`;
                     const loadedCount = grid.querySelectorAll('.book-card').length;
@@ -2466,7 +2640,7 @@
             }
         }
 
-        function renderBooks(books, containerId) {
+        function renderBooks(books, containerId, prioritizeCovers = false) {
             const container = document.getElementById(containerId);
             const frag = document.createDocumentFragment();
 
@@ -2504,7 +2678,7 @@
                         </button>
                     </div>
                     <div class="book-cover">
-                        ${buildCoverMarkup(bookId, title, author)}
+                        ${buildCoverMarkup(bookId, title, author, prioritizeCovers && idx < 6)}
                         <div class="book-hover-bar">
                             <button type="button" class="hover-read-btn" onclick="event.stopPropagation(); openBookById('${escapeHtml(bookId)}')">
                                 ${progress ? 'পড়া চালিয়ে যান' : 'এখনই পড়ুন'}
@@ -2633,7 +2807,7 @@
                 knownTotalPages = offlineData.pages.length;
                 await renderOfflineBook(offlineData.pages, thisSessionId);
             } else {
-                await streamRemoteBook(bookId, thisSessionId);
+                await streamRemoteBook(bookId, thisSessionId, savedProgress?.page || 1);
             }
 
             if (thisSessionId !== renderAbortId) {
@@ -2675,59 +2849,69 @@
             updateReaderVisibilityByMode();
         }
 
-        async function streamRemoteBook(bookId, sessionId) {
+        function buildPageUrl(streamState, pageIndex) {
+            if (streamState.jp2Prefix && streamState.d1 && streamState.dir) {
+                const pad = String(pageIndex).padStart(4, '0');
+                const zipPath = `${streamState.dir}/${streamState.jp2Prefix}_jp2.zip`;
+                const filePath = `${streamState.jp2Prefix}_jp2/${streamState.jp2Prefix}_${pad}.jp2`;
+                return `https://${streamState.d1}/BookReader/BookReaderImages.php?zip=${encodeURIComponent(zipPath)}&file=${encodeURIComponent(filePath)}&id=${encodeURIComponent(streamState.bookId)}&scale=4&rotate=0`;
+            }
+            return `${LIBRARY_API}/download/${encodeURIComponent(streamState.bookId)}/page/n${pageIndex}_medium.jpg`;
+        }
+
+        async function streamRemoteBook(bookId, sessionId, resumePage = 1) {
             const container = document.getElementById('pagesContainer');
             const loadingBar = document.getElementById('loadingBar');
             const loadingPercent = document.getElementById('loadingPercent');
             const loadingStatus = document.getElementById('loadingStatus');
 
+            const state = {
+                bookId,
+                sessionId,
+                d1: '',
+                dir: '',
+                jp2Prefix: '',
+                nextRawIndex: 0,
+                consecutiveErrors: 0,
+                finished: false,
+                loadingBatch: false,
+                maxCap: 900
+            };
+            readerStreamState = state;
+
             try {
                 const metaRes = await fetch(`${LIBRARY_API}/metadata/${encodeURIComponent(bookId)}`);
                 const meta = await metaRes.json();
+                if (sessionId !== renderAbortId) return;
+
+                state.d1 = meta.d1 || '';
+                state.dir = meta.dir || '';
+                const jp2File = (meta.files || []).find((f) => f.name && f.name.endsWith('_jp2.zip'));
+                if (jp2File) {
+                    state.jp2Prefix = jp2File.name.replace(/_jp2\.zip$/i, '');
+                }
+
                 const metaCount = parseInt(meta.metadata?.imagecount || '0', 10);
                 if (metaCount > 0) {
                     knownTotalPages = metaCount;
+                    state.maxCap = Math.min(metaCount, 1200);
                     document.getElementById('totalPages').textContent = knownTotalPages;
                 }
             } catch {
-                // Continue even if metadata endpoint is slow
+                // Fallback to /page/n*_medium.jpg if metadata fetch fails
             }
 
-            let pageIndex = 0;
-            let consecutiveErrors = 0;
-            const maxErrors = 4;
-            const maxCap = knownTotalPages > 0 ? Math.min(knownTotalPages, 1200) : 900;
+            loadingBar.style.inlineSize = '30%';
+            loadingPercent.textContent = '30%';
+            loadingStatus.textContent = 'প্রথম পৃষ্ঠাগুলো দ্রুত লোড হচ্ছে...';
 
-            while (pageIndex < maxCap && consecutiveErrors < maxErrors) {
-                if (sessionId !== renderAbortId || !document.getElementById('readerDialog').open) return;
-
-                const result = await fetchPageImage(bookId, pageIndex);
+            const initialTarget = Math.min(Math.max(6, resumePage + 2), 24);
+            while (loadedPageImages.length < initialTarget && !state.finished) {
+                await loadNextPageBatch(6);
                 if (sessionId !== renderAbortId) return;
-
-                if (result.success) {
-                    consecutiveErrors = 0;
-                    // Skip tiny square icon pages (e.g. digitization logo cards)
-                    if (!result.isIcon) {
-                        const displayIndex = loadedPageImages.length;
-                        loadedPageImages.push(result.src);
-                        appendPageNode(container, displayIndex, result.src);
-                        totalLoadedPages = loadedPageImages.length;
-                        document.getElementById('totalPages').textContent = knownTotalPages || totalLoadedPages;
-                        if (displayIndex === 0) {
-                            document.getElementById('loadingScreen').classList.add('hidden');
-                            document.getElementById('currentPage').textContent = '1';
-                        }
-                        updateReaderVisibilityByMode();
-                    }
-                    const denom = knownTotalPages || Math.max(pageIndex + 10, 30);
-                    const pct = Math.min(98, Math.round(((pageIndex + 1) / denom) * 100));
-                    loadingBar.style.inlineSize = `${pct}%`;
-                    loadingPercent.textContent = `${pct}%`;
-                    loadingStatus.textContent = `পৃষ্ঠা ${pageIndex + 1} লোড হয়েছে`;
-                    pageIndex += 1;
-                } else {
-                    consecutiveErrors += 1;
-                    pageIndex += 1;
+                if (loadedPageImages.length > 0) {
+                    document.getElementById('loadingScreen').classList.add('hidden');
+                    document.getElementById('currentPage').textContent = '1';
                 }
             }
 
@@ -2743,16 +2927,99 @@
                 return;
             }
 
-            document.getElementById('totalPages').textContent = totalLoadedPages;
-            appendEndMarker(container);
+            loadingBar.style.inlineSize = '100%';
+            loadingPercent.textContent = '100%';
+            setupPageSentinel();
             updateReaderVisibilityByMode();
         }
 
-        function fetchPageImage(bookId, pageIndex) {
+        async function loadNextPageBatch(batchSize = 6) {
+            const state = readerStreamState;
+            if (!state || state.finished || state.loadingBatch) return;
+            if (state.sessionId !== renderAbortId || !document.getElementById('readerDialog').open) return;
+
+            state.loadingBatch = true;
+            const container = document.getElementById('pagesContainer');
+            const sentinel = document.getElementById('pageSentinel');
+            if (sentinel) sentinel.remove();
+
+            const indices = [];
+            for (let i = 0; i < batchSize && state.nextRawIndex < state.maxCap; i++) {
+                indices.push(state.nextRawIndex++);
+            }
+
+            if (!indices.length) {
+                state.finished = true;
+                state.loadingBatch = false;
+                appendEndMarker(container);
+                return;
+            }
+
+            const results = await Promise.all(
+                indices.map((idx) => fetchPageImage(buildPageUrl(state, idx)))
+            );
+
+            if (state.sessionId !== renderAbortId) {
+                state.loadingBatch = false;
+                return;
+            }
+
+            for (const res of results) {
+                if (res.success) {
+                    state.consecutiveErrors = 0;
+                    if (!res.isIcon) {
+                        const displayIndex = loadedPageImages.length;
+                        loadedPageImages.push(res.src);
+                        appendPageNode(container, displayIndex, res.src);
+                        totalLoadedPages = loadedPageImages.length;
+                    }
+                } else {
+                    state.consecutiveErrors += 1;
+                }
+            }
+
+            document.getElementById('totalPages').textContent = knownTotalPages || totalLoadedPages;
+
+            if (state.consecutiveErrors >= 4 || state.nextRawIndex >= state.maxCap) {
+                state.finished = true;
+                document.getElementById('totalPages').textContent = totalLoadedPages;
+                appendEndMarker(container);
+            } else {
+                setupPageSentinel();
+            }
+
+            updateReaderVisibilityByMode();
+            state.loadingBatch = false;
+        }
+
+        function setupPageSentinel() {
+            const state = readerStreamState;
+            if (!state || state.finished) return;
+            const container = document.getElementById('pagesContainer');
+            let sentinel = document.getElementById('pageSentinel');
+            if (!sentinel) {
+                sentinel = document.createElement('div');
+                sentinel.id = 'pageSentinel';
+                sentinel.style.cssText = 'padding:16px;text-align:center;';
+                sentinel.innerHTML = `<button type="button" class="action-chip" onclick="loadNextPageBatch(6)"><i class="fas fa-plus"></i> আরও পৃষ্ঠা লোড করুন</button>`;
+            }
+            container.appendChild(sentinel);
+
+            if (pageObserver) pageObserver.disconnect();
+            if ('IntersectionObserver' in window) {
+                pageObserver = new IntersectionObserver((entries) => {
+                    if (entries.some((e) => e.isIntersecting) && readerMode === 'scroll') {
+                        loadNextPageBatch(6);
+                    }
+                }, { root: document.getElementById('readerBody'), rootMargin: '600px' });
+                pageObserver.observe(sentinel);
+            }
+        }
+
+        function fetchPageImage(src) {
             return new Promise((resolve) => {
                 const img = new Image();
                 let done = false;
-                const src = `${LIBRARY_API}/download/${encodeURIComponent(bookId)}/page/n${pageIndex}_medium.jpg`;
 
                 const finish = (payload) => {
                     if (done) return;
@@ -2766,7 +3033,7 @@
                 };
                 img.onerror = () => finish({ success: false });
                 img.src = src;
-                setTimeout(() => finish({ success: false }), 9000);
+                setTimeout(() => finish({ success: false }), 7500);
             });
         }
 
@@ -2776,7 +3043,7 @@
             card.id = `page-${idx}`;
             card.style.inlineSize = `${Math.round(760 * currentZoom)}px`;
             card.innerHTML = `
-                <img src="${src}" alt="পৃষ্ঠা ${idx + 1}" loading="lazy">
+                <img src="${src}" alt="পৃষ্ঠা ${idx + 1}" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
                 <div class="page-caption">পৃষ্ঠা ${idx + 1}</div>
             `;
             container.appendChild(card);
@@ -2872,9 +3139,13 @@
             }
         }
 
-        function stepSinglePage(delta) {
+        async function stepSinglePage(delta) {
             if (!totalLoadedPages) return;
-            const next = Math.max(1, Math.min(totalLoadedPages, currentReadingPage + delta));
+            const target = Math.max(1, currentReadingPage + delta);
+            if (target >= totalLoadedPages - 1 && readerStreamState && !readerStreamState.finished) {
+                await loadNextPageBatch(6);
+            }
+            const next = Math.max(1, Math.min(totalLoadedPages, target));
             jumpToPageNumber(next);
         }
 
@@ -2949,6 +3220,11 @@
         function closeReader() {
             renderAbortId += 1;
             isBookLoading = false;
+            if (pageObserver) {
+                pageObserver.disconnect();
+                pageObserver = null;
+            }
+            readerStreamState = null;
             if (currentBookId && totalLoadedPages > 0) {
                 saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
             }
@@ -3117,6 +3393,11 @@
         document.getElementById('readerDialog').addEventListener('close', () => {
             renderAbortId += 1;
             isBookLoading = false;
+            if (pageObserver) {
+                pageObserver.disconnect();
+                pageObserver = null;
+            }
+            readerStreamState = null;
             if (currentBookId && totalLoadedPages > 0) {
                 saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
             }
