@@ -232,6 +232,140 @@
             place-items: center;
         }
 
+        .auth-pill {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(6, 182, 212, 0.12));
+            border-color: var(--border-strong);
+        }
+
+        .auth-pill.signed-in {
+            padding: 5px 11px 5px 6px;
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        .auth-avatar {
+            inline-size: 24px;
+            block-size: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--green);
+            flex-shrink: 0;
+        }
+
+        .auth-name {
+            max-inline-size: 86px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .google-g-icon {
+            inline-size: 15px;
+            block-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .sync-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 14px;
+            margin-block-end: 14px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.13), rgba(6, 182, 212, 0.08));
+            border: 1px solid var(--border-strong);
+        }
+
+        .sync-strip.synced {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.28);
+        }
+
+        .sync-strip-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            flex: 1 1 200px;
+        }
+
+        .sync-strip-text strong {
+            color: var(--text);
+        }
+
+        .google-login-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: #ffffff;
+            color: #111827;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .google-login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .account-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            margin-block-end: 16px;
+        }
+
+        .account-profile img {
+            inline-size: 56px;
+            block-size: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green);
+            flex-shrink: 0;
+        }
+
+        .account-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-block-end: 16px;
+        }
+
+        .account-stat {
+            padding: 12px 8px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .account-stat .num {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-light);
+        }
+
+        .account-stat .lbl {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-block-start: 2px;
+        }
+
         /* Mission Strip */
         .mission-strip {
             border-bottom: 1px solid var(--border);
@@ -1652,6 +1786,16 @@
             </button>
 
             <div class="header-actions">
+                <button type="button" class="nav-pill auth-pill" id="authNavBtn" onclick="handleAuthButtonClick()" title="Google দিয়ে ১-ক্লিক লগইন ও ক্লাউড সিঙ্ক">
+                    <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
+                        <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
+                    </svg>
+                    <span class="auth-name">লগইন</span>
+                </button>
                 <button type="button" class="nav-pill" data-kind="history" onclick="openLibraryModal('history')" title="পড়া হয়েছে">
                     <i class="fas fa-history"></i>
                     <span class="label">পড়া হয়েছে</span>
@@ -1820,6 +1964,7 @@
             <button type="button" class="dialog-close" onclick="closeDialog('libraryDialog')" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button>
         </div>
         <div class="dialog-body">
+            <div id="librarySyncStrip"></div>
             <div class="lib-tabs">
                 <button type="button" class="lib-tab" data-tab="history" onclick="switchLibraryTab('history')">পড়া হয়েছে</button>
                 <button type="button" class="lib-tab" data-tab="favorites" onclick="switchLibraryTab('favorites')">পছন্দের</button>
@@ -1827,6 +1972,15 @@
             </div>
             <div id="libraryList"></div>
         </div>
+    </dialog>
+
+    <!-- Google Account & Cloud Sync Modal -->
+    <dialog id="accountDialog" closedby="any" aria-labelledby="accountDialogTitle">
+        <div class="dialog-header">
+            <h1 id="accountDialogTitle"><i class="fas fa-cloud-check" style="color: var(--green);"></i> আমার একাউন্ট ও ক্লাউড সিঙ্ক</h1>
+            <button type="button" class="dialog-close" onclick="closeDialog('accountDialog')" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="dialog-body" id="accountBody"></div>
     </dialog>
 
     <!-- Native About Modal -->
@@ -1957,6 +2111,7 @@
         const STORAGE_KEYS = {
             HISTORY: 'boighor_history',
             FAVORITES: 'boighor_favorites',
+            FAV_REMOVED: 'boighor_fav_removed',
             PROGRESS: 'boighor_progress',
             OFFLINE: 'boighor_offline',
             THEME: 'boighor_theme',
@@ -2214,11 +2369,26 @@
         }
 
         // ==================== LIBRARY DATA ====================
-        function saveReadingProgress(bookId, page, totalPages) {
+        function saveReadingProgress(bookId, page, totalPages, immediateCloud = false) {
+            const safePage = Math.max(1, Math.min(50000, Math.round(page || 1)));
+            const safeTotal = Math.max(safePage, Math.min(50000, Math.round(totalPages || knownTotalPages || safePage)));
             const progress = getFromStorage(STORAGE_KEYS.PROGRESS);
-            progress[bookId] = { page, totalPages: Math.max(page, totalPages || 1), timestamp: Date.now() };
+            const now = Date.now();
+            progress[bookId] = { page: safePage, totalPages: safeTotal, timestamp: now };
             saveToStorage(STORAGE_KEYS.PROGRESS, progress);
             renderContinueBanner();
+            refreshVisibleCardStates();
+            if (window.boighorCloud?.syncProgress) {
+                const cached = bookCache.get(bookId);
+                const histItem = getFromStorage(STORAGE_KEYS.HISTORY)[bookId];
+                window.boighorCloud.syncProgress(bookId, {
+                    title: cached?.title || histItem?.title || currentBookTitle || 'বই',
+                    author: cached?.author || histItem?.author || currentBookAuthor || 'অজানা লেখক',
+                    lastPage: safePage,
+                    totalPages: safeTotal,
+                    progressTimestamp: now
+                }, immediateCloud);
+            }
         }
 
         function getReadingProgress(bookId) {
@@ -2227,9 +2397,13 @@
 
         function addToHistory(bookId, title, author) {
             const history = getFromStorage(STORAGE_KEYS.HISTORY);
-            history[bookId] = { title, author, timestamp: Date.now() };
+            const now = Date.now();
+            history[bookId] = { title, author, timestamp: now };
             saveToStorage(STORAGE_KEYS.HISTORY, history);
             updateBadges();
+            if (window.boighorCloud?.syncHistory) {
+                window.boighorCloud.syncHistory(bookId, { title, author, historyTimestamp: now });
+            }
         }
 
         function getSortedList(storageKey) {
@@ -2245,15 +2419,25 @@
 
         function toggleFavorite(bookId, title, author) {
             const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            const favRemoved = getFromStorage(STORAGE_KEYS.FAV_REMOVED);
+            const now = Date.now();
             let added = false;
             if (favorites[bookId]) {
                 delete favorites[bookId];
+                favRemoved[bookId] = now;
             } else {
-                favorites[bookId] = { title, author, timestamp: Date.now() };
+                favorites[bookId] = { title, author, timestamp: now };
+                delete favRemoved[bookId];
                 added = true;
             }
             saveToStorage(STORAGE_KEYS.FAVORITES, favorites);
+            saveToStorage(STORAGE_KEYS.FAV_REMOVED, favRemoved);
             updateBadges();
+            refreshVisibleCardStates();
+            if (document.getElementById('libraryDialog')?.open) renderLibraryTab();
+            if (window.boighorCloud?.syncFavorite) {
+                window.boighorCloud.syncFavorite(bookId, { title, author, isFavorite: added, favTimestamp: now });
+            }
             showToast(added ? 'পছন্দের তালিকায় যোগ হয়েছে ❤️' : 'পছন্দের তালিকা থেকে সরানো হয়েছে');
             return added;
         }
@@ -2314,6 +2498,9 @@
             const list = getFromStorage(STORAGE_KEYS.RECENT_SEARCHES, []);
             const next = [term, ...list.filter((x) => x !== term)].slice(0, 6);
             saveToStorage(STORAGE_KEYS.RECENT_SEARCHES, next);
+            if (window.boighorCloud?.syncRecentSearches) {
+                window.boighorCloud.syncRecentSearches(next);
+            }
         }
 
         function renderSearchSuggestions(val) {
@@ -2666,6 +2853,7 @@
 
                 const card = document.createElement('article');
                 card.className = 'book-card';
+                card.dataset.bookId = bookId;
                 card.style.animationDelay = `${Math.min(idx, 10) * 0.03}s`;
                 card.innerHTML = `
                     <div class="book-badges">
@@ -2816,9 +3004,9 @@
             }
 
             loadingScreen.classList.add('hidden');
-            if (savedProgress && savedProgress.page > 1) {
-                setTimeout(() => jumpToPageNumber(savedProgress.page), 220);
-            } else {
+            if (offlineData?.pages?.length && savedProgress && savedProgress.page > 1) {
+                jumpToPageNumber(savedProgress.page, true);
+            } else if (!savedProgress || savedProgress.page <= 1) {
                 document.getElementById('readerBody').scrollTop = 0;
             }
 
@@ -2903,15 +3091,55 @@
 
             loadingBar.style.inlineSize = '30%';
             loadingPercent.textContent = '30%';
-            loadingStatus.textContent = 'প্রথম পৃষ্ঠাগুলো দ্রুত লোড হচ্ছে...';
+            loadingStatus.textContent = resumePage > 1
+                ? `পৃষ্ঠা ${resumePage} সরাসরি প্রস্তুত হচ্ছে...`
+                : 'প্রথম পৃষ্ঠাগুলো দ্রুত লোড হচ্ছে...';
 
-            const initialTarget = Math.min(Math.max(6, resumePage + 2), 24);
-            while (loadedPageImages.length < initialTarget && !state.finished) {
-                await loadNextPageBatch(6);
+            let jumpedDirectly = false;
+            const targetResume = Math.max(1, resumePage || 1);
+
+            if (targetResume >= 7 && state.jp2Prefix && state.d1 && state.dir) {
+                const resumeIdx = Math.max(0, Math.min(targetResume - 1, (state.maxCap || 900) - 1));
+                const probe = await fetchPageImage(buildPageUrl(state, resumeIdx));
                 if (sessionId !== renderAbortId) return;
-                if (loadedPageImages.length > 0) {
-                    document.getElementById('loadingScreen').classList.add('hidden');
-                    document.getElementById('currentPage').textContent = '1';
+
+                if (probe.success && !probe.isIcon) {
+                    for (let i = 0; i < resumeIdx; i++) {
+                        const priorSrc = buildPageUrl(state, i);
+                        loadedPageImages.push(priorSrc);
+                        appendPageNode(container, i, priorSrc, true);
+                    }
+                    totalLoadedPages = loadedPageImages.length;
+                    state.nextRawIndex = resumeIdx;
+                    await loadNextPageBatch(6);
+                    if (sessionId !== renderAbortId) return;
+
+                    const landingPage = Math.min(targetResume, totalLoadedPages);
+                    currentReadingPage = landingPage;
+                    updateProgressDisplay();
+                    updateReaderVisibilityByMode();
+                    jumpToPageNumber(landingPage, true);
+                    requestAnimationFrame(() => jumpToPageNumber(landingPage, true));
+                    loadingScreen.classList.add('hidden');
+                    jumpedDirectly = true;
+                }
+            }
+
+            if (!jumpedDirectly) {
+                const initialTarget = Math.min(Math.max(6, targetResume + 2), 60);
+                while (loadedPageImages.length < initialTarget && !state.finished) {
+                    await loadNextPageBatch(6);
+                    if (sessionId !== renderAbortId) return;
+                    if (loadedPageImages.length > 0 && (targetResume <= 1 || loadedPageImages.length >= targetResume || state.finished)) {
+                        const landingPage = targetResume > 1 ? Math.min(targetResume, loadedPageImages.length) : 1;
+                        currentReadingPage = landingPage;
+                        document.getElementById('currentPage').textContent = String(landingPage);
+                        updateProgressDisplay();
+                        if (targetResume > 1) {
+                            requestAnimationFrame(() => jumpToPageNumber(landingPage, true));
+                        }
+                        loadingScreen.classList.add('hidden');
+                    }
                 }
             }
 
@@ -3037,13 +3265,14 @@
             });
         }
 
-        function appendPageNode(container, idx, src) {
+        function appendPageNode(container, idx, src, forceLazy = false) {
             const card = document.createElement('div');
             card.className = 'page-card';
             card.id = `page-${idx}`;
             card.style.inlineSize = `${Math.round(760 * currentZoom)}px`;
+            const isEager = !forceLazy && idx < 4;
             card.innerHTML = `
-                <img src="${src}" alt="পৃষ্ঠা ${idx + 1}" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+                <img src="${src}" alt="পৃষ্ঠা ${idx + 1}" loading="${isEager ? 'eager' : 'lazy'}" decoding="async"${forceLazy ? ' fetchpriority="low"' : ''}>
                 <div class="page-caption">পৃষ্ঠা ${idx + 1}</div>
             `;
             container.appendChild(card);
@@ -3149,19 +3378,26 @@
             jumpToPageNumber(next);
         }
 
-        function jumpToPageNumber(pageNum) {
+        function jumpToPageNumber(pageNum, instant = false) {
             const target = Math.max(1, Math.min(totalLoadedPages || 1, pageNum));
             currentReadingPage = target;
             updateProgressDisplay();
+            const body = document.getElementById('readerBody');
             if (readerMode === 'single') {
                 updateReaderVisibilityByMode();
-                document.getElementById('readerBody').scrollTop = 0;
+                if (body) body.scrollTop = 0;
             } else {
                 const el = document.getElementById(`page-${target - 1}`);
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (el && body) {
+                    if (instant) {
+                        body.scrollTop = Math.max(0, el.offsetTop - 12);
+                    } else {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
             }
             if (currentBookId && totalLoadedPages > 0) {
-                saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
+                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages));
             }
         }
 
@@ -3226,7 +3462,7 @@
             }
             readerStreamState = null;
             if (currentBookId && totalLoadedPages > 0) {
-                saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
+                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
             }
             closeDialog('readerDialog');
             document.getElementById('pagesContainer').innerHTML = '';
@@ -3244,8 +3480,8 @@
                     if (currentReadingPage !== i + 1) {
                         currentReadingPage = i + 1;
                         updateProgressDisplay();
-                        if (currentBookId && currentReadingPage % 2 === 0) {
-                            saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
+                        if (currentBookId) {
+                            saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages));
                         }
                     }
                     break;
@@ -3253,12 +3489,137 @@
             }
         });
 
-        // ==================== LIBRARY & ABOUT MODALS ====================
+        // ==================== LIBRARY, ACCOUNT & CLOUD HELPERS ====================
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/"/g, '&quot;');
+        }
+
+        function handleAuthButtonClick() {
+            if (window.boighorCloud?.currentUser) {
+                openAccountModal();
+            } else if (window.boighorCloud?.signIn) {
+                window.boighorCloud.signIn();
+            } else {
+                showToast('গুগল লগইন প্রস্তুত হচ্ছে, ১ সেকেন্ড পর আবার চাপুন');
+            }
+        }
+
+        function renderLibrarySyncStrip() {
+            const strip = document.getElementById('librarySyncStrip');
+            if (!strip) return;
+            const user = window.boighorCloud?.currentUser;
+            if (user) {
+                strip.innerHTML = `
+                    <div class="sync-strip synced">
+                        <div class="sync-strip-text">
+                            <i class="fas fa-check-circle" style="color: var(--green);"></i>
+                            <strong>${escapeHtml(user.displayName || user.email || 'Google অ্যাকাউন্ট')}</strong> — ক্লাউড সিঙ্ক সক্রিয় আছে
+                        </div>
+                        <button type="button" class="action-chip" onclick="closeDialog('libraryDialog'); openAccountModal();">অ্যাকাউন্ট</button>
+                    </div>
+                `;
+            } else {
+                strip.innerHTML = `
+                    <div class="sync-strip">
+                        <div class="sync-strip-text">
+                            <strong>ক্লাউড সিঙ্ক বন্ধ আছে</strong> — ১-ক্লিকে Google লগইন করলে আপনার সব পড়া বই, ফেভারিট ও পৃষ্ঠা নম্বর স্থায়ীভাবে সংরক্ষিত থাকবে।
+                        </div>
+                        <button type="button" class="google-login-btn" onclick="window.boighorCloud?.signIn?.()">
+                            <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
+                                <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
+                                <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
+                            </svg>
+                            Google দিয়ে লগইন
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function openAccountModal() {
+            const user = window.boighorCloud?.currentUser;
+            if (!user) {
+                handleAuthButtonClick();
+                return;
+            }
+            const body = document.getElementById('accountBody');
+            const hCount = Object.keys(getFromStorage(STORAGE_KEYS.HISTORY)).length;
+            const fCount = Object.keys(getFromStorage(STORAGE_KEYS.FAVORITES)).length;
+            const pCount = Object.keys(getFromStorage(STORAGE_KEYS.PROGRESS)).length;
+            const photo = user.photoURL || './favicon.png';
+            body.innerHTML = `
+                <div class="account-profile">
+                    <img src="${escapeAttr(photo)}" alt="${escapeAttr(user.displayName || 'User')}" referrerpolicy="no-referrer">
+                    <div style="min-inline-size:0;">
+                        <div style="font-size:1.05rem;font-weight:800;">${escapeHtml(user.displayName || 'পাঠক')}</div>
+                        <div style="font-size:0.82rem;color:var(--text-muted);word-break:break-word;">${escapeHtml(user.email || '')}</div>
+                        <div style="margin-block-start:6px;font-size:0.74rem;color:var(--green);font-weight:700;">
+                            <i class="fas fa-cloud-check"></i> রিয়েল-টাইম ক্লাউড সিঙ্ক চালু আছে
+                        </div>
+                    </div>
+                </div>
+                <div class="account-stats">
+                    <div class="account-stat"><div class="num">${hCount}</div><div class="lbl">পড়া হয়েছে</div></div>
+                    <div class="account-stat"><div class="num">${fCount}</div><div class="lbl">ফেভারিট বই</div></div>
+                    <div class="account-stat"><div class="num">${pCount}</div><div class="lbl">চলমান অগ্রগতি</div></div>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-block-end:16px;line-height:1.55;">
+                    আপনার সব পড়া বই, পছন্দের তালিকা এবং সর্বশেষ পড়া পৃষ্ঠা নম্বর স্বয়ংক্রিয়ভাবে আপনার Google অ্যাকাউন্টে সংরক্ষিত হচ্ছে। যেকোনো ডিভাইস থেকে লগইন করলেই ঠিক আগের পৃষ্ঠা থেকেই শুরু করতে পারবেন।
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="continue-btn" onclick="window.boighorCloud?.syncNow?.()">
+                        <i class="fas fa-sync-alt"></i> এখনই সিঙ্ক করুন
+                    </button>
+                    <button type="button" class="action-chip" style="color:var(--danger);border-color:rgba(239,68,68,0.35);" onclick="closeDialog('accountDialog'); window.boighorCloud?.signOut?.();">
+                        <i class="fas fa-sign-out-alt"></i> লগআউট
+                    </button>
+                </div>
+            `;
+            openDialog('accountDialog');
+        }
+
+        function refreshVisibleCardStates() {
+            document.querySelectorAll('.book-card[data-book-id]').forEach((card) => {
+                const bookId = card.dataset.bookId;
+                if (!bookId) return;
+                const favBtn = card.querySelector('.fav-toggle');
+                if (favBtn) favBtn.classList.toggle('active', isFavorite(bookId));
+                const stack = card.querySelector('.badge-stack');
+                const prog = getReadingProgress(bookId);
+                if (stack) {
+                    const isOffline = isOfflineAvailable(bookId);
+                    const pct = prog && prog.totalPages ? Math.round((prog.page / prog.totalPages) * 100) : 0;
+                    stack.innerHTML = `
+                        ${prog ? `<span class="mini-badge progress">${pct}% পড়া</span>` : ''}
+                        ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> অফলাইন</span>` : ''}
+                    `;
+                }
+                const hoverBtn = card.querySelector('.hover-read-btn');
+                if (hoverBtn) {
+                    hoverBtn.textContent = prog ? 'পড়া চালিয়ে যান' : 'এখনই পড়ুন';
+                }
+            });
+            if (currentBookId) updateReaderButtons();
+        }
+
+        function refreshAllLibraryViews() {
+            updateBadges();
+            renderContinueBanner();
+            refreshVisibleCardStates();
+            renderLibrarySyncStrip();
+            if (document.getElementById('libraryDialog')?.open) renderLibraryTab();
+            if (document.getElementById('accountDialog')?.open) openAccountModal();
+        }
+
         function openAboutModal() {
             openDialog('aboutDialog');
         }
 
         function openLibraryModal(tab = 'history') {
+            renderLibrarySyncStrip();
             switchLibraryTab(tab);
             openDialog('libraryDialog');
         }
@@ -3316,7 +3677,7 @@
                 `;
                 row.addEventListener('click', () => {
                     closeDialog('libraryDialog');
-                    openBook(book.id, book.title || 'বই', book.author || 'অজানা লেখক');
+                    openBook(book.id, book.title || 'বই', book.author || 'অজানা লেখক', prog?.totalPages || 0);
                 });
                 row.querySelector('.list-del-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -3335,13 +3696,25 @@
             const data = getFromStorage(keyMap[currentLibraryTab]);
             delete data[bookId];
             saveToStorage(keyMap[currentLibraryTab], data);
+            if (currentLibraryTab === 'favorites') {
+                const favRemoved = getFromStorage(STORAGE_KEYS.FAV_REMOVED);
+                favRemoved[bookId] = Date.now();
+                saveToStorage(STORAGE_KEYS.FAV_REMOVED, favRemoved);
+                if (window.boighorCloud?.syncFavorite) {
+                    window.boighorCloud.syncFavorite(bookId, { isFavorite: false, favTimestamp: Date.now() });
+                }
+            }
             if (currentLibraryTab === 'history') {
                 const prog = getFromStorage(STORAGE_KEYS.PROGRESS);
                 delete prog[bookId];
                 saveToStorage(STORAGE_KEYS.PROGRESS, prog);
                 renderContinueBanner();
+                if (window.boighorCloud?.removeHistory) {
+                    window.boighorCloud.removeHistory(bookId);
+                }
             }
             updateBadges();
+            refreshVisibleCardStates();
             renderLibraryTab();
         }
 
@@ -3399,7 +3772,19 @@
             }
             readerStreamState = null;
             if (currentBookId && totalLoadedPages > 0) {
-                saveReadingProgress(currentBookId, currentReadingPage, totalLoadedPages);
+                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
+            }
+        });
+
+        window.addEventListener('pagehide', () => {
+            if (currentBookId && totalLoadedPages > 0) {
+                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden' && currentBookId && totalLoadedPages > 0) {
+                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
             }
         });
 
@@ -3410,6 +3795,398 @@
         loadShelf('islamic');
         loadShelf('bangla');
         loadShelf('featured');
+    </script>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            onAuthStateChanged,
+            signOut as firebaseSignOut
+        } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            deleteDoc,
+            collection,
+            getDocs,
+            onSnapshot
+        } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA8oHj7P5oVfmeIzVipOFXM4XegZc6s4U4",
+            authDomain: "boighor-library-a8a28.firebaseapp.com",
+            projectId: "boighor-library-a8a28",
+            storageBucket: "boighor-library-a8a28.firebasestorage.app",
+            messagingSenderId: "512575212732",
+            appId: "1:512575212732:web:1184ecda84be86435254b9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+
+        let libraryUnsubscribe = null;
+        let userDocUnsubscribe = null;
+        let pendingProgressTimers = new Map();
+        const cloudDocsCache = new Map();
+
+        const GOOGLE_SVG = `<svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
+            <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
+            <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
+        </svg>`;
+
+        function toDocId(bookId) {
+            return encodeURIComponent(String(bookId)).slice(0, 300);
+        }
+
+        function sanitizeBookPayload(bookId, fields) {
+            const payload = {
+                bookId: String(bookId).slice(0, 300),
+                updatedAt: Date.now()
+            };
+            if (typeof fields.title === 'string') payload.title = fields.title.slice(0, 500);
+            if (typeof fields.author === 'string') payload.author = fields.author.slice(0, 300);
+            if (typeof fields.isFavorite === 'boolean') payload.isFavorite = fields.isFavorite;
+            if (typeof fields.favTimestamp === 'number' && fields.favTimestamp >= 0) payload.favTimestamp = Math.floor(fields.favTimestamp);
+            if (typeof fields.historyTimestamp === 'number' && fields.historyTimestamp >= 0) payload.historyTimestamp = Math.floor(fields.historyTimestamp);
+            if (typeof fields.lastPage === 'number') payload.lastPage = Math.max(1, Math.min(50000, Math.round(fields.lastPage)));
+            if (typeof fields.totalPages === 'number') payload.totalPages = Math.max(1, Math.min(50000, Math.round(fields.totalPages)));
+            if (typeof fields.progressTimestamp === 'number' && fields.progressTimestamp >= 0) payload.progressTimestamp = Math.floor(fields.progressTimestamp);
+            return payload;
+        }
+
+        function updateAuthButton(user) {
+            const btn = document.getElementById('authNavBtn');
+            if (!btn) return;
+            if (user) {
+                const firstName = (user.displayName || user.email || 'প্রোফাইল').split(' ')[0];
+                const avatar = user.photoURL || './favicon.png';
+                btn.classList.add('signed-in');
+                btn.title = `${user.displayName || user.email} — ক্লাউড সিঙ্ক চালু`;
+                btn.innerHTML = `
+                    <img class="auth-avatar" src="${escapeAttr(avatar)}" alt="" referrerpolicy="no-referrer">
+                    <span class="auth-name">${escapeHtml(firstName)}</span>
+                `;
+            } else {
+                btn.classList.remove('signed-in');
+                btn.title = 'Google দিয়ে ১-ক্লিক লগইন ও ক্লাউড সিঙ্ক';
+                btn.innerHTML = `${GOOGLE_SVG}<span class="auth-name">লগইন</span>`;
+            }
+        }
+
+        function applyCloudLibraryToLocal(cloudMap) {
+            const history = getFromStorage(STORAGE_KEYS.HISTORY);
+            const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            const favRemoved = getFromStorage(STORAGE_KEYS.FAV_REMOVED);
+            const progress = getFromStorage(STORAGE_KEYS.PROGRESS);
+
+            let changed = false;
+
+            for (const [bookId, docData] of cloudMap.entries()) {
+                const title = cleanText(docData.title, 'বই');
+                const author = cleanText(docData.author, 'অজানা লেখক');
+
+                if (typeof docData.historyTimestamp === 'number' && docData.historyTimestamp > 0) {
+                    if (!history[bookId] || docData.historyTimestamp > (history[bookId].timestamp || 0)) {
+                        history[bookId] = { title, author, timestamp: docData.historyTimestamp };
+                        changed = true;
+                    }
+                }
+
+                if (typeof docData.isFavorite === 'boolean') {
+                    const cloudFavTs = docData.favTimestamp || 0;
+                    const localFavTs = favorites[bookId]?.timestamp || 0;
+                    const localRemTs = favRemoved[bookId] || 0;
+
+                    if (docData.isFavorite && cloudFavTs >= localRemTs) {
+                        if (!favorites[bookId] || cloudFavTs > localFavTs) {
+                            favorites[bookId] = { title, author, timestamp: cloudFavTs || Date.now() };
+                            delete favRemoved[bookId];
+                            changed = true;
+                        }
+                    } else if (!docData.isFavorite && cloudFavTs > localFavTs) {
+                        if (favorites[bookId]) {
+                            delete favorites[bookId];
+                            changed = true;
+                        }
+                        favRemoved[bookId] = cloudFavTs;
+                    }
+                }
+
+                if (typeof docData.lastPage === 'number' && docData.lastPage >= 1) {
+                    const cloudProgTs = docData.progressTimestamp || 0;
+                    const localProg = progress[bookId];
+                    const localProgTs = localProg?.timestamp || 0;
+                    const shouldApply = !localProg ||
+                        cloudProgTs > localProgTs ||
+                        (cloudProgTs === localProgTs && docData.lastPage > localProg.page);
+                    if (shouldApply) {
+                        const page = Math.max(1, Math.round(docData.lastPage));
+                        const total = Math.max(page, Math.round(docData.totalPages || page));
+                        progress[bookId] = { page, totalPages: total, timestamp: cloudProgTs || Date.now() };
+                        changed = true;
+                    }
+                }
+            }
+
+            if (changed) {
+                saveToStorage(STORAGE_KEYS.HISTORY, history);
+                saveToStorage(STORAGE_KEYS.FAVORITES, favorites);
+                saveToStorage(STORAGE_KEYS.FAV_REMOVED, favRemoved);
+                saveToStorage(STORAGE_KEYS.PROGRESS, progress);
+            }
+            refreshAllLibraryViews();
+        }
+
+        async function pushLocalDeltasToCloud(user, cloudMap) {
+            const history = getFromStorage(STORAGE_KEYS.HISTORY);
+            const favorites = getFromStorage(STORAGE_KEYS.FAVORITES);
+            const favRemoved = getFromStorage(STORAGE_KEYS.FAV_REMOVED);
+            const progress = getFromStorage(STORAGE_KEYS.PROGRESS);
+
+            const allIds = new Set([
+                ...Object.keys(history),
+                ...Object.keys(favorites),
+                ...Object.keys(progress)
+            ]);
+
+            const writes = [];
+            for (const bookId of allIds) {
+                const cloud = cloudMap.get(bookId) || {};
+                const h = history[bookId];
+                const f = favorites[bookId];
+                const fr = favRemoved[bookId] || 0;
+                const p = progress[bookId];
+                const cached = bookCache.get(bookId);
+
+                const fields = {};
+                const title = h?.title || f?.title || cached?.title || cloud.title;
+                const author = h?.author || f?.author || cached?.author || cloud.author;
+                if (title) fields.title = title;
+                if (author) fields.author = author;
+
+                let needsWrite = false;
+                if (h && (h.timestamp || 0) > (cloud.historyTimestamp || 0)) {
+                    fields.historyTimestamp = h.timestamp || Date.now();
+                    needsWrite = true;
+                }
+                if (f && (f.timestamp || 0) > (cloud.favTimestamp || 0)) {
+                    fields.isFavorite = true;
+                    fields.favTimestamp = f.timestamp || Date.now();
+                    needsWrite = true;
+                } else if (!f && fr > (cloud.favTimestamp || 0) && cloud.isFavorite === true) {
+                    fields.isFavorite = false;
+                    fields.favTimestamp = fr;
+                    needsWrite = true;
+                }
+                if (p && ((p.timestamp || 0) > (cloud.progressTimestamp || 0) || !cloud.lastPage)) {
+                    fields.lastPage = p.page;
+                    fields.totalPages = p.totalPages || p.page;
+                    fields.progressTimestamp = p.timestamp || Date.now();
+                    needsWrite = true;
+                }
+
+                if (needsWrite) {
+                    const ref = doc(db, 'users', user.uid, 'library', toDocId(bookId));
+                    writes.push(setDoc(ref, sanitizeBookPayload(bookId, fields), { merge: true }).catch(() => {}));
+                }
+            }
+
+            if (writes.length) {
+                await Promise.all(writes);
+            }
+        }
+
+        async function writeBookDoc(bookId, fields) {
+            const user = auth.currentUser;
+            if (!user || !bookId) return;
+            try {
+                const ref = doc(db, 'users', user.uid, 'library', toDocId(bookId));
+                await setDoc(ref, sanitizeBookPayload(bookId, fields), { merge: true });
+            } catch (err) {
+                console.warn('Cloud sync write skipped:', err?.code || err);
+            }
+        }
+
+        async function syncUserProfileDoc(user) {
+            try {
+                const ref = doc(db, 'users', user.uid);
+                const localSearches = getFromStorage(STORAGE_KEYS.RECENT_SEARCHES, []).slice(0, 20);
+                const snap = await getDoc(ref);
+                let mergedSearches = localSearches;
+                if (snap.exists()) {
+                    const cloudSearches = Array.isArray(snap.data().recentSearches) ? snap.data().recentSearches : [];
+                    mergedSearches = [...new Set([...localSearches, ...cloudSearches])]
+                        .filter((s) => typeof s === 'string' && s.length <= 200)
+                        .slice(0, 20);
+                    saveToStorage(STORAGE_KEYS.RECENT_SEARCHES, mergedSearches.slice(0, 6));
+                }
+                const profile = {
+                    uid: user.uid,
+                    displayName: String(user.displayName || '').slice(0, 200),
+                    email: String(user.email || '').slice(0, 320),
+                    photoURL: String(user.photoURL || '').startsWith('http') ? String(user.photoURL).slice(0, 1000) : '',
+                    recentSearches: mergedSearches,
+                    updatedAt: Date.now()
+                };
+                await setDoc(ref, profile, { merge: true });
+            } catch (err) {
+                console.warn('Profile sync skipped:', err?.code || err);
+            }
+        }
+
+        function detachListeners() {
+            if (libraryUnsubscribe) { libraryUnsubscribe(); libraryUnsubscribe = null; }
+            if (userDocUnsubscribe) { userDocUnsubscribe(); userDocUnsubscribe = null; }
+            pendingProgressTimers.forEach((t) => clearTimeout(t));
+            pendingProgressTimers.clear();
+            cloudDocsCache.clear();
+        }
+
+        async function hydrateAndSubscribe(user) {
+            detachListeners();
+            await syncUserProfileDoc(user);
+
+            try {
+                const libRef = collection(db, 'users', user.uid, 'library');
+                const snap = await getDocs(libRef);
+                cloudDocsCache.clear();
+                snap.forEach((d) => {
+                    const data = d.data();
+                    if (data?.bookId) cloudDocsCache.set(data.bookId, data);
+                });
+
+                applyCloudLibraryToLocal(cloudDocsCache);
+                await pushLocalDeltasToCloud(user, cloudDocsCache);
+
+                libraryUnsubscribe = onSnapshot(libRef, (snapshot) => {
+                    snapshot.docChanges().forEach((change) => {
+                        const data = change.doc.data();
+                        if (!data?.bookId) return;
+                        if (change.type === 'removed') {
+                            cloudDocsCache.delete(data.bookId);
+                        } else {
+                            cloudDocsCache.set(data.bookId, data);
+                        }
+                    });
+                    applyCloudLibraryToLocal(cloudDocsCache);
+                });
+            } catch (err) {
+                console.warn('Library sync setup failed:', err?.code || err);
+            }
+        }
+
+        window.boighorCloud = {
+            currentUser: null,
+            async signIn() {
+                try {
+                    const res = await signInWithPopup(auth, provider);
+                    if (res?.user) {
+                        showToast('লগইন সফল — সব বই সিঙ্ক হচ্ছে...');
+                    }
+                } catch (err) {
+                    if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
+                        await signInWithRedirect(auth, provider);
+                    } else if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
+                        console.error('Google Sign-In error:', err);
+                        showToast('লগইন করা যায়নি — আবার চেষ্টা করুন');
+                    }
+                }
+            },
+            async signOut() {
+                await firebaseSignOut(auth);
+                showToast('লগআউট সম্পন্ন হয়েছে');
+            },
+            async syncNow() {
+                if (!auth.currentUser) return;
+                showToast('ক্লাউড সিঙ্ক চলছে...');
+                await hydrateAndSubscribe(auth.currentUser);
+                showToast('সব হিস্টোরি, ফেভারিট ও পৃষ্ঠা সিঙ্ক হয়েছে ✓');
+            },
+            syncHistory(bookId, fields) {
+                writeBookDoc(bookId, fields);
+            },
+            syncFavorite(bookId, fields) {
+                writeBookDoc(bookId, fields);
+            },
+            syncProgress(bookId, fields, immediate = false) {
+                if (!auth.currentUser) return;
+                const prevTimer = pendingProgressTimers.get(bookId);
+                if (prevTimer) clearTimeout(prevTimer);
+                if (immediate) {
+                    pendingProgressTimers.delete(bookId);
+                    writeBookDoc(bookId, fields);
+                } else {
+                    const t = setTimeout(() => {
+                        pendingProgressTimers.delete(bookId);
+                        writeBookDoc(bookId, fields);
+                    }, 900);
+                    pendingProgressTimers.set(bookId, t);
+                }
+            },
+            async removeHistory(bookId) {
+                const user = auth.currentUser;
+                if (!user || !bookId) return;
+                try {
+                    const ref = doc(db, 'users', user.uid, 'library', toDocId(bookId));
+                    if (isFavorite(bookId)) {
+                        await setDoc(ref, { bookId: String(bookId).slice(0, 300), historyTimestamp: 0, updatedAt: Date.now() }, { merge: true });
+                    } else {
+                        await deleteDoc(ref);
+                    }
+                } catch (err) {
+                    console.warn('Remove history sync error:', err?.code || err);
+                }
+            },
+            async syncRecentSearches(list) {
+                const user = auth.currentUser;
+                if (!user) return;
+                try {
+                    const ref = doc(db, 'users', user.uid);
+                    await setDoc(ref, {
+                        uid: user.uid,
+                        recentSearches: list.slice(0, 20).map((s) => String(s).slice(0, 200)),
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch {}
+            }
+        };
+
+        getRedirectResult(auth).then((result) => {
+            if (result?.user) {
+                showToast(`স্বাগতম ${result.user.displayName || ''}! আপনার লাইব্রেরি ফিরে এসেছে`);
+            }
+        }).catch(() => {});
+
+        onAuthStateChanged(auth, async (user) => {
+            window.boighorCloud.currentUser = user;
+            updateAuthButton(user);
+            renderLibrarySyncStrip();
+            if (user) {
+                await hydrateAndSubscribe(user);
+                if (!sessionStorage.getItem('boighor_welcomed_' + user.uid)) {
+                    sessionStorage.setItem('boighor_welcomed_' + user.uid, '1');
+                    showToast(`স্বাগতম ${user.displayName || 'পাঠক'} — সব বই ও অগ্রগতি সিঙ্ক হয়েছে`);
+                }
+            } else {
+                detachListeners();
+                refreshAllLibraryViews();
+            }
+        });
+
+        updateAuthButton(auth.currentUser);
     </script>
 </body>
 </html>

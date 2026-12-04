@@ -1,0 +1,208 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Application: বইঘর (Boighor) Digital Library Web App
+    // Auth Provider: Firebase Authentication (Google Sign-In)
+    // Database: Cloud Firestore (Standard edition, default database)
+    //
+    // 1. Collection: users
+    //    Document ID: {userId} (must match authenticated request.auth.uid)
+    //    Access: Owner-only read, create, update, delete. No public or cross-user access (contains PII).
+    //    Fields (all optional to support partial setDoc(..., { merge: true }) writes; validated when present):
+    //      - uid: string (optional; if present must equal {userId}, immutable once set)
+    //      - displayName: string (optional; size <= 200)
+    //      - email: string (optional; size <= 320, valid email format or empty string)
+    //      - photoURL: string (optional; size <= 1000, http/https URL or empty string)
+    //      - recentSearches: list<string> (optional; max 20 items, each string size <= 200)
+    //      - updatedAt: timestamp | int (optional; if int, must be >= 0)
+    //
+    // 2. Subcollection: users/{userId}/library
+    //    Document ID: {docId} (per-book synced state document)
+    //    Access: Owner-only read (get/list), create, update, delete. No cross-user access.
+    //    Note: Parent users/{userId} existence is intentionally not required so concurrent
+    //          first-login profile & library writes do not race-fail.
+    //    Fields (all optional to support partial setDoc(..., { merge: true }) writes; validated when present):
+    //      - bookId: string (optional; size 1..300, immutable once set)
+    //      - title: string (optional; size <= 500)
+    //      - author: string (optional; size <= 300)
+    //      - isFavorite: bool (optional)
+    //      - favTimestamp: number | timestamp (optional; if number, must be >= 0)
+    //      - historyTimestamp: number | timestamp (optional; if number, must be >= 0)
+    //      - lastPage: int (optional; 1..50000)
+    //      - totalPages: int (optional; 1..50000)
+    //      - progressTimestamp: number | timestamp (optional; if number, must be >= 0)
+    //      - updatedAt: timestamp | int (optional; if int, must be >= 0)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is owner based on existing document's uid field
+    function isDocOwner() {
+      return isAuthenticated() &&
+        ('uid' in resource.data) &&
+        request.auth.uid == resource.data.uid;
+    }
+
+    // Verify uid hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified or removed once set on update
+    function uidNotModified() {
+      return !('uid' in resource.data) ||
+        (('uid' in request.resource.data) && request.resource.data.uid == resource.data.uid);
+    }
+
+    // Ensure bookId field is not modified or removed once set on update
+    function bookIdNotModified() {
+      return !('bookId' in resource.data) ||
+        (('bookId' in request.resource.data) && request.resource.data.bookId == resource.data.bookId);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate URL format (must start with https:// or http://)
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+'-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate updatedAt (Firestore timestamp or non-negative epoch int)
+    function isValidUpdatedAt(val) {
+      return val is timestamp || (val is int && val >= 0);
+    }
+
+    // Validate flexible timestamp (Firestore timestamp or non-negative number)
+    function isValidFlexTimestamp(val) {
+      return val is timestamp || (val is number && val >= 0);
+    }
+
+    // Validate a single search history string element
+    function isValidSearchTerm(term) {
+      return term is string && term.size() <= 200;
+    }
+
+    // Deep inspection of recentSearches list (max 20 strings, each <= 200 chars)
+    function isValidSearchList(items) {
+      return items is list &&
+        items.size() <= 20 &&
+        (items.size() <= 0 || isValidSearchTerm(items[0])) &&
+        (items.size() <= 1 || isValidSearchTerm(items[1])) &&
+        (items.size() <= 2 || isValidSearchTerm(items[2])) &&
+        (items.size() <= 3 || isValidSearchTerm(items[3])) &&
+        (items.size() <= 4 || isValidSearchTerm(items[4])) &&
+        (items.size() <= 5 || isValidSearchTerm(items[5])) &&
+        (items.size() <= 6 || isValidSearchTerm(items[6])) &&
+        (items.size() <= 7 || isValidSearchTerm(items[7])) &&
+        (items.size() <= 8 || isValidSearchTerm(items[8])) &&
+        (items.size() <= 9 || isValidSearchTerm(items[9])) &&
+        (items.size() <= 10 || isValidSearchTerm(items[10])) &&
+        (items.size() <= 11 || isValidSearchTerm(items[11])) &&
+        (items.size() <= 12 || isValidSearchTerm(items[12])) &&
+        (items.size() <= 13 || isValidSearchTerm(items[13])) &&
+        (items.size() <= 14 || isValidSearchTerm(items[14])) &&
+        (items.size() <= 15 || isValidSearchTerm(items[15])) &&
+        (items.size() <= 16 || isValidSearchTerm(items[16])) &&
+        (items.size() <= 17 || isValidSearchTerm(items[17])) &&
+        (items.size() <= 18 || isValidSearchTerm(items[18])) &&
+        (items.size() <= 19 || isValidSearchTerm(items[19]));
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields([
+          'uid', 'displayName', 'email', 'photoURL', 'recentSearches', 'updatedAt'
+        ]) &&
+        data.keys().size() > 0 &&
+        (!('uid' in data) || (data.uid is string && data.uid == userId)) &&
+        (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 200)) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 320 && (data.email.size() == 0 || isValidEmail(data.email)))) &&
+        (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1000 && (data.photoURL.size() == 0 || isValidUrl(data.photoURL)))) &&
+        (!('recentSearches' in data) || isValidSearchList(data.recentSearches)) &&
+        (!('updatedAt' in data) || isValidUpdatedAt(data.updatedAt));
+    }
+
+    function isValidLibraryItem(data) {
+      return hasOnlyAllowedFields([
+          'bookId', 'title', 'author', 'isFavorite', 'favTimestamp',
+          'historyTimestamp', 'lastPage', 'totalPages', 'progressTimestamp', 'updatedAt'
+        ]) &&
+        data.keys().size() > 0 &&
+        (!('bookId' in data) || (data.bookId is string && data.bookId.size() >= 1 && data.bookId.size() <= 300)) &&
+        (!('title' in data) || (data.title is string && data.title.size() <= 500)) &&
+        (!('author' in data) || (data.author is string && data.author.size() <= 300)) &&
+        (!('isFavorite' in data) || data.isFavorite is bool) &&
+        (!('favTimestamp' in data) || isValidFlexTimestamp(data.favTimestamp)) &&
+        (!('historyTimestamp' in data) || isValidFlexTimestamp(data.historyTimestamp)) &&
+        (!('lastPage' in data) || (data.lastPage is int && data.lastPage >= 1 && data.lastPage <= 50000)) &&
+        (!('totalPages' in data) || (data.totalPages is int && data.totalPages >= 1 && data.totalPages <= 50000)) &&
+        (!('progressTimestamp' in data) || isValidFlexTimestamp(data.progressTimestamp)) &&
+        (!('updatedAt' in data) || isValidUpdatedAt(data.updatedAt));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // User profile & preferences (strictly private to owner; contains PII)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidUser(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        uidNotModified() &&
+        isValidUser(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+
+      // Per-user synced book library state (favorites, history, reading progress)
+      match /library/{docId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidLibraryItem(request.resource.data);
+        allow update: if isOwner(userId) &&
+          bookIdNotModified() &&
+          isValidLibraryItem(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
