@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>বইঘর — আধুনিক ডিজিটাল লাইব্রেরি | Nabiul Hasan</title>
-    <meta name="description" content="বইঘর — লক্ষ লক্ষ বাংলা, ইসলামিক ও বিশ্বসাহিত্যের বই সম্পূর্ণ বিনামূল্যে পড়ার আধুনিক ডিজিটাল লাইব্রেরি। Developer: Nabiul Hasan">
+    <title>Boighor — Modern Digital Library | Nabiul Hasan</title>
+    <meta name="description" content="Boighor is a refined, ad-free digital library offering seamless reading across literature, Islamic classics, science, and world knowledge with instant Google Cloud sync.">
     <meta name="author" content="Nabiul Hasan">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#070a12">
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="dns-prefetch" href="https://archive.org">
     <link rel="preconnect" href="https://archive.org" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         *, *::before, *::after {
@@ -22,46 +22,46 @@
         }
 
         :root {
-            --primary: #7c3aed;
-            --primary-light: #a78bfa;
-            --primary-soft: rgba(124, 58, 237, 0.14);
+            --primary: #6366f1;
+            --primary-light: #a5b4fc;
+            --primary-soft: rgba(99, 102, 241, 0.14);
             --secondary: #ec4899;
             --accent: #06b6d4;
             --gold: #f59e0b;
             --green: #10b981;
             --danger: #ef4444;
 
-            --bg: #080b14;
-            --bg-elevated: #0f1524;
-            --bg-surface: rgba(255, 255, 255, 0.035);
-            --bg-surface-hover: rgba(255, 255, 255, 0.075);
-            --bg-header: rgba(8, 11, 20, 0.82);
+            --bg: #070a12;
+            --bg-elevated: #0d1322;
+            --bg-surface: rgba(255, 255, 255, 0.045);
+            --bg-surface-hover: rgba(255, 255, 255, 0.085);
+            --header-bg: rgba(7, 10, 18, 0.84);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(165, 180, 252, 0.34);
             --text: #f8fafc;
             --text-muted: #94a3b8;
-            --text-subtle: #64748b;
-            --border: rgba(255, 255, 255, 0.09);
-            --border-strong: rgba(167, 139, 250, 0.35);
-            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
-            --shadow-glow: 0 10px 30px rgba(124, 58, 237, 0.28);
-            --radius-sm: 10px;
-            --radius-md: 16px;
+            --text-dim: #64748b;
+            --shadow-card: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
+            --shadow-glow: 0 12px 34px -8px rgba(99, 102, 241, 0.36);
             --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 11px;
             --radius-pill: 999px;
         }
 
-        html[data-theme="light"] {
-            --bg: #f6f4ef;
+        [data-theme="light"] {
+            --bg: #f6f7fb;
             --bg-elevated: #ffffff;
             --bg-surface: rgba(15, 23, 42, 0.04);
             --bg-surface-hover: rgba(15, 23, 42, 0.08);
-            --bg-header: rgba(246, 244, 239, 0.88);
+            --header-bg: rgba(246, 247, 251, 0.88);
+            --border: rgba(15, 23, 42, 0.09);
+            --border-strong: rgba(99, 102, 241, 0.32);
             --text: #0f172a;
             --text-muted: #475569;
-            --text-subtle: #64748b;
-            --border: rgba(15, 23, 42, 0.1);
-            --border-strong: rgba(124, 58, 237, 0.35);
-            --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
-            --shadow-glow: 0 10px 26px rgba(124, 58, 237, 0.18);
+            --text-dim: #64748b;
+            --shadow-card: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+            --shadow-glow: 0 10px 26px -8px rgba(99, 102, 241, 0.22);
         }
 
         html {
@@ -70,7 +70,7 @@
         }
 
         body {
-            font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
             min-block-size: 100dvh;
@@ -79,40 +79,37 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Subtle Ambient Mesh */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Ambient Background */
         .ambient-bg {
             position: fixed;
             inset: 0;
             z-index: -1;
             pointer-events: none;
             background:
-                radial-gradient(60% 45% at 12% 8%, rgba(124, 58, 237, 0.14), transparent 70%),
-                radial-gradient(50% 40% at 88% 12%, rgba(236, 72, 153, 0.1), transparent 70%),
-                radial-gradient(55% 45% at 50% 92%, rgba(6, 182, 212, 0.08), transparent 70%);
+                radial-gradient(ellipse 68% 48% at 12% 0%, rgba(99, 102, 241, 0.16), transparent 68%),
+                radial-gradient(ellipse 56% 42% at 90% 10%, rgba(6, 182, 212, 0.12), transparent 66%),
+                radial-gradient(ellipse 46% 36% at 50% 96%, rgba(236, 72, 153, 0.09), transparent 72%);
         }
 
-        html[data-theme="light"] .ambient-bg {
-            background:
-                radial-gradient(60% 45% at 12% 8%, rgba(124, 58, 237, 0.08), transparent 70%),
-                radial-gradient(50% 40% at 88% 12%, rgba(245, 158, 11, 0.08), transparent 70%),
-                radial-gradient(55% 45% at 50% 92%, rgba(6, 182, 212, 0.06), transparent 70%);
-        }
-
-        /* Header */
-        header {
+        /* Top Navigation (Clean, Zero-Overlap) */
+        .site-header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: var(--bg-header);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            z-index: 40;
+            background: var(--header-bg);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
             border-bottom: 1px solid var(--border);
         }
 
         .header-inner {
             max-inline-size: 1380px;
             margin-inline: auto;
-            padding: 12px 20px;
+            padding: 12px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -122,26 +119,26 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
             background: none;
             border: none;
             color: inherit;
             cursor: pointer;
             text-align: left;
-            font-family: inherit;
             min-inline-size: 0;
+            flex: 1 1 auto;
         }
 
         .brand-mark {
-            inline-size: 44px;
-            block-size: 44px;
-            border-radius: 13px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            inline-size: 40px;
+            block-size: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: var(--shadow-glow);
             display: grid;
             place-items: center;
-            flex-shrink: 0;
-            box-shadow: var(--shadow-glow);
-            overflow: clip;
         }
 
         .brand-mark img {
@@ -152,121 +149,1116 @@
         }
 
         .brand-text {
+            min-inline-size: 0;
             display: flex;
             flex-direction: column;
-            min-inline-size: 0;
         }
 
         .brand-title {
-            font-size: 1.35rem;
+            font-size: 1.15rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.15;
-            background: linear-gradient(135deg, var(--text) 15%, var(--primary-light) 65%, var(--secondary) 100%);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: linear-gradient(135deg, var(--text) 15%, var(--primary-light) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .brand-sub {
-            font-size: 0.72rem;
-            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-dim);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .header-actions {
+        .header-controls {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
         }
 
-        .nav-pill {
-            position: relative;
+        .auth-chip {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 9px 14px;
+            gap: 8px;
+            padding: 8px 13px;
             border-radius: var(--radius-pill);
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
+            background: var(--primary-soft);
             color: var(--text);
-            font-size: 0.82rem;
-            font-weight: 600;
             font-family: inherit;
-            cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .nav-pill:hover {
-            background: var(--bg-surface-hover);
-            border-color: var(--border-strong);
-            transform: translateY(-1px);
-        }
-
-        .nav-pill.icon-only {
-            padding: 9px 11px;
-        }
-
-        .nav-pill i {
-            font-size: 0.92rem;
-            color: var(--primary-light);
-        }
-
-        .nav-pill[data-kind="fav"] i { color: var(--secondary); }
-        .nav-pill[data-kind="history"] i { color: var(--accent); }
-        .nav-pill[data-kind="theme"] i { color: var(--gold); }
-
-        .count-badge {
-            min-inline-size: 18px;
-            block-size: 18px;
-            padding-inline: 5px;
-            border-radius: var(--radius-pill);
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-size: 0.68rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            display: inline-grid;
-            place-items: center;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
 
-        .auth-pill {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(6, 182, 212, 0.12));
-            border-color: var(--border-strong);
+        .auth-chip:hover {
+            transform: translateY(-1px);
+            background: var(--bg-surface-hover);
         }
 
-        .auth-pill.signed-in {
-            padding: 5px 11px 5px 6px;
+        .auth-chip.signed-in {
+            padding: 4px 11px 4px 5px;
             background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(16, 185, 129, 0.35);
+            border-color: rgba(16, 185, 129, 0.36);
         }
 
         .auth-avatar {
-            inline-size: 24px;
-            block-size: 24px;
+            inline-size: 26px;
+            block-size: 26px;
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--green);
             flex-shrink: 0;
         }
 
-        .auth-name {
-            max-inline-size: 86px;
-            white-space: nowrap;
+        .auth-label {
+            max-inline-size: 92px;
             overflow: hidden;
             text-overflow: ellipsis;
-            font-size: 0.78rem;
-            font-weight: 700;
+            white-space: nowrap;
         }
 
         .google-g-icon {
-            inline-size: 15px;
-            block-size: 15px;
+            inline-size: 16px;
+            block-size: 16px;
             flex-shrink: 0;
         }
 
+        /* Crisp 3-Line Menu Button */
+        .hamburger-btn {
+            inline-size: 40px;
+            block-size: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            position: relative;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .hamburger-btn:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-strong);
+        }
+
+        .hamburger-lines {
+            inline-size: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+        }
+
+        .hamburger-lines span {
+            display: block;
+            block-size: 2px;
+            inline-size: 100%;
+            border-radius: 99px;
+            background: currentColor;
+            transition: inline-size 0.2s ease;
+        }
+
+        .hamburger-lines span:nth-child(2) {
+            inline-size: 76%;
+            margin-inline-start: auto;
+        }
+
+        .menu-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            inline-size: 7px;
+            block-size: 7px;
+            border-radius: 50%;
+            background: var(--secondary);
+            box-shadow: 0 0 0 2px var(--header-bg);
+        }
+
+        /* Editorial Banner Strip */
+        .editorial-strip {
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), rgba(6, 182, 212, 0.06), rgba(236, 72, 153, 0.06));
+            padding: 8px 16px;
+            text-align: center;
+        }
+
+        .editorial-strip p {
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            max-inline-size: 820px;
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .editorial-strip strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .sync-status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-inline-size: 1380px;
+            margin-inline: auto;
+            padding: 42px 20px 26px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--primary-soft);
+            border: 1px solid var(--border-strong);
+            color: var(--primary-light);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-block-end: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.6vw, 3.3rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-block-end: 14px;
+        }
+
+        .hero h1 .serif-accent {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.08em;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 52%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+            max-inline-size: 620px;
+            margin-inline: auto;
+            margin-block-end: 26px;
+        }
+
+        /* Search Bar & Suggestions */
+        .search-wrap {
+            max-inline-size: 680px;
+            margin-inline: auto;
+            position: relative;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-pill);
+            padding: 7px 7px 7px 18px;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .search-bar i.fa-search {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-inline-size: 0;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .clear-search-btn {
+            inline-size: 30px;
+            block-size: 30px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .search-submit {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .search-submit:hover {
+            transform: scale(1.02);
+            filter: brightness(1.08);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: calc(100% + 8px);
+            inset-inline: 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            z-index: 25;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .suggestion-item {
+            inline-size: 100%;
+            padding: 11px 16px;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .suggestion-item:last-child { border-bottom: none; }
+        .suggestion-item:hover { background: var(--bg-surface-hover); }
+        .suggestion-meta { font-size: 0.72rem; color: var(--text-dim); }
+
+        .quick-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-block-start: 16px;
+        }
+
+        .quick-tag {
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.77rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .quick-tag:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        /* Continue Reading Banner */
+        .continue-banner {
+            max-inline-size: 1380px;
+            margin: 0 auto 26px;
+            padding-inline: 20px;
+        }
+
+        .continue-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 15px 18px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.09));
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-card);
+            flex-wrap: wrap;
+        }
+
+        .continue-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-inline-size: 0;
+            flex: 1 1 240px;
+        }
+
+        .continue-thumb {
+            inline-size: 44px;
+            block-size: 62px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            position: relative;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .continue-thumb img {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+        }
+
+        .continue-meta { min-inline-size: 0; flex: 1; }
+
+        .continue-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.71rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-block-end: 2px;
+        }
+
+        .continue-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .continue-progress {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-block-start: 2px;
+        }
+
+        .continue-progress-bar {
+            margin-block-start: 6px;
+            inline-size: 100%;
+            max-inline-size: 240px;
+            block-size: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .continue-progress-fill {
+            block-size: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--green));
+        }
+
+        .continue-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Main Sections & Grids */
+        .container {
+            max-inline-size: 1380px;
+            margin-inline: auto;
+            padding: 0 20px 68px;
+        }
+
+        .section {
+            margin-block-end: 42px;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 340px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-block-end: 16px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .section-badge {
+            inline-size: 34px;
+            block-size: 34px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary-light);
+            display: grid;
+            place-items: center;
+            font-size: 0.92rem;
+        }
+
+        .section-badge.islamic { background: rgba(16, 185, 129, 0.14); color: var(--green); }
+        .section-badge.bangla { background: rgba(245, 158, 11, 0.14); color: var(--gold); }
+        .section-badge.popular { background: rgba(236, 72, 153, 0.14); color: var(--secondary); }
+        .section-badge.search { background: rgba(6, 182, 212, 0.14); color: var(--accent); }
+
+        .section-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.79rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .action-chip:hover,
+        .action-chip.active {
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .action-chip.spinning i {
+            @media (prefers-reduced-motion: no-preference) {
+                animation: spin 0.9s linear infinite;
+            }
+        }
+
+        /* Curated Genres */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+            gap: 10px;
+        }
+
+        .cat-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            color: var(--text);
+            font-family: inherit;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .cat-card .emoji { font-size: 1.48rem; margin-block-end: 6px; }
+        .cat-card .name { font-size: 0.8rem; font-weight: 700; }
+
+        /* Books Grid */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+            gap: 18px;
+        }
+
+        .book-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-inline-size: 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 10px 0;
+            overflow: clip;
+            cursor: pointer;
+            transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+            @media (prefers-reduced-motion: no-preference) {
+                animation: fadeUp 0.35s ease backwards;
+            }
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-card);
+        }
+
+        .book-cover {
+            position: relative;
+            inline-size: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 4px 11px 11px 4px;
+            overflow: clip;
+            background: #12182b;
+            box-shadow:
+                3px 3px 0 rgba(255, 255, 255, 0.08),
+                5px 5px 0 rgba(0, 0, 0, 0.34),
+                0 10px 22px rgba(0, 0, 0, 0.38);
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 0;
+            inline-size: 12px;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0px, rgba(0, 0, 0, 0.32) 4px, rgba(255, 255, 255, 0.1) 7px, transparent 12px);
+        }
+
+        .generated-cover {
+            position: absolute;
+            inset: 0;
+            padding: 16px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            background: linear-gradient(155deg, var(--c1, #312e81), var(--c2, #0f172a));
+        }
+
+        .generated-cover::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 0;
+            inline-size: 8px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .generated-cover-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            padding-inline-start: 6px;
+        }
+
+        .generated-cover-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            line-clamp: 4;
+            overflow: clip;
+            padding-inline-start: 6px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .generated-cover-author {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            padding-inline-start: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-block-start: 8px;
+        }
+
+        .book-cover img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            object-position: top center;
+            opacity: 0;
+            transition: opacity 0.25s ease, transform 0.45s ease;
+        }
+
+        .book-cover img.loaded { opacity: 1; }
+        .book-card:hover .book-cover img.loaded { transform: scale(1.05); }
+
+        .book-badges {
+            position: absolute;
+            top: 16px;
+            inset-inline: 16px;
+            z-index: 3;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .badge-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mini-badge {
+            padding: 3px 8px;
+            border-radius: var(--radius-pill);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #fff;
+            backdrop-filter: blur(8px);
+        }
+
+        .mini-badge.progress { background: rgba(16, 185, 129, 0.92); }
+        .mini-badge.offline { background: rgba(99, 102, 241, 0.92); }
+
+        .fav-toggle {
+            pointer-events: auto;
+            inline-size: 31px;
+            block-size: 31px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(10, 14, 26, 0.72);
+            color: #cbd5e1;
+            display: grid;
+            place-items: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .fav-toggle:hover { transform: scale(1.1); }
+        .fav-toggle.active {
+            background: var(--secondary);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .book-hover-bar {
+            position: absolute;
+            inset-inline: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 28px 10px 10px;
+            background: linear-gradient(to top, rgba(7, 10, 18, 0.95) 0%, transparent 100%);
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .book-card:hover .book-hover-bar,
+        .book-card:focus-within .book-hover-bar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (hover: none) {
+            .book-hover-bar {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .hover-read-btn {
+            flex: 1;
+            padding: 7px 10px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hover-info-btn {
+            inline-size: 31px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .book-meta {
+            padding: 11px 4px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1;
+        }
+
+        .book-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-clamp: 2;
+            overflow: clip;
+        }
+
+        .book-author {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Skeleton Shimmer */
+        .shimmer-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 10px 0;
+            overflow: clip;
+        }
+
+        .shimmer-cover {
+            aspect-ratio: 2 / 3;
+            border-radius: 4px 11px 11px 4px;
+            background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-surface-hover) 50%, var(--bg-surface) 75%);
+            background-size: 200% 100%;
+            @media (prefers-reduced-motion: no-preference) {
+                animation: shimmer 1.4s infinite linear;
+            }
+        }
+
+        .shimmer-body { padding: 12px 4px; }
+        .shimmer-line {
+            block-size: 12px;
+            border-radius: 6px;
+            background: var(--bg-surface-hover);
+            margin-block-end: 8px;
+        }
+        .shimmer-line.short { inline-size: 62%; margin-block-end: 0; }
+
+        .load-more-wrap {
+            margin-block-start: 26px;
+            text-align: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 46px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            opacity: 0.45;
+            margin-block-end: 12px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--bg-elevated);
+            padding: 26px 20px;
+        }
+
+        .footer-inner {
+            max-inline-size: 1380px;
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .footer-brand strong { color: var(--text); }
+
+        .footer-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Native Dialog Modals */
+        dialog {
+            margin: auto;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            background: var(--bg-elevated);
+            color: var(--text);
+            inline-size: min(94vw, 660px);
+            max-block-size: min(88dvh, 780px);
+            padding: 0;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+            overscroll-behavior: contain;
+        }
+
+        dialog::backdrop {
+            background: rgba(4, 7, 15, 0.76);
+            backdrop-filter: blur(8px);
+        }
+
+        .dialog-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dialog-header h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .dialog-close {
+            inline-size: 34px;
+            block-size: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .dialog-close:hover {
+            background: var(--danger);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .dialog-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-block-size: calc(min(88dvh, 780px) - 67px);
+        }
+
+        /* Right Slide-Over 3-Line Navigation Drawer */
+        dialog.nav-drawer {
+            margin: 0 0 0 auto;
+            inline-size: min(90vw, 370px);
+            block-size: 100dvh;
+            max-block-size: 100dvh;
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            border-top: none;
+            border-bottom: none;
+        }
+
+        dialog.nav-drawer .dialog-body {
+            max-block-size: calc(100dvh - 67px);
+            padding: 16px 18px 28px;
+        }
+
+        .drawer-account-box {
+            padding: 15px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.08));
+            border: 1px solid var(--border-strong);
+            margin-block-end: 18px;
+        }
+
+        .drawer-user-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-block-end: 12px;
+        }
+
+        .drawer-user-row img {
+            inline-size: 44px;
+            block-size: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green);
+            flex-shrink: 0;
+        }
+
+        .drawer-section-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            margin: 16px 4px 8px;
+        }
+
+        .drawer-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .drawer-item {
+            inline-size: 100%;
+            padding: 11px 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: var(--bg-surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .drawer-item:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-strong);
+        }
+
+        .drawer-item-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .drawer-item-left i {
+            inline-size: 20px;
+            text-align: center;
+            color: var(--primary-light);
+        }
+
+        .drawer-count {
+            min-inline-size: 22px;
+            block-size: 22px;
+            padding-inline: 7px;
+            border-radius: var(--radius-pill);
+            background: var(--primary-soft);
+            color: var(--primary-light);
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: inline-grid;
+            place-items: center;
+        }
+
+        .drawer-genre-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+
+        .drawer-genre-btn {
+            padding: 9px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.77rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .drawer-genre-btn:hover {
+            background: var(--primary-soft);
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        /* Sync Strip & Google Button */
         .sync-strip {
             display: flex;
             align-items: center;
@@ -276,25 +1268,23 @@
             padding: 12px 14px;
             margin-block-end: 14px;
             border-radius: var(--radius-sm);
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.13), rgba(6, 182, 212, 0.08));
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.08));
             border: 1px solid var(--border-strong);
         }
 
         .sync-strip.synced {
             background: rgba(16, 185, 129, 0.1);
-            border-color: rgba(16, 185, 129, 0.28);
+            border-color: rgba(16, 185, 129, 0.3);
         }
 
         .sync-strip-text {
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: var(--text-muted);
             line-height: 1.45;
             flex: 1 1 200px;
         }
 
-        .sync-strip-text strong {
-            color: var(--text);
-        }
+        .sync-strip-text strong { color: var(--text); }
 
         .google-login-btn {
             display: inline-flex;
@@ -307,7 +1297,7 @@
             background: #ffffff;
             color: #111827;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
@@ -319,6 +1309,7 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
         }
 
+        /* Account & Library Lists */
         .account-profile {
             display: flex;
             align-items: center;
@@ -354,902 +1345,64 @@
             text-align: center;
         }
 
-        .account-stat .num {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--primary-light);
-        }
+        .account-stat .num { font-size: 1.25rem; font-weight: 800; color: var(--primary-light); }
+        .account-stat .lbl { font-size: 0.72rem; color: var(--text-muted); margin-block-start: 2px; }
 
-        .account-stat .lbl {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            margin-block-start: 2px;
-        }
-
-        /* Mission Strip */
-        .mission-strip {
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(90deg, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.05), rgba(6, 182, 212, 0.06));
-            padding: 8px 16px;
-            text-align: center;
-        }
-
-        .mission-strip p {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            max-inline-size: 760px;
-            margin-inline: auto;
-        }
-
-        .mission-strip strong {
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .mission-strip .author-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-inline-start: 8px;
-            color: var(--primary-light);
-            font-weight: 700;
-        }
-
-        /* Hero Section */
-        .hero {
-            max-inline-size: 1380px;
-            margin-inline: auto;
-            padding: 36px 20px 24px;
-            text-align: center;
-        }
-
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border-radius: var(--radius-pill);
-            background: var(--primary-soft);
-            border: 1px solid var(--border-strong);
-            color: var(--primary-light);
-            font-size: 0.78rem;
-            font-weight: 700;
-            margin-block-end: 14px;
-        }
-
-        .hero h1 {
-            font-size: clamp(1.75rem, 4vw, 2.85rem);
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            margin-block-end: 10px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 55%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: clamp(0.9rem, 1.8vw, 1.05rem);
-            max-inline-size: 620px;
-            margin-inline: auto;
-            margin-block-end: 24px;
-        }
-
-        /* Search + Live Suggestions */
-        .search-wrap {
-            position: relative;
-            max-inline-size: 660px;
-            margin-inline: auto;
-        }
-
-        .search-bar {
-            display: flex;
-            align-items: center;
-            background: var(--bg-elevated);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-pill);
-            padding: 5px 6px 5px 18px;
-            box-shadow: var(--shadow-card);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .search-bar:focus-within {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2), var(--shadow-card);
-        }
-
-        .search-bar > i {
-            color: var(--text-subtle);
-            font-size: 0.95rem;
-            margin-inline-end: 10px;
-        }
-
-        .search-bar input {
-            flex: 1;
-            min-inline-size: 0;
-            border: none;
-            background: transparent;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.95rem;
-            padding-block: 10px;
-        }
-
-        .search-bar input:focus {
-            outline: none;
-        }
-
-        .search-bar input::placeholder {
-            color: var(--text-subtle);
-        }
-
-        .clear-search-btn {
-            border: none;
-            background: var(--bg-surface);
-            color: var(--text-muted);
-            inline-size: 30px;
-            block-size: 30px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            margin-inline-end: 6px;
-        }
-
-        .clear-search-btn:hover {
-            background: var(--bg-surface-hover);
-            color: var(--text);
-        }
-
-        .search-submit {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 22px;
-            border: none;
-            border-radius: var(--radius-pill);
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: filter 0.2s ease, transform 0.2s ease;
-        }
-
-        .search-submit:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-        }
-
-        .search-suggestions {
-            position: absolute;
-            inset-inline: 0;
-            top: calc(100% + 8px);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-            z-index: 40;
-            overflow: clip;
-            text-align: left;
-        }
-
-        .suggestion-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
-            padding: 11px 16px;
-            background: none;
-            border: none;
-            border-bottom: 1px solid var(--border);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.88rem;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .suggestion-item:last-child {
-            border-bottom: none;
-        }
-
-        .suggestion-item:hover {
-            background: var(--bg-surface-hover);
-        }
-
-        .suggestion-meta {
-            font-size: 0.72rem;
-            color: var(--text-subtle);
-        }
-
-        .quick-tags {
-            display: flex;
-            flex-wrap: wrap;
-            flex-wrap: balance;
-            justify-content: center;
-            gap: 8px;
-            margin-block-start: 16px;
-        }
-
-        .quick-tag {
-            padding: 7px 14px;
-            border-radius: var(--radius-pill);
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .quick-tag:hover {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            border-color: transparent;
-            transform: translateY(-2px);
-        }
-
-        /* Quick Resume Banner */
-        .continue-banner {
-            max-inline-size: 1380px;
-            margin: 0 auto 24px;
-            padding-inline: 20px;
-        }
-
-        .continue-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 14px 18px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(6, 182, 212, 0.1));
-            border: 1px solid var(--border-strong);
-            box-shadow: var(--shadow-card);
-            flex-wrap: wrap;
-        }
-
-        .continue-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-inline-size: 0;
-            flex: 1 1 240px;
-        }
-
-        .continue-icon {
-            inline-size: 42px;
-            block-size: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #fff;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            font-size: 1.1rem;
-        }
-
-        .continue-meta {
-            min-inline-size: 0;
-        }
-
-        .continue-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .continue-title {
-            font-size: 0.96rem;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .continue-progress {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .continue-btn {
-            padding: 10px 18px;
-            border: none;
-            border-radius: var(--radius-pill);
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Main Container & Sections */
-        .container {
-            max-inline-size: 1380px;
-            margin-inline: auto;
-            padding: 0 20px 64px;
-        }
-
-        .section {
-            margin-block-end: 40px;
-            content-visibility: auto;
-            contain-intrinsic-size: auto 340px;
-        }
-
-        @supports not (content-visibility: auto) {
-            .section {
-                contain: layout style;
-            }
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-block-end: 16px;
-        }
-
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.18rem;
-            font-weight: 800;
-        }
-
-        .section-badge {
-            inline-size: 34px;
-            block-size: 34px;
-            border-radius: 10px;
-            background: var(--primary-soft);
-            color: var(--primary-light);
-            display: grid;
-            place-items: center;
-            font-size: 0.95rem;
-        }
-
-        .section-badge.islamic { background: rgba(16, 185, 129, 0.14); color: var(--green); }
-        .section-badge.bangla { background: rgba(245, 158, 11, 0.14); color: var(--gold); }
-        .section-badge.popular { background: rgba(236, 72, 153, 0.14); color: var(--secondary); }
-        .section-badge.search { background: rgba(6, 182, 212, 0.14); color: var(--accent); }
-
-        .section-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .action-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: var(--radius-pill);
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .action-chip:hover,
-        .action-chip.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            border-color: transparent;
-        }
-
-        .action-chip.spinning i {
-            @media (prefers-reduced-motion: no-preference) {
-                animation: spin 0.9s linear infinite;
-            }
-        }
-
-        /* Categories */
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-            gap: 10px;
-        }
-
-        .cat-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 15px 10px;
-            text-align: center;
-            cursor: pointer;
-            color: var(--text);
-            font-family: inherit;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .cat-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-            box-shadow: var(--shadow-glow);
-        }
-
-        .cat-card .emoji {
-            font-size: 1.55rem;
-            margin-block-end: 6px;
-        }
-
-        .cat-card .name {
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-        /* Books Grid */
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-            gap: 18px;
-        }
-
-        .book-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-inline-size: 0;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 10px 10px 0;
-            overflow: clip;
-            cursor: pointer;
-            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-            @media (prefers-reduced-motion: no-preference) {
-                animation: fadeUp 0.35s ease backwards;
-            }
-        }
-
-        .book-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-strong);
-            box-shadow: var(--shadow-card);
-        }
-
-        .book-cover {
-            position: relative;
-            inline-size: 100%;
-            aspect-ratio: 2 / 3;
-            border-radius: 4px 11px 11px 4px;
-            overflow: clip;
-            background: #12182b;
-            box-shadow:
-                3px 3px 0 rgba(255, 255, 255, 0.09),
-                5px 5px 0 rgba(0, 0, 0, 0.35),
-                0 10px 22px rgba(0, 0, 0, 0.38);
-        }
-
-        .book-cover::after {
-            content: '';
-            position: absolute;
-            inset-block: 0;
-            inset-inline-start: 0;
-            inline-size: 12px;
-            z-index: 2;
-            pointer-events: none;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0px, rgba(0, 0, 0, 0.32) 4px, rgba(255, 255, 255, 0.1) 7px, transparent 12px);
-        }
-
-        /* Custom Generated Book Cover (Always present beneath real cover; zero third-party logos) */
-        .generated-cover {
-            position: absolute;
-            inset: 0;
-            padding: 16px 14px 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            color: #fff;
-            background: linear-gradient(155deg, var(--c1, #312e81), var(--c2, #0f172a));
-        }
-
-        .generated-cover::before {
-            content: '';
-            position: absolute;
-            inset-block: 0;
-            inset-inline-start: 0;
-            inline-size: 8px;
-            background: rgba(255, 255, 255, 0.16);
-        }
-
-        .generated-cover-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            opacity: 0.85;
-            padding-inline-start: 6px;
-        }
-
-        .generated-cover-title {
-            font-size: 0.92rem;
-            font-weight: 800;
-            line-height: 1.35;
-            display: -webkit-box;
-            -webkit-line-clamp: 4;
-            -webkit-box-orient: vertical;
-            line-clamp: 4;
-            overflow: clip;
-            padding-inline-start: 6px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-        }
-
-        .generated-cover-author {
-            font-size: 0.72rem;
-            opacity: 0.85;
-            padding-inline-start: 6px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-block-start: 8px;
-        }
-
-        .book-cover img {
-            position: relative;
-            z-index: 1;
-            display: block;
-            inline-size: 100%;
-            block-size: 100%;
-            object-fit: cover;
-            object-position: top center;
-            opacity: 0;
-            transition: opacity 0.25s ease, transform 0.45s ease;
-        }
-
-        .book-cover img.loaded {
-            opacity: 1;
-        }
-
-        .book-card:hover .book-cover img.loaded {
-            transform: scale(1.06);
-        }
-
-        .book-badges {
-            position: absolute;
-            top: 16px;
-            inset-inline: 16px;
-            z-index: 3;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 6px;
-            pointer-events: none;
-        }
-
-        .badge-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .mini-badge {
-            padding: 3px 8px;
-            border-radius: var(--radius-pill);
-            font-size: 0.66rem;
-            font-weight: 700;
-            color: #fff;
-            backdrop-filter: blur(8px);
-        }
-
-        .mini-badge.progress { background: rgba(16, 185, 129, 0.92); }
-        .mini-badge.offline { background: rgba(6, 182, 212, 0.92); }
-
-        .fav-toggle {
-            pointer-events: auto;
-            inline-size: 32px;
-            block-size: 32px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(15, 23, 42, 0.65);
-            color: #fff;
-            display: grid;
-            place-items: center;
-            font-size: 0.82rem;
-            cursor: pointer;
-            backdrop-filter: blur(8px);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .fav-toggle:hover {
-            transform: scale(1.12);
-        }
-
-        .fav-toggle.active {
-            background: var(--secondary);
-            border-color: #fff;
-        }
-
-        .book-hover-bar {
-            position: absolute;
-            inset-inline: 0;
-            bottom: 0;
-            z-index: 2;
-            padding: 26px 10px 10px;
-            background: linear-gradient(to top, rgba(8, 11, 20, 0.94), transparent);
-            display: flex;
-            gap: 6px;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
-
-        .book-card:hover .book-hover-bar,
-        .book-card:focus-within .book-hover-bar {
-            opacity: 1;
-        }
-
-        .hover-read-btn {
-            flex: 1;
-            padding: 7px 10px;
-            border: none;
-            border-radius: var(--radius-pill);
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .hover-info-btn {
-            inline-size: 32px;
-            block-size: 32px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-        }
-
-        .book-meta {
-            padding: 12px 4px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            flex: 1;
-        }
-
-        .book-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-            line-height: 1.38;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            line-clamp: 2;
-            overflow: clip;
-        }
-
-        .book-author {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-top: auto;
-        }
-
-        /* Shimmer Skeleton */
-        .shimmer-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 10px 10px 0;
-            overflow: clip;
-        }
-
-        .shimmer-cover {
-            aspect-ratio: 2 / 3;
-            border-radius: 4px 11px 11px 4px;
-            background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-surface-hover) 50%, var(--bg-surface) 75%);
-            background-size: 200% 100%;
-            @media (prefers-reduced-motion: no-preference) {
-                animation: shimmer 1.4s infinite linear;
-            }
-        }
-
-        .shimmer-body { padding: 12px; }
-        .shimmer-line {
-            block-size: 12px;
-            border-radius: 6px;
-            background: var(--bg-surface-hover);
-            margin-block-end: 8px;
-        }
-        .shimmer-line.short { inline-size: 62%; margin-block-end: 0; }
-
-        /* Search Results State */
-        .results-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-block-end: 18px;
-        }
-
-        .load-more-wrap {
-            text-align: center;
-            margin-block-start: 24px;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 48px 20px;
-            color: var(--text-muted);
-            background: var(--bg-surface);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius-md);
-        }
-
-        .empty-state i {
-            font-size: 2.5rem;
-            opacity: 0.4;
-            margin-block-end: 10px;
-        }
-
-        /* Native <dialog> Modals */
-        dialog {
-            margin: auto;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            background: var(--bg-elevated);
-            color: var(--text);
-            max-inline-size: min(580px, calc(100% - 24px));
-            inline-size: 100%;
-            max-block-size: min(88dvh, 760px);
-            padding: 0;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-            overflow: clip;
-        }
-
-        dialog[open] {
-            display: flex;
-            flex-direction: column;
-        }
-
-        dialog:modal {
-            overscroll-behavior: contain;
-        }
-
-        dialog::backdrop {
-            background: rgba(4, 7, 15, 0.72);
-            backdrop-filter: blur(10px);
-            overflow: hidden;
-            overscroll-behavior: contain;
-        }
-
-        .dialog-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 18px 22px;
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(236, 72, 153, 0.06));
-        }
-
-        .dialog-header h1 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .dialog-close {
-            inline-size: 36px;
-            block-size: 36px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--bg-surface);
-            color: var(--text-muted);
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            font-size: 1rem;
-        }
-
-        .dialog-close:hover {
-            background: var(--danger);
-            border-color: var(--danger);
-            color: #fff;
-        }
-
-        .dialog-body {
-            padding: 20px 22px;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            scrollbar-gutter: stable;
-        }
-
-        /* Library Modal Tabs */
         .lib-tabs {
             display: flex;
-            gap: 8px;
-            margin-block-end: 16px;
+            gap: 6px;
+            margin-block-end: 14px;
+            border-bottom: 1px solid var(--border);
+            padding-block-end: 10px;
             flex-wrap: wrap;
         }
 
         .lib-tab {
-            flex: 1;
-            min-inline-size: 90px;
-            padding: 9px 12px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
+            padding: 8px 15px;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
             background: var(--bg-surface);
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 700;
             cursor: pointer;
         }
 
         .lib-tab.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: var(--primary);
             color: #fff;
-            border-color: transparent;
         }
 
         .list-item {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px;
-            border-radius: var(--radius-md);
+            padding: 11px;
+            border-radius: var(--radius-sm);
             background: var(--bg-surface);
             border: 1px solid var(--border);
-            margin-block-end: 10px;
+            margin-block-end: 8px;
             cursor: pointer;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .list-item:hover {
-            border-color: var(--primary);
-            transform: translateX(3px);
+            background: var(--bg-surface-hover);
+            border-color: var(--border-strong);
         }
 
         .list-thumb {
-            inline-size: 52px;
-            block-size: 68px;
-            border-radius: 8px;
-            flex-shrink: 0;
+            inline-size: 46px;
+            block-size: 64px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             overflow: clip;
+            flex-shrink: 0;
             position: relative;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: grid;
             place-items: center;
-            color: #fff;
-            font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
         }
 
         .list-thumb img {
@@ -1260,88 +1413,73 @@
             object-fit: cover;
         }
 
-        .list-item-info {
-            flex: 1;
-            min-inline-size: 0;
-        }
-
+        .list-item-info { flex: 1; min-inline-size: 0; }
         .list-item-info h4 {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
         .list-item-info p {
             font-size: 0.76rem;
             color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-
         .list-item-sub {
             font-size: 0.72rem;
             color: var(--green);
             margin-block-start: 3px;
+            font-weight: 700;
         }
 
         .list-del-btn {
-            inline-size: 34px;
-            block-size: 34px;
-            border-radius: 9px;
+            inline-size: 32px;
+            block-size: 32px;
+            border-radius: 8px;
             border: 1px solid var(--border);
-            background: var(--bg-elevated);
-            color: var(--text-muted);
+            background: transparent;
+            color: var(--text-dim);
             cursor: pointer;
-            display: grid;
-            place-items: center;
+            flex-shrink: 0;
         }
 
         .list-del-btn:hover {
-            background: var(--danger);
+            background: rgba(239, 68, 68, 0.16);
+            color: var(--danger);
             border-color: var(--danger);
-            color: #fff;
         }
 
-        /* About Modal */
+        /* About & Preview Modals */
         .about-card {
-            text-align: center;
-            padding: 24px 18px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(236, 72, 153, 0.1));
+            background: var(--bg-surface);
             border: 1px solid var(--border);
-            margin-block-end: 20px;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            margin-block-end: 18px;
         }
 
         .about-avatar {
-            inline-size: 84px;
-            block-size: 84px;
+            inline-size: 80px;
+            block-size: 80px;
             border-radius: 50%;
-            margin: 0 auto 14px;
+            margin: 0 auto 12px;
             background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
             display: grid;
             place-items: center;
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             box-shadow: var(--shadow-glow);
         }
 
-        .about-name {
-            font-size: 1.45rem;
-            font-weight: 800;
-        }
+        .about-name { font-size: 1.4rem; font-weight: 800; }
+        .about-role { font-size: 0.84rem; color: var(--gold); font-weight: 700; margin-block-start: 4px; }
 
-        .about-role {
-            font-size: 0.85rem;
-            color: var(--gold);
-            font-weight: 700;
-            margin-block-start: 4px;
-        }
-
-        .about-group {
-            margin-block-end: 20px;
-        }
-
+        .about-group { margin-block-end: 18px; }
         .about-group h2 {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 800;
             color: var(--primary-light);
             margin-block-end: 10px;
@@ -1366,38 +1504,33 @@
             text-align: center;
         }
 
-        .degree-card .name { font-weight: 700; font-size: 0.86rem; }
-        .degree-card .type { font-size: 0.74rem; color: var(--text-muted); }
+        .degree-card .name { font-weight: 700; font-size: 0.85rem; }
+        .degree-card .type { font-size: 0.72rem; color: var(--text-muted); }
 
-        .skill-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
+        .skill-chips { display: flex; flex-wrap: wrap; gap: 7px; }
         .skill-chip {
             padding: 6px 12px;
             border-radius: var(--radius-pill);
             background: var(--bg-surface);
             border: 1px solid var(--border);
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
-        /* Book Preview Dialog */
         .preview-grid {
             display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 16px;
+            grid-template-columns: 126px 1fr;
+            gap: 18px;
             align-items: start;
         }
 
         .preview-cover {
-            aspect-ratio: 3 / 4;
-            border-radius: 12px;
+            aspect-ratio: 2 / 3;
+            border-radius: 6px 12px 12px 6px;
             overflow: clip;
             position: relative;
             border: 1px solid var(--border);
+            background: #12182b;
         }
 
         .preview-cover img {
@@ -1408,59 +1541,42 @@
             object-fit: cover;
         }
 
-        .preview-info h2 {
-            font-size: 1.05rem;
-            font-weight: 800;
-            margin-block-end: 6px;
-        }
-
-        .preview-author {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-block-end: 10px;
-        }
-
-        .preview-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-block-end: 14px;
-        }
-
+        .preview-info h2 { font-size: 1.05rem; font-weight: 800; margin-block-end: 6px; }
+        .preview-author { font-size: 0.84rem; color: var(--text-muted); margin-block-end: 10px; }
+        .preview-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-block-end: 12px; }
         .preview-pill {
             padding: 4px 10px;
             border-radius: var(--radius-pill);
             background: var(--bg-surface);
             border: 1px solid var(--border);
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             color: var(--text-muted);
         }
-
         .preview-desc {
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             line-height: 1.6;
-            max-block-size: 120px;
+            max-block-size: 130px;
             overflow-y: auto;
             margin-block-end: 16px;
         }
-
-        .preview-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .preview-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
         /* Fullscreen Reader Dialog */
         dialog.reader-dialog {
-            max-inline-size: 100%;
-            inline-size: 100%;
-            max-block-size: 100dvh;
+            inline-size: 100vw;
+            max-inline-size: 100vw;
             block-size: 100dvh;
+            max-block-size: 100dvh;
             border-radius: 0;
             border: none;
-            background: #070910;
+            background: #050810;
             color: #f8fafc;
+        }
+
+        dialog.reader-dialog[open] {
+            display: flex;
+            flex-direction: column;
         }
 
         .reader-topbar {
@@ -1468,10 +1584,10 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 8px 12px;
-            background: rgba(13, 18, 32, 0.96);
+            padding: 10px 14px;
+            background: rgba(9, 13, 24, 0.96);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            flex-shrink: 0;
+            flex-wrap: wrap;
         }
 
         .reader-left {
@@ -1479,78 +1595,74 @@
             align-items: center;
             gap: 10px;
             min-inline-size: 0;
-            flex: 1;
+            flex: 1 1 170px;
         }
 
         .reader-brand-badge {
-            inline-size: 32px;
-            block-size: 32px;
-            border-radius: 9px;
-            overflow: clip;
+            inline-size: 28px;
+            block-size: 28px;
+            border-radius: 8px;
+            overflow: hidden;
             flex-shrink: 0;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
         }
 
-        .reader-brand-badge img {
-            inline-size: 100%;
-            block-size: 100%;
-            object-fit: cover;
-        }
+        .reader-brand-badge img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
         .reader-book-title {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            min-inline-size: 0;
         }
 
         .reader-toolbar {
             display: flex;
             align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .reader-page-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 5px 10px;
+            padding: 6px 12px;
             border-radius: var(--radius-pill);
-            background: rgba(124, 58, 237, 0.25);
-            border: 1px solid rgba(167, 139, 250, 0.4);
-            font-size: 0.76rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.78rem;
             font-weight: 700;
-            color: #e9d5ff;
             cursor: pointer;
         }
 
         .reader-icon-btn {
-            inline-size: 32px;
-            block-size: 32px;
-            border-radius: 9px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(255, 255, 255, 0.08);
+            inline-size: 34px;
+            block-size: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            background: rgba(255, 255, 255, 0.06);
             color: #e2e8f0;
+            cursor: pointer;
             display: grid;
             place-items: center;
-            cursor: pointer;
-            font-size: 0.82rem;
-            transition: background-color 0.2s ease;
+            font-size: 0.84rem;
         }
 
-        .reader-icon-btn:hover { background: rgba(124, 58, 237, 0.45); }
-        .reader-icon-btn.active { background: var(--primary); border-color: var(--primary-light); color: #fff; }
-        .reader-icon-btn.fav.active { background: var(--secondary); border-color: #fbcfe8; }
-        .reader-icon-btn.close { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
-        .reader-icon-btn.close:hover { background: var(--danger); color: #fff; }
+        .reader-icon-btn:hover { background: rgba(99, 102, 241, 0.4); }
+        .reader-icon-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
+        .reader-icon-btn.fav.active { background: var(--secondary); color: #fff; }
+        .reader-icon-btn.close { background: rgba(239, 68, 68, 0.88); color: #fff; border-color: transparent; }
 
         .reader-progress-track {
             block-size: 3px;
             background: rgba(255, 255, 255, 0.08);
-            flex-shrink: 0;
+        }
+
+        .reader-progress-fill {
+            block-size: 100%;
+            inline-size: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--green));
+            transition: inline-size 0.25s ease;
         }
 
         .reader-jumpbar {
@@ -1558,57 +1670,73 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 8px 12px;
-            background: #111827;
+            padding: 8px 14px;
+            background: rgba(15, 23, 42, 0.96);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            flex-shrink: 0;
         }
 
         .reader-jumpbar input {
-            inline-size: 90px;
+            inline-size: 92px;
             padding: 6px 10px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             background: rgba(255, 255, 255, 0.08);
             color: #fff;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             text-align: center;
-        }
-
-        .reader-progress-fill {
-            block-size: 100%;
-            inline-size: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-            transition: inline-size 0.2s ease;
         }
 
         .reader-viewport {
             position: relative;
             flex: 1;
             overflow-y: auto;
-            overflow-x: auto;
-            background: #0d101b;
+            padding: 18px 14px 38px;
+            background: #0a0f1d;
             overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
+        }
+
+        .reader-loader {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            inline-size: min(90vw, 390px);
+            block-size: fit-content;
+            padding: 28px 24px;
+            border-radius: var(--radius-lg);
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid var(--border-strong);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .reader-loader-bar {
+            inline-size: 100%;
+            block-size: 6px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin-block: 14px 10px;
+        }
+
+        .reader-loader-fill {
+            block-size: 100%;
+            inline-size: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: inline-size 0.25s ease;
         }
 
         .reader-pages {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 18px;
-            padding: 20px 14px 48px;
-            margin-inline: auto;
+            gap: 16px;
         }
-
-        .reader-pages.filter-sepia img { filter: sepia(0.38) contrast(1.04) brightness(0.95); }
-        .reader-pages.filter-night img { filter: invert(0.9) hue-rotate(180deg) contrast(1.05); }
 
         .page-card {
             background: #fff;
-            border-radius: 8px;
-            overflow: clip;
+            border-radius: 10px;
+            overflow: hidden;
             box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
             max-inline-size: 100%;
             transition: inline-size 0.2s ease;
@@ -1621,151 +1749,81 @@
         }
 
         .page-caption {
-            background: #13192b;
-            color: #cbd5e1;
             text-align: center;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 6px 10px;
+            padding: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #475569;
+            background: #f1f5f9;
         }
+
+        .reader-pages.filter-sepia .page-card img { filter: sepia(0.36) brightness(0.96) contrast(0.96); }
+        .reader-pages.filter-night .page-card img { filter: invert(0.91) hue-rotate(180deg) contrast(0.94); }
 
         .reader-bottombar {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 8px 12px;
-            background: rgba(13, 18, 32, 0.96);
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(9, 13, 24, 0.96);
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            flex-shrink: 0;
-        }
-
-        .reader-loader {
-            position: absolute;
-            inset: 0;
-            background: #090d18;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding: 24px;
-            z-index: 10;
-            text-align: center;
-        }
-
-        .reader-loader-bar {
-            inline-size: min(280px, 80%);
-            block-size: 8px;
-            border-radius: var(--radius-pill);
-            background: rgba(255, 255, 255, 0.1);
-            overflow: clip;
-        }
-
-        .reader-loader-fill {
-            block-size: 100%;
-            inline-size: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-            transition: inline-size 0.25s ease;
         }
 
         .book-end-card {
-            padding: 36px 24px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(236, 72, 153, 0.14));
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            max-inline-size: 520px;
+            inline-size: 100%;
+            margin-block: 20px;
+            padding: 28px 20px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.14));
+            border: 1px solid var(--border-strong);
             text-align: center;
-            max-inline-size: 420px;
         }
 
-        /* Toast */
         .toast {
             position: fixed;
-            bottom: 22px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
+            bottom: 24px;
+            inset-inline-start: 50%;
+            transform: translate(-50%, 18px);
             padding: 10px 18px;
             border-radius: var(--radius-pill);
-            background: #1e293b;
+            background: rgba(15, 23, 42, 0.95);
             color: #fff;
             border: 1px solid var(--border-strong);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-            z-index: 2000;
             opacity: 0;
             pointer-events: none;
+            z-index: 99;
+            max-inline-size: min(92vw, 440px);
+            text-align: center;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
 
         .toast.visible {
             opacity: 1;
-            transform: translateX(-50%) translateY(0);
+            transform: translate(-50%, 0);
         }
 
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            background: var(--bg-elevated);
-            padding: 28px 20px;
-            text-align: center;
-        }
-
-        .footer-inner {
-            max-inline-size: 1380px;
-            margin-inline: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.15rem;
-        }
-
-        .footer-dev {
-            color: var(--gold);
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-block-start: 4px;
-        }
-
-        .hidden { display: none !important; }
-
+        @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes shimmer {
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
         @media (max-width: 720px) {
-            .nav-pill span.label { display: none; }
-            .nav-pill { padding: 9px 11px; }
+            .header-inner { padding: 10px 14px; }
+            .brand-sub { display: none; }
             .search-submit span { display: none; }
             .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
             .categories-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .preview-grid { grid-template-columns: 1fr; }
-            .preview-cover { max-inline-size: 150px; margin-inline: auto; }
+            .preview-cover { max-inline-size: 148px; margin-inline: auto; }
             .reader-book-title { font-size: 0.8rem; }
         }
     </style>
@@ -1773,20 +1831,21 @@
 <body>
     <div class="ambient-bg" aria-hidden="true"></div>
 
-    <header>
+    <!-- Clean Uncluttered Top Bar -->
+    <header class="site-header">
         <div class="header-inner">
             <button type="button" class="brand" onclick="goHome()">
                 <div class="brand-mark">
-                    <img src="./favicon.png" alt="বইঘর লোগো">
+                    <img src="./favicon.png" alt="Boighor">
                 </div>
                 <div class="brand-text">
-                    <span class="brand-title">বইঘর</span>
-                    <span class="brand-sub">ডিজিটাল লাইব্রেরি • Dev: Nabiul Hasan</span>
+                    <span class="brand-title">Boighor</span>
+                    <span class="brand-sub">Curated Digital Library • Nabiul Hasan</span>
                 </div>
             </button>
 
-            <div class="header-actions">
-                <button type="button" class="nav-pill auth-pill" id="authNavBtn" onclick="handleAuthButtonClick()" title="Google দিয়ে ১-ক্লিক লগইন ও ক্লাউড সিঙ্ক">
+            <div class="header-controls">
+                <button type="button" class="auth-chip" id="authNavBtn" onclick="handleAuthButtonClick()" title="Sign in with Google to save everything in your account">
                     <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
                         <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
@@ -1794,64 +1853,56 @@
                         <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
                         <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
                     </svg>
-                    <span class="auth-name">লগইন</span>
+                    <span class="auth-label">Sign in</span>
                 </button>
-                <button type="button" class="nav-pill" data-kind="history" onclick="openLibraryModal('history')" title="পড়া হয়েছে">
-                    <i class="fas fa-history"></i>
-                    <span class="label">পড়া হয়েছে</span>
-                    <span class="count-badge hidden" id="historyBadge">0</span>
-                </button>
-                <button type="button" class="nav-pill" data-kind="fav" onclick="openLibraryModal('favorites')" title="পছন্দের বই">
-                    <i class="fas fa-heart"></i>
-                    <span class="label">পছন্দের</span>
-                    <span class="count-badge hidden" id="favBadge">0</span>
-                </button>
-                <button type="button" class="nav-pill icon-only" data-kind="theme" onclick="toggleTheme()" id="themeToggleBtn" title="থিম পরিবর্তন">
-                    <i class="fas fa-sun"></i>
-                </button>
-                <button type="button" class="nav-pill" onclick="openAboutModal()" title="পরিচিতি">
-                    <i class="fas fa-user-circle"></i>
-                    <span class="label">পরিচিতি</span>
+
+                <button type="button" class="hamburger-btn" id="menuToggleBtn" onclick="openNavDrawer()" aria-label="Open menu">
+                    <div class="hamburger-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="menu-dot hidden" id="menuActivityDot"></span>
                 </button>
             </div>
         </div>
     </header>
 
-    <div class="mission-strip">
+    <div class="editorial-strip">
         <p>
-            "জ্ঞানের আলো ছড়িয়ে দিতে <strong>বইঘর</strong> — সবার জন্য, সম্পূর্ণ বিনামূল্যে"
-            <span class="author-pill"><i class="fas fa-feather-alt"></i> Nabiul Hasan</span>
+            <span>Open Knowledge, Refined Reading — <strong>Boighor</strong> is free and distraction-free.</span>
+            <span class="sync-status-tag" id="stripCloudTag"><i class="fas fa-cloud"></i> Sync with Google</span>
         </p>
     </div>
 
     <section class="hero" id="hero">
         <div class="hero-eyebrow">
-            <i class="fas fa-sparkles"></i> উন্মুক্ত ও বিজ্ঞাপনমুক্ত পাঠাগার
+            <i class="fas fa-sparkles"></i> Curated Open Library • Zero Ads
         </div>
-        <h1>লক্ষ বই, <span>এক আধুনিক লাইব্রেরিতে</span></h1>
-        <p class="hero-desc">ইসলামিক, বাংলা সাহিত্য, উপন্যাস, বিজ্ঞান ও বিশ্বসাহিত্যের বিশাল সংগ্রহ পড়ুন সম্পূর্ণ বিনামূল্যে—অনলাইনে বা অফলাইনে।</p>
+        <h1>Every Great Book, <span class="serif-accent">Thoughtfully Arranged</span></h1>
+        <p class="hero-desc">Explore thousands of works across world literature, Islamic heritage, science, and Bengali classics—with instant page resume saved directly to your Google account.</p>
 
         <div class="search-wrap">
             <div class="search-bar">
                 <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="বই, লেখক বা বিষয় লিখুন (যেমন: হুমায়ূন, কুরআন, পাইথন)..." autocomplete="off">
-                <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" onclick="clearSearchInput()" title="মুছুন">
+                <input type="text" id="searchInput" placeholder="Search titles, authors, or subjects (e.g. Humayun, Quran, Python)..." autocomplete="off">
+                <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" onclick="clearSearchInput()" title="Clear search">
                     <i class="fas fa-times"></i>
                 </button>
                 <button type="button" class="search-submit" onclick="search()">
-                    <i class="fas fa-arrow-right"></i> <span>খুঁজুন</span>
+                    <i class="fas fa-arrow-right"></i> <span>Search</span>
                 </button>
             </div>
             <div class="search-suggestions hidden" id="searchSuggestions"></div>
         </div>
 
         <div class="quick-tags">
-            <button type="button" class="quick-tag" onclick="quickSearch('humayun ahmed', 'হুমায়ূন আহমেদ')">হুমায়ূন আহমেদ</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('rabindranath tagore', 'রবীন্দ্রনাথ ঠাকুর')">রবীন্দ্রনাথ</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('quran bangla', 'কুরআন বাংলা')">কুরআন বাংলা</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('sherlock holmes', 'শার্লক হোমস')">শার্লক হোমস</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('bengali novel', 'বাংলা উপন্যাস')">বাংলা উপন্যাস</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('python programming', 'প্রোগ্রামিং')">প্রোগ্রামিং</button>
+            <button type="button" class="quick-tag" onclick="quickSearch('humayun ahmed', 'Humayun Ahmed')">Humayun Ahmed</button>
+            <button type="button" class="quick-tag" onclick="quickSearch('rabindranath tagore', 'Rabindranath Tagore')">Rabindranath Tagore</button>
+            <button type="button" class="quick-tag" onclick="quickSearch('quran bangla', 'Quran Translation')">Quran Translation</button>
+            <button type="button" class="quick-tag" onclick="quickSearch('sherlock holmes', 'Sherlock Holmes')">Sherlock Holmes</button>
+            <button type="button" class="quick-tag" onclick="quickSearch('bengali novel', 'Bengali Fiction')">Bengali Fiction</button>
+            <button type="button" class="quick-tag" onclick="quickSearch('python programming', 'Computer Science')">Computer Science</button>
         </div>
     </section>
 
@@ -1860,29 +1911,29 @@
     <main class="container">
         <section class="section" id="catSection">
             <div class="section-header">
-                <h2 class="section-title"><span class="section-badge"><i class="fas fa-th-large"></i></span> বিভাগসমূহ</h2>
+                <h2 class="section-title"><span class="section-badge"><i class="fas fa-compass"></i></span> Browse by Subject</h2>
             </div>
             <div class="categories-grid">
-                <button type="button" class="cat-card" onclick="quickSearch('bengali novel fiction', 'উপন্যাস')"><div class="emoji">📖</div><div class="name">উপন্যাস</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('bangla poetry poems', 'কবিতা')"><div class="emoji">✍️</div><div class="name">কবিতা</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('islamic bangla quran hadith', 'ইসলামিক')"><div class="emoji">🕌</div><div class="name">ইসলামিক</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('science bengali physics chemistry', 'বিজ্ঞান')"><div class="emoji">🔬</div><div class="name">বিজ্ঞান</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('history bengali world', 'ইতিহাস')"><div class="emoji">🏛️</div><div class="name">ইতিহাস</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('children stories bangla fairy tales', 'শিশু সাহিত্য')"><div class="emoji">🧒</div><div class="name">শিশু সাহিত্য</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('programming coding javascript python', 'প্রোগ্রামিং')"><div class="emoji">💻</div><div class="name">প্রোগ্রামিং</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('biography bengali autobiography', 'জীবনী')"><div class="emoji">👤</div><div class="name">জীবনী</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('thriller mystery detective bengali', 'রহস্য')"><div class="emoji">🔍</div><div class="name">রহস্য</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('medical health doctor bangla', 'চিকিৎসা')"><div class="emoji">🏥</div><div class="name">চিকিৎসা</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('economics business finance', 'অর্থনীতি')"><div class="emoji">📊</div><div class="name">অর্থনীতি</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('philosophy bengali psychology', 'দর্শন')"><div class="emoji">🧠</div><div class="name">দর্শন</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('bengali novel fiction', 'Fiction')"><div class="emoji">📖</div><div class="name">Fiction</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('bangla poetry poems', 'Poetry')"><div class="emoji">✍️</div><div class="name">Poetry</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('islamic bangla quran hadith', 'Islamic')"><div class="emoji">🕌</div><div class="name">Islamic</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('science bengali physics chemistry', 'Science')"><div class="emoji">🔬</div><div class="name">Science</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('history bengali world', 'History')"><div class="emoji">🏛️</div><div class="name">History</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('children stories bangla fairy tales', 'Stories')"><div class="emoji">🧒</div><div class="name">Stories</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('programming coding javascript python', 'Programming')"><div class="emoji">💻</div><div class="name">Programming</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('biography bengali autobiography', 'Biography')"><div class="emoji">👤</div><div class="name">Biography</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('thriller mystery detective bengali', 'Mystery')"><div class="emoji">🔍</div><div class="name">Mystery</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('medical health doctor bangla', 'Health')"><div class="emoji">🏥</div><div class="name">Health</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('economics business finance', 'Economics')"><div class="emoji">📊</div><div class="name">Economics</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('philosophy bengali psychology', 'Philosophy')"><div class="emoji">🧠</div><div class="name">Philosophy</div></button>
             </div>
         </section>
 
         <section class="section" id="islamicSection">
             <div class="section-header">
-                <h2 class="section-title"><span class="section-badge islamic"><i class="fas fa-mosque"></i></span> ইসলামিক বই</h2>
+                <h2 class="section-title"><span class="section-badge islamic"><i class="fas fa-mosque"></i></span> Islamic Heritage</h2>
                 <button type="button" class="action-chip" onclick="refreshShelf('islamic')" id="islamicRefreshBtn">
-                    <i class="fas fa-sync-alt"></i> নতুন বই
+                    <i class="fas fa-sync-alt"></i> Shuffle Books
                 </button>
             </div>
             <div class="books-grid" id="islamicBooks"></div>
@@ -1890,9 +1941,9 @@
 
         <section class="section" id="banglaSection">
             <div class="section-header">
-                <h2 class="section-title"><span class="section-badge bangla"><i class="fas fa-book-open"></i></span> বাংলা সাহিত্য</h2>
+                <h2 class="section-title"><span class="section-badge bangla"><i class="fas fa-book-open"></i></span> Bengali Literature</h2>
                 <button type="button" class="action-chip" onclick="refreshShelf('bangla')" id="banglaRefreshBtn">
-                    <i class="fas fa-sync-alt"></i> নতুন বই
+                    <i class="fas fa-sync-alt"></i> Shuffle Books
                 </button>
             </div>
             <div class="books-grid" id="banglaBooks"></div>
@@ -1900,33 +1951,33 @@
 
         <section class="section" id="featuredSection">
             <div class="section-header">
-                <h2 class="section-title"><span class="section-badge popular"><i class="fas fa-fire"></i></span> জনপ্রিয় বই</h2>
+                <h2 class="section-title"><span class="section-badge popular"><i class="fas fa-fire"></i></span> Editor's Picks</h2>
                 <button type="button" class="action-chip" onclick="refreshShelf('featured')" id="featuredRefreshBtn">
-                    <i class="fas fa-sync-alt"></i> নতুন বই
+                    <i class="fas fa-sync-alt"></i> Shuffle Books
                 </button>
             </div>
             <div class="books-grid" id="featuredBooks"></div>
         </section>
 
         <section class="section hidden" id="resultsSection">
-            <div class="results-toolbar">
-                <h2 class="section-title" id="resultsTitle"><span class="section-badge search"><i class="fas fa-search"></i></span> ফলাফল</h2>
+            <div class="section-header">
+                <h2 class="section-title" id="resultsTitle"><span class="section-badge search"><i class="fas fa-search"></i></span> Search Results</h2>
                 <div class="section-actions">
-                    <button type="button" class="action-chip active" data-sort="downloads desc" onclick="changeSearchSort(this)">জনপ্রিয়</button>
-                    <button type="button" class="action-chip" data-sort="publicdate desc" onclick="changeSearchSort(this)">নতুন সংযোজন</button>
-                    <button type="button" class="action-chip" onclick="goHome()"><i class="fas fa-arrow-left"></i> হোম</button>
+                    <button type="button" class="action-chip active" data-sort="downloads desc" onclick="changeSearchSort(this)">Popular</button>
+                    <button type="button" class="action-chip" data-sort="date desc" onclick="changeSearchSort(this)">Newest</button>
+                    <button type="button" class="action-chip" onclick="goHome()"><i class="fas fa-arrow-left"></i> Home</button>
                 </div>
             </div>
             <div class="books-grid" id="resultsBooks"></div>
-            <div class="empty-state hidden" id="noResults">
-                <i class="fas fa-book-open"></i>
-                <h3>কোনো বই পাওয়া যায়নি</h3>
-                <p>অন্য শিরোনাম বা লেখকের নাম দিয়ে চেষ্টা করুন</p>
-            </div>
             <div class="load-more-wrap hidden" id="loadMoreWrap">
-                <button type="button" class="continue-btn" onclick="loadMoreSearch()" id="loadMoreBtn">
-                    <i class="fas fa-plus-circle"></i> আরও বই দেখুন
+                <button type="button" class="action-chip" onclick="loadMoreSearch()" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Books
                 </button>
+            </div>
+            <div class="empty-state hidden" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No matching books found</h3>
+                <p>Try a broader keyword, author name, or subject.</p>
             </div>
         </section>
     </main>
@@ -1934,41 +1985,87 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <div class="reader-brand-badge"><img src="./favicon.png" alt="বইঘর"></div>
-                <span>বইঘর</span>
+                <strong>Boighor</strong> — Crafted with care by <strong>Nabiul Hasan</strong> • Built for open reading &amp; lifelong learning.
             </div>
-            <div class="footer-dev"><i class="fas fa-code"></i> Developed by: Nabiul Hasan</div>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">জ্ঞান অর্জন করুন, নিজেকে সমৃদ্ধ করুন — সম্পূর্ণ বিনামূল্যে লক্ষ লক্ষ বই পড়ুন।</p>
             <div class="footer-links">
-                <button type="button" class="action-chip" onclick="openAboutModal()"><i class="fas fa-user"></i> পরিচিতি</button>
-                <button type="button" class="action-chip" onclick="openLibraryModal('favorites')"><i class="fas fa-heart"></i> পছন্দের</button>
-                <button type="button" class="action-chip" onclick="openLibraryModal('history')"><i class="fas fa-history"></i> ইতিহাস</button>
-                <button type="button" class="action-chip" onclick="openLibraryModal('offline')"><i class="fas fa-download"></i> অফলাইন</button>
+                <button type="button" class="action-chip" onclick="openLibraryModal('favorites')"><i class="fas fa-heart"></i> Favorites</button>
+                <button type="button" class="action-chip" onclick="openLibraryModal('history')"><i class="fas fa-history"></i> History</button>
+                <button type="button" class="action-chip" onclick="openLibraryModal('offline')"><i class="fas fa-download"></i> Offline</button>
+                <button type="button" class="action-chip" onclick="openAboutModal()"><i class="fas fa-user"></i> Developer</button>
             </div>
         </div>
     </footer>
 
-    <!-- Native Book Preview Modal -->
+    <!-- 3-Line Navigation Drawer -->
+    <dialog id="navDrawer" class="nav-drawer" closedby="any" aria-labelledby="navDrawerTitle">
+        <div class="dialog-header">
+            <h1 id="navDrawerTitle"><i class="fas fa-layer-group" style="color: var(--primary-light);"></i> Boighor Menu</h1>
+            <button type="button" class="dialog-close" onclick="closeDialog('navDrawer')" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="dialog-body">
+            <div id="drawerAccountBox" class="drawer-account-box"></div>
+
+            <div class="drawer-section-label">Your Library (Saved in Google)</div>
+            <div class="drawer-menu">
+                <button type="button" class="drawer-item" onclick="closeDialog('navDrawer'); openLibraryModal('history');">
+                    <span class="drawer-item-left"><i class="fas fa-history" style="color:var(--accent);"></i> Reading History</span>
+                    <span class="drawer-count" id="drawerHistoryCount">0</span>
+                </button>
+                <button type="button" class="drawer-item" onclick="closeDialog('navDrawer'); openLibraryModal('favorites');">
+                    <span class="drawer-item-left"><i class="fas fa-heart" style="color:var(--secondary);"></i> Favorite Books</span>
+                    <span class="drawer-count" id="drawerFavCount">0</span>
+                </button>
+                <button type="button" class="drawer-item" onclick="closeDialog('navDrawer'); openLibraryModal('offline');">
+                    <span class="drawer-item-left"><i class="fas fa-download" style="color:var(--green);"></i> Offline Library</span>
+                    <span class="drawer-count" id="drawerOfflineCount">0</span>
+                </button>
+            </div>
+
+            <div class="drawer-section-label">Curated Collections</div>
+            <div class="drawer-genre-grid">
+                <button type="button" class="drawer-genre-btn" onclick="closeDialog('navDrawer'); quickSearch('bengali novel fiction', 'Fiction');">📖 Fiction</button>
+                <button type="button" class="drawer-genre-btn" onclick="closeDialog('navDrawer'); quickSearch('islamic bangla quran hadith', 'Islamic');">🕌 Islamic</button>
+                <button type="button" class="drawer-genre-btn" onclick="closeDialog('navDrawer'); quickSearch('rabindranath tagore', 'Literature');">✍️ Literature</button>
+                <button type="button" class="drawer-genre-btn" onclick="closeDialog('navDrawer'); quickSearch('science bengali physics chemistry', 'Science');">🔬 Science</button>
+                <button type="button" class="drawer-genre-btn" onclick="closeDialog('navDrawer'); quickSearch('programming coding javascript python', 'Coding');">💻 Coding</button>
+                <button type="button" class="drawer-genre-btn" onclick="closeDialog('navDrawer'); quickSearch('history bengali world', 'History');">🏛️ History</button>
+            </div>
+
+            <div class="drawer-section-label">Preferences &amp; About</div>
+            <div class="drawer-menu">
+                <button type="button" class="drawer-item" onclick="toggleTheme()">
+                    <span class="drawer-item-left"><i class="fas fa-moon" id="drawerThemeIcon" style="color:var(--gold);"></i> Appearance</span>
+                    <span class="drawer-count" id="drawerThemeLabel">Dark</span>
+                </button>
+                <button type="button" class="drawer-item" onclick="closeDialog('navDrawer'); openAboutModal();">
+                    <span class="drawer-item-left"><i class="fas fa-user-circle"></i> About Nabiul Hasan</span>
+                    <i class="fas fa-chevron-right" style="font-size:0.74rem;color:var(--text-dim);"></i>
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Book Preview Modal -->
     <dialog id="previewDialog" closedby="any" aria-labelledby="previewDialogTitle">
         <div class="dialog-header">
-            <h1 id="previewDialogTitle"><i class="fas fa-book" style="color: var(--primary-light);"></i> বইয়ের বিবরণ</h1>
-            <button type="button" class="dialog-close" onclick="closeDialog('previewDialog')" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button>
+            <h1 id="previewDialogTitle"><i class="fas fa-book-open" style="color: var(--primary-light);"></i> Book Details</h1>
+            <button type="button" class="dialog-close" onclick="closeDialog('previewDialog')" aria-label="Close"><i class="fas fa-times"></i></button>
         </div>
         <div class="dialog-body" id="previewBody"></div>
     </dialog>
 
-    <!-- Native Library Modal (History / Favorites / Offline) -->
+    <!-- My Library Modal -->
     <dialog id="libraryDialog" closedby="any" aria-labelledby="libraryDialogTitle">
         <div class="dialog-header">
-            <h1 id="libraryDialogTitle"><i class="fas fa-books" style="color: var(--accent);"></i> আমার লাইব্রেরি</h1>
-            <button type="button" class="dialog-close" onclick="closeDialog('libraryDialog')" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button>
+            <h1 id="libraryDialogTitle"><i class="fas fa-bookmark" style="color: var(--accent);"></i> My Library</h1>
+            <button type="button" class="dialog-close" onclick="closeDialog('libraryDialog')" aria-label="Close"><i class="fas fa-times"></i></button>
         </div>
         <div class="dialog-body">
             <div id="librarySyncStrip"></div>
             <div class="lib-tabs">
-                <button type="button" class="lib-tab" data-tab="history" onclick="switchLibraryTab('history')">পড়া হয়েছে</button>
-                <button type="button" class="lib-tab" data-tab="favorites" onclick="switchLibraryTab('favorites')">পছন্দের</button>
-                <button type="button" class="lib-tab" data-tab="offline" onclick="switchLibraryTab('offline')">অফলাইন</button>
+                <button type="button" class="lib-tab" data-tab="history" onclick="switchLibraryTab('history')">History</button>
+                <button type="button" class="lib-tab" data-tab="favorites" onclick="switchLibraryTab('favorites')">Favorites</button>
+                <button type="button" class="lib-tab" data-tab="offline" onclick="switchLibraryTab('offline')">Offline</button>
             </div>
             <div id="libraryList"></div>
         </div>
@@ -1977,17 +2074,17 @@
     <!-- Google Account & Cloud Sync Modal -->
     <dialog id="accountDialog" closedby="any" aria-labelledby="accountDialogTitle">
         <div class="dialog-header">
-            <h1 id="accountDialogTitle"><i class="fas fa-cloud-check" style="color: var(--green);"></i> আমার একাউন্ট ও ক্লাউড সিঙ্ক</h1>
-            <button type="button" class="dialog-close" onclick="closeDialog('accountDialog')" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button>
+            <h1 id="accountDialogTitle"><i class="fas fa-cloud" style="color: var(--green);"></i> Google Account Sync</h1>
+            <button type="button" class="dialog-close" onclick="closeDialog('accountDialog')" aria-label="Close"><i class="fas fa-times"></i></button>
         </div>
         <div class="dialog-body" id="accountBody"></div>
     </dialog>
 
-    <!-- Native About Modal -->
+    <!-- Developer Profile Modal -->
     <dialog id="aboutDialog" closedby="any" aria-labelledby="aboutDialogTitle">
         <div class="dialog-header">
-            <h1 id="aboutDialogTitle"><i class="fas fa-user-circle" style="color: var(--primary-light);"></i> পরিচিতি</h1>
-            <button type="button" class="dialog-close" onclick="closeDialog('aboutDialog')" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button>
+            <h1 id="aboutDialogTitle"><i class="fas fa-user-circle" style="color: var(--primary-light);"></i> Developer Profile</h1>
+            <button type="button" class="dialog-close" onclick="closeDialog('aboutDialog')" aria-label="Close"><i class="fas fa-times"></i></button>
         </div>
         <div class="dialog-body">
             <div class="about-card">
@@ -1997,17 +2094,17 @@
             </div>
 
             <div class="about-group">
-                <h2><i class="fas fa-graduation-cap"></i> শিক্ষাগত যোগ্যতা</h2>
+                <h2><i class="fas fa-graduation-cap"></i> Academic Qualifications</h2>
                 <div class="degree-grid">
-                    <div class="degree-card"><div class="name">🎓 B.A in English</div><div class="type">Bachelor's Degree</div></div>
-                    <div class="degree-card"><div class="name">🎓 M.A in English</div><div class="type">Master's Degree</div></div>
-                    <div class="degree-card"><div class="name">🎓 B.A in Arabic</div><div class="type">Bachelor's Degree</div></div>
-                    <div class="degree-card"><div class="name">🎓 B.Ed</div><div class="type">Bachelor of Education</div></div>
+                    <div class="degree-card"><div class="name">🎓 B.A. in English</div><div class="type">Bachelor's Degree</div></div>
+                    <div class="degree-card"><div class="name">🎓 M.A. in English</div><div class="type">Master's Degree</div></div>
+                    <div class="degree-card"><div class="name">🎓 B.A. in Arabic</div><div class="type">Bachelor's Degree</div></div>
+                    <div class="degree-card"><div class="name">🎓 B.Ed.</div><div class="type">Bachelor of Education</div></div>
                 </div>
             </div>
 
             <div class="about-group">
-                <h2><i class="fas fa-laptop-code"></i> প্রযুক্তিগত দক্ষতা ও সার্টিফিকেশন</h2>
+                <h2><i class="fas fa-laptop-code"></i> Technical Skills &amp; Certifications</h2>
                 <div class="skill-chips">
                     <span class="skill-chip">🌐 Web Development</span>
                     <span class="skill-chip">🎨 Web Design</span>
@@ -2025,7 +2122,7 @@
             </div>
 
             <div class="about-group">
-                <h2><i class="fas fa-certificate"></i> ডিপ্লোমা ও সার্টিফিকেট</h2>
+                <h2><i class="fas fa-certificate"></i> Diplomas &amp; Specialized Credentials</h2>
                 <div class="degree-grid">
                     <div class="degree-card"><div class="name">💻 Adv. Diploma in Computer</div><div class="type">Computer Application</div></div>
                     <div class="degree-card"><div class="name">📐 Adv. Diploma in AutoCAD</div><div class="type">Design &amp; Drafting</div></div>
@@ -2035,44 +2132,44 @@
             </div>
 
             <div class="about-card" style="margin-block-end: 0;">
-                <h2 style="font-size: 1rem; margin-block-end: 8px; color: var(--primary-light);">📚 বইঘর সম্পর্কে</h2>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">
-                    বইঘর হলো একটি <strong>সম্পূর্ণ বিনামূল্যের</strong> ডিজিটাল লাইব্রেরি। জ্ঞানের আলো সবার কাছে পৌঁছে দেওয়াই আমাদের মূল লক্ষ্য।
+                <h2 style="font-size: 0.96rem; margin-block-end: 8px; color: var(--primary-light);">📚 About Boighor</h2>
+                <p style="font-size: 0.84rem; color: var(--text-muted);">
+                    Boighor is a <strong>100% free</strong> digital reading initiative designed to make quality literature and educational resources accessible to everyone, everywhere.
                 </p>
             </div>
         </div>
     </dialog>
 
-    <!-- Native Fullscreen Book Reader Dialog -->
+    <!-- Fullscreen Book Reader Dialog -->
     <dialog id="readerDialog" class="reader-dialog" aria-labelledby="readerTitle">
         <div class="reader-topbar">
             <div class="reader-left">
-                <div class="reader-brand-badge"><img src="./favicon.png" alt="বইঘর"></div>
-                <h1 class="reader-book-title" id="readerTitle">বই পড়ুন</h1>
+                <div class="reader-brand-badge"><img src="./favicon.png" alt="Boighor"></div>
+                <h1 class="reader-book-title" id="readerTitle">Reading</h1>
             </div>
             <div class="reader-toolbar">
-                <button type="button" class="reader-page-pill" onclick="promptJumpToPage()" title="পৃষ্ঠায় যান">
-                    <span id="currentPage">0</span> / <span id="totalPages">0</span>
+                <button type="button" class="reader-page-pill" onclick="promptJumpToPage()" title="Jump to page">
+                    Page <span id="currentPage">0</span> / <span id="totalPages">0</span>
                 </button>
-                <button type="button" class="reader-icon-btn" id="modeToggleBtn" onclick="toggleReaderMode()" title="সিঙ্গেল পেজ / স্ক্রল মোড">
+                <button type="button" class="reader-icon-btn" id="modeToggleBtn" onclick="toggleReaderMode()" title="Toggle Scroll / Single Page">
                     <i class="fas fa-columns"></i>
                 </button>
-                <button type="button" class="reader-icon-btn" id="filterToggleBtn" onclick="cycleReaderFilter()" title="আই-কমফোর্ট ফিল্টার (Normal / Sepia / Night)">
+                <button type="button" class="reader-icon-btn" id="filterToggleBtn" onclick="cycleReaderFilter()" title="Reading Filter (Normal / Sepia / Night)">
                     <i class="fas fa-eye"></i>
                 </button>
-                <button type="button" class="reader-icon-btn fav" id="readerFavBtn" onclick="toggleFavoriteFromReader()" title="পছন্দে যোগ করুন">
+                <button type="button" class="reader-icon-btn fav" id="readerFavBtn" onclick="toggleFavoriteFromReader()" title="Add to Favorites">
                     <i class="fas fa-heart"></i>
                 </button>
-                <button type="button" class="reader-icon-btn" id="offlineBtn" onclick="saveForOffline()" title="অফলাইনে সংরক্ষণ">
+                <button type="button" class="reader-icon-btn" id="offlineBtn" onclick="saveForOffline()" title="Save Offline">
                     <i class="fas fa-download"></i>
                 </button>
-                <button type="button" class="reader-icon-btn" onclick="zoomOut()" title="জুম আউট">
+                <button type="button" class="reader-icon-btn" onclick="zoomOut()" title="Zoom Out">
                     <i class="fas fa-minus"></i>
                 </button>
-                <button type="button" class="reader-icon-btn" onclick="zoomIn()" title="জুম ইন">
+                <button type="button" class="reader-icon-btn" onclick="zoomIn()" title="Zoom In">
                     <i class="fas fa-plus"></i>
                 </button>
-                <button type="button" class="reader-icon-btn close" onclick="closeReader()" title="বন্ধ করুন">
+                <button type="button" class="reader-icon-btn close" onclick="closeReader()" title="Close Reader">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -2081,24 +2178,24 @@
             <div class="reader-progress-fill" id="readerProgressFill"></div>
         </div>
         <div class="reader-jumpbar hidden" id="readerJumpBar">
-            <label for="jumpPageInput" style="font-size:0.8rem;color:#cbd5e1;">পৃষ্ঠা:</label>
-            <input type="number" id="jumpPageInput" min="1" placeholder="১" onkeydown="if(event.key==='Enter')submitJumpPage()">
-            <button type="button" class="action-chip active" onclick="submitJumpPage()">যান</button>
-            <button type="button" class="action-chip" onclick="toggleJumpBar(false)">বাতিল</button>
+            <label for="jumpPageInput" style="font-size:0.8rem;color:#cbd5e1;">Go to page:</label>
+            <input type="number" id="jumpPageInput" min="1" placeholder="1" onkeydown="if(event.key==='Enter')submitJumpPage()">
+            <button type="button" class="action-chip active" onclick="submitJumpPage()">Go</button>
+            <button type="button" class="action-chip" onclick="toggleJumpBar(false)">Cancel</button>
         </div>
         <div class="reader-viewport" id="readerBody">
             <div class="reader-loader hidden" id="loadingScreen">
-                <div style="font-size: 3rem;">📖</div>
-                <div style="font-size: 1.05rem; font-weight: 800;" id="loadingTitle">বই প্রস্তুত হচ্ছে...</div>
+                <div style="font-size: 2.8rem;">📖</div>
+                <div style="font-size: 1.02rem; font-weight: 800;" id="loadingTitle">Preparing book...</div>
                 <div class="reader-loader-bar"><div class="reader-loader-fill" id="loadingBar"></div></div>
-                <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary-light);" id="loadingPercent">0%</div>
-                <div style="font-size: 0.82rem; color: var(--text-muted);" id="loadingStatus">শুরু হচ্ছে...</div>
+                <div style="font-size: 1.2rem; font-weight: 800; color: var(--primary-light);" id="loadingPercent">0%</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);" id="loadingStatus">Connecting...</div>
             </div>
             <div class="reader-pages" id="pagesContainer"></div>
         </div>
         <div class="reader-bottombar hidden" id="singlePageControls">
-            <button type="button" class="action-chip" onclick="stepSinglePage(-1)"><i class="fas fa-chevron-left"></i> আগের পৃষ্ঠা</button>
-            <button type="button" class="action-chip" onclick="stepSinglePage(1)">পরের পৃষ্ঠা <i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="action-chip" onclick="stepSinglePage(-1)"><i class="fas fa-chevron-left"></i> Previous</button>
+            <button type="button" class="action-chip" onclick="stepSinglePage(1)">Next <i class="fas fa-chevron-right"></i></button>
         </div>
     </dialog>
 
@@ -2121,14 +2218,14 @@
         };
 
         const BOOK_PALETTES = [
-            ['#4c1d95', '#1e1b4b'],
-            ['#831843', '#31102f'],
+            ['#4338ca', '#1e1b4b'],
+            ['#9d174d', '#31102f'],
             ['#065f46', '#062c25'],
-            ['#1e3a8a', '#0f172a'],
-            ['#7c2d12', '#27120b'],
+            ['#1d4ed8', '#0f172a'],
+            ['#9a3412', '#27120b'],
             ['#0f766e', '#082f49'],
             ['#6d28d9', '#3b0764'],
-            ['#9a3412', '#1c1917']
+            ['#b45309', '#1c1917']
         ];
 
         const corrections = {
@@ -2137,16 +2234,12 @@
             'রবীন্দ্রনাথ': 'rabindranath tagore',
             'হুমায়ুন': 'humayun ahmed',
             'হুমায়ূন': 'humayun ahmed',
-            'হুমায়ুন আহমেদ': 'humayun ahmed',
             'নজরুল': 'kazi nazrul islam',
-            'কাজী নজরুল': 'kazi nazrul islam',
             'শরৎচন্দ্র': 'sarat chandra',
             'বঙ্কিম': 'bankim chandra',
             'কোরআন': 'quran bangla',
             'কুরআন': 'quran bangla',
-            'কোরান': 'quran bangla',
             'হাদিস': 'hadith bangla',
-            'হাদীস': 'hadith bangla',
             'শার্লক': 'sherlock holmes',
             'পাইথন': 'python programming',
             'গণিত': 'mathematics',
@@ -2156,12 +2249,7 @@
             'কবিতা': 'bangla poetry',
             'গল্প': 'bengali story',
             'রহস্য': 'mystery thriller',
-            'সায়েন্স ফিকশন': 'science fiction',
-            'ফিজিক্স': 'physics',
-            'কেমিস্ট্রি': 'chemistry',
-            'জীববিজ্ঞান': 'biology',
-            'প্রোগ্রামিং': 'programming',
-            'জাভাস্ক্রিপ্ট': 'javascript'
+            'প্রোগ্রামিং': 'programming'
         };
 
         const shelfConfig = {
@@ -2185,11 +2273,18 @@
             }
         };
 
+        const GOOGLE_G_SVG = `<svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
+            <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
+            <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
+        </svg>`;
+
         const bookCache = new Map();
         let activeSearchState = { query: '', label: '', page: 1, sort: 'downloads desc', totalFound: 0 };
         let currentLibraryTab = 'history';
 
-        // Reader State
         let currentBookId = null;
         let currentBookTitle = '';
         let currentBookAuthor = '';
@@ -2198,8 +2293,8 @@
         let knownTotalPages = 0;
         let isBookLoading = false;
         let currentReadingPage = 1;
-        let readerMode = 'scroll'; // 'scroll' | 'single'
-        let readerFilterIndex = 0; // 0: normal, 1: sepia, 2: night
+        let readerMode = 'scroll';
+        let readerFilterIndex = 0;
         let loadedPageImages = [];
         let renderAbortId = 0;
         let readerStreamState = null;
@@ -2253,7 +2348,7 @@
             toast.textContent = message;
             toast.classList.add('visible');
             clearTimeout(showToast._t);
-            showToast._t = setTimeout(() => toast.classList.remove('visible'), 2500);
+            showToast._t = setTimeout(() => toast.classList.remove('visible'), 2600);
         }
 
         // ==================== THEME ====================
@@ -2265,8 +2360,10 @@
         function applyTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem(STORAGE_KEYS.THEME, theme);
-            const btn = document.getElementById('themeToggleBtn');
-            btn.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            const icon = document.getElementById('drawerThemeIcon');
+            const lbl = document.getElementById('drawerThemeLabel');
+            if (icon) icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            if (lbl) lbl.textContent = theme === 'dark' ? 'Dark' : 'Light';
         }
 
         function toggleTheme() {
@@ -2274,7 +2371,7 @@
             applyTheme(current === 'dark' ? 'light' : 'dark');
         }
 
-        // ==================== TEXT & COVER SANITIZATION (NO ARCHIVE LOGOS/SIGNS) ====================
+        // ==================== SANITIZATION & COVERS ====================
         function cleanText(raw, fallback = '') {
             if (!raw) return fallback;
             const text = Array.isArray(raw) ? raw.join(', ') : String(raw);
@@ -2308,11 +2405,14 @@
             }[m]));
         }
 
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/"/g, '&quot;');
+        }
+
         function isSuspiciousPlaceholderImage(img) {
             const w = img.naturalWidth;
             const h = img.naturalHeight;
             if (!w || !h) return true;
-            // Block tiny thumbnails or square generic site icons (e.g., 160x160 / 180x180 placeholder logos)
             if (w < 90 || h < 110) return true;
             if (Math.abs(w - h) <= 6 && w <= 220) return true;
             return false;
@@ -2327,7 +2427,6 @@
             const card = img.closest('.book-card');
             if (card) {
                 card.dataset.hasCover = '1';
-                // Keep real-cover books ahead of any fallback-cover books in the same grid
                 const grid = card.parentElement;
                 if (grid) {
                     const firstFallback = grid.querySelector('.book-card[data-has-cover="0"]');
@@ -2352,13 +2451,12 @@
             const [c1, c2] = getPalette(bookId + title);
             const safeTitle = escapeHtml(title);
             const safeAuthor = escapeHtml(author);
-            // Direct __ia_thumb.jpg ONLY (returns 404 when missing instead of serving generic logo)
             const coverSrc = `${LIBRARY_API}/download/${encodeURIComponent(bookId)}/__ia_thumb.jpg`;
             const loadingAttr = isPriority ? 'eager' : 'lazy';
             const priorityAttr = isPriority ? ' fetchpriority="high"' : '';
             return `
                 <div class="generated-cover" style="--c1:${c1};--c2:${c2};">
-                    <div class="generated-cover-top"><span>বইঘর</span><span>📖</span></div>
+                    <div class="generated-cover-top"><span>Boighor</span><span>📖</span></div>
                     <div class="generated-cover-title">${safeTitle}</div>
                     <div class="generated-cover-author">${safeAuthor}</div>
                 </div>
@@ -2368,7 +2466,7 @@
             `;
         }
 
-        // ==================== LIBRARY DATA ====================
+        // ==================== LIBRARY & GOOGLE PERSISTENCE ====================
         function saveReadingProgress(bookId, page, totalPages, immediateCloud = false) {
             const safePage = Math.max(1, Math.min(50000, Math.round(page || 1)));
             const safeTotal = Math.max(safePage, Math.min(50000, Math.round(totalPages || knownTotalPages || safePage)));
@@ -2382,8 +2480,8 @@
                 const cached = bookCache.get(bookId);
                 const histItem = getFromStorage(STORAGE_KEYS.HISTORY)[bookId];
                 window.boighorCloud.syncProgress(bookId, {
-                    title: cached?.title || histItem?.title || currentBookTitle || 'বই',
-                    author: cached?.author || histItem?.author || currentBookAuthor || 'অজানা লেখক',
+                    title: cached?.title || histItem?.title || currentBookTitle || 'Book',
+                    author: cached?.author || histItem?.author || currentBookAuthor || 'Unknown Author',
                     lastPage: safePage,
                     totalPages: safeTotal,
                     progressTimestamp: now
@@ -2438,7 +2536,10 @@
             if (window.boighorCloud?.syncFavorite) {
                 window.boighorCloud.syncFavorite(bookId, { title, author, isFavorite: added, favTimestamp: now });
             }
-            showToast(added ? 'পছন্দের তালিকায় যোগ হয়েছে ❤️' : 'পছন্দের তালিকা থেকে সরানো হয়েছে');
+            const signedIn = !!window.boighorCloud?.currentUser;
+            showToast(added
+                ? (signedIn ? 'Saved to Favorites & synced to Google ❤️' : 'Added to Favorites ❤️')
+                : 'Removed from Favorites');
             return added;
         }
 
@@ -2449,12 +2550,17 @@
         function updateBadges() {
             const hCount = Object.keys(getFromStorage(STORAGE_KEYS.HISTORY)).length;
             const fCount = Object.keys(getFromStorage(STORAGE_KEYS.FAVORITES)).length;
-            const hb = document.getElementById('historyBadge');
-            const fb = document.getElementById('favBadge');
-            hb.textContent = hCount;
-            hb.classList.toggle('hidden', hCount === 0);
-            fb.textContent = fCount;
-            fb.classList.toggle('hidden', fCount === 0);
+            const oCount = Object.keys(getFromStorage(STORAGE_KEYS.OFFLINE)).length;
+
+            const dh = document.getElementById('drawerHistoryCount');
+            const df = document.getElementById('drawerFavCount');
+            const dof = document.getElementById('drawerOfflineCount');
+            const dot = document.getElementById('menuActivityDot');
+
+            if (dh) dh.textContent = String(hCount);
+            if (df) df.textContent = String(fCount);
+            if (dof) dof.textContent = String(oCount);
+            if (dot) dot.classList.toggle('hidden', hCount === 0 && fCount === 0);
         }
 
         function renderContinueBanner() {
@@ -2467,18 +2573,28 @@
             const latest = history[0];
             const prog = getReadingProgress(latest.id);
             const pct = prog && prog.totalPages ? Math.round((prog.page / prog.totalPages) * 100) : 0;
+            const thumbSrc = `${LIBRARY_API}/download/${encodeURIComponent(latest.id)}/__ia_thumb.jpg`;
+            const signedIn = !!window.boighorCloud?.currentUser;
+
             banner.innerHTML = `
                 <div class="continue-card">
                     <div class="continue-left">
-                        <div class="continue-icon"><i class="fas fa-book-reader"></i></div>
+                        <div class="continue-thumb">
+                            <i class="fas fa-book-open"></i>
+                            <img src="${thumbSrc}" alt="" onerror="this.remove();">
+                        </div>
                         <div class="continue-meta">
-                            <div class="continue-label">পড়া চালিয়ে যান</div>
+                            <div class="continue-label">
+                                <span>Continue Reading</span>
+                                ${signedIn ? '<span style="color:var(--green);font-weight:700;"><i class="fas fa-cloud"></i> Google Synced</span>' : ''}
+                            </div>
                             <div class="continue-title">${escapeHtml(latest.title)}</div>
-                            <div class="continue-progress">${prog ? `পৃষ্ঠা ${prog.page}/${prog.totalPages} (${pct}%)` : escapeHtml(latest.author || '')}</div>
+                            <div class="continue-progress">${prog ? `Page ${prog.page} of ${prog.totalPages} (${pct}%)` : escapeHtml(latest.author || '')}</div>
+                            ${prog ? `<div class="continue-progress-bar"><div class="continue-progress-fill" style="inline-size:${Math.min(100, Math.max(4, pct))}%"></div></div>` : ''}
                         </div>
                     </div>
-                    <button type="button" class="continue-btn" onclick="openBookById('${escapeHtml(latest.id)}')">
-                        <i class="fas fa-play"></i> পড়ুন
+                    <button type="button" class="continue-btn" onclick="openBookById('${escapeAttr(latest.id)}')">
+                        <i class="fas fa-play"></i> Resume
                     </button>
                 </div>
             `;
@@ -2510,11 +2626,11 @@
 
             const matches = [];
             if (!q) {
-                recent.forEach((r) => matches.push({ label: r, query: r, meta: 'সাম্প্রতিক' }));
+                recent.forEach((r) => matches.push({ label: r, query: smartQuery(r), meta: 'Recent' }));
             } else {
                 for (const [bn, en] of Object.entries(corrections)) {
                     if (bn.toLowerCase().includes(q) || en.toLowerCase().includes(q)) {
-                        matches.push({ label: bn, query: en, meta: 'প্রস্তাবিত' });
+                        matches.push({ label: en, query: en, meta: 'Suggested' });
                     }
                 }
             }
@@ -2547,9 +2663,7 @@
             renderSearchSuggestions(searchInputEl.value);
         });
 
-        searchInputEl.addEventListener('focus', () => {
-            renderSearchSuggestions(searchInputEl.value);
-        });
+        searchInputEl.addEventListener('focus', () => renderSearchSuggestions(searchInputEl.value));
 
         searchInputEl.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
@@ -2571,7 +2685,7 @@
             searchInputEl.focus();
         }
 
-        // ==================== API FETCH & SHELVES ====================
+        // ==================== CATALOG & SHELVES ====================
         function showShimmer(containerId, count = 6) {
             const container = document.getElementById(containerId);
             container.innerHTML = Array(count).fill(`
@@ -2629,7 +2743,6 @@
                 }
             };
 
-            // Try up to 2 distinct keywords and fallback pages until we have a healthy batch (>= 12 books)
             for (const keyword of shuffledKeywords.slice(0, 3)) {
                 if (collected.size >= 14) break;
                 const randomPage = Math.floor(Math.random() * 3) + 1;
@@ -2649,9 +2762,7 @@
                     const combinedQuery = cfg.keywords.slice(0, 4).join(' OR ');
                     const data = await queryCatalog(combinedQuery, { rows: 24, page: 1, sort: 'downloads desc', filter: READABLE_FILTER_BROAD });
                     addDocs(data.response?.docs || []);
-                } catch {
-                    // Ignore network failure
-                }
+                } catch {}
             }
 
             return Array.from(collected.values());
@@ -2689,9 +2800,7 @@
                 markSeenIds(picked.map((d) => d.identifier));
                 el.innerHTML = '';
                 renderBooks(picked, cfg.container, !!cfg.priority);
-                if (pool[shelfKey].length < 12) {
-                    refillShelfPool(shelfKey);
-                }
+                if (pool[shelfKey].length < 12) refillShelfPool(shelfKey);
                 return;
             }
 
@@ -2708,7 +2817,6 @@
 
             let unseen = combined;
             if (unseen.length < 6 && fresh.length) {
-                // Reset seen history if user cycled through available pool
                 saveToStorage(STORAGE_KEYS.SEEN_IDS, []);
                 unseen = fresh;
             }
@@ -2724,7 +2832,7 @@
                 if (isRefresh && pool[shelfKey].length < 10) refillShelfPool(shelfKey);
                 return;
             }
-            el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">নেটওয়ার্ক সমস্যার কারণে বই লোড হয়নি — আবার চেষ্টা করুন</div>';
+            el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Unable to load books due to network — please retry.</div>';
         }
 
         async function refreshShelf(shelfKey) {
@@ -2799,7 +2907,7 @@
                 }
 
                 if (!append && !docs.length) {
-                    const fallbackUrl = `${LIBRARY_API}/advancedsearch.php?q=(${encodeURIComponent(activeSearchState.query)}) AND mediatype:texts&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=language&fl[]=year&fl[]=downloads&fl[]=imagecount&output=json&rows=24&page=${activeSearchState.page}&sort[]=${encodeURIComponent(activeSearchState.sort)}`;
+                    const fallbackUrl = `${LIBRARY_API}/advancedsearch.php?q=(${encodeURIComponent(activeSearchState.query)}) AND mediatype:texts AND -access-restricted-item:true&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=language&fl[]=year&fl[]=downloads&fl[]=imagecount&output=json&rows=24&page=${activeSearchState.page}&sort[]=${encodeURIComponent(activeSearchState.sort)}`;
                     const res = await fetch(fallbackUrl);
                     data = await res.json();
                     docs = data.response?.docs || [];
@@ -2833,8 +2941,8 @@
 
             books.forEach((rawBook, idx) => {
                 const bookId = rawBook.identifier;
-                const title = cleanText(rawBook.title, 'শিরোনাম নেই');
-                const author = cleanText(rawBook.creator, 'অজানা লেখক');
+                const title = cleanText(rawBook.title, 'Untitled Book');
+                const author = cleanText(rawBook.creator, 'Unknown Author');
                 const bookObj = {
                     id: bookId,
                     title,
@@ -2858,20 +2966,20 @@
                 card.innerHTML = `
                     <div class="book-badges">
                         <div class="badge-stack">
-                            ${progress ? `<span class="mini-badge progress">${pct}% পড়া</span>` : ''}
-                            ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> অফলাইন</span>` : ''}
+                            ${progress ? `<span class="mini-badge progress">${pct}% Read</span>` : ''}
+                            ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> Offline</span>` : ''}
                         </div>
-                        <button type="button" class="fav-toggle ${isFav ? 'active' : ''}" aria-label="পছন্দ" onclick="event.stopPropagation(); handleCardFav('${escapeHtml(bookId)}', this)">
+                        <button type="button" class="fav-toggle ${isFav ? 'active' : ''}" aria-label="Favorite" onclick="event.stopPropagation(); handleCardFav('${escapeAttr(bookId)}', this)">
                             <i class="fas fa-heart"></i>
                         </button>
                     </div>
                     <div class="book-cover">
                         ${buildCoverMarkup(bookId, title, author, prioritizeCovers && idx < 6)}
                         <div class="book-hover-bar">
-                            <button type="button" class="hover-read-btn" onclick="event.stopPropagation(); openBookById('${escapeHtml(bookId)}')">
-                                ${progress ? 'পড়া চালিয়ে যান' : 'এখনই পড়ুন'}
+                            <button type="button" class="hover-read-btn" onclick="event.stopPropagation(); openBookById('${escapeAttr(bookId)}')">
+                                ${progress ? 'Resume' : 'Read Now'}
                             </button>
-                            <button type="button" class="hover-info-btn" title="বিস্তারিত" onclick="event.stopPropagation(); openPreviewModal('${escapeHtml(bookId)}')">
+                            <button type="button" class="hover-info-btn" title="Book details" onclick="event.stopPropagation(); openPreviewModal('${escapeAttr(bookId)}')">
                                 <i class="fas fa-info"></i>
                             </button>
                         </div>
@@ -2889,14 +2997,14 @@
         }
 
         function handleCardFav(bookId, btn) {
-            const book = bookCache.get(bookId) || { title: 'বই', author: 'অজানা লেখক' };
+            const book = bookCache.get(bookId) || { title: 'Book', author: 'Unknown Author' };
             const active = toggleFavorite(bookId, book.title, book.author);
             btn.classList.toggle('active', active);
         }
 
         // ==================== BOOK PREVIEW MODAL ====================
         async function openPreviewModal(bookId) {
-            const cached = bookCache.get(bookId) || { id: bookId, title: 'বই', author: 'অজানা লেখক' };
+            const cached = bookCache.get(bookId) || { id: bookId, title: 'Book', author: 'Unknown Author' };
             const body = document.getElementById('previewBody');
             body.innerHTML = `
                 <div class="preview-grid">
@@ -2906,16 +3014,16 @@
                         <div class="preview-author"><i class="fas fa-user-pen"></i> ${escapeHtml(cached.author)}</div>
                         <div class="preview-pills" id="previewPills">
                             ${cached.year ? `<span class="preview-pill"><i class="fas fa-calendar"></i> ${escapeHtml(cached.year)}</span>` : ''}
-                            ${cached.imagecount ? `<span class="preview-pill"><i class="fas fa-file-alt"></i> ${cached.imagecount} পৃষ্ঠা</span>` : ''}
-                            ${cached.downloads ? `<span class="preview-pill"><i class="fas fa-book-reader"></i> ${Number(cached.downloads).toLocaleString('en-US')} বার পঠিত</span>` : ''}
+                            ${cached.imagecount ? `<span class="preview-pill"><i class="fas fa-file-alt"></i> ${cached.imagecount} pages</span>` : ''}
+                            ${cached.downloads ? `<span class="preview-pill"><i class="fas fa-book-reader"></i> ${Number(cached.downloads).toLocaleString('en-US')} reads</span>` : ''}
                         </div>
-                        <div class="preview-desc" id="previewDesc">বইয়ের বিস্তারিত তথ্য লোড হচ্ছে...</div>
+                        <div class="preview-desc" id="previewDesc">Loading book summary...</div>
                         <div class="preview-actions">
-                            <button type="button" class="continue-btn" onclick="closeDialog('previewDialog'); openBookById('${escapeHtml(bookId)}')">
-                                <i class="fas fa-book-open"></i> পড়ুন
+                            <button type="button" class="continue-btn" onclick="closeDialog('previewDialog'); openBookById('${escapeAttr(bookId)}')">
+                                <i class="fas fa-book-open"></i> Read Book
                             </button>
-                            <button type="button" class="action-chip" onclick="handleCardFav('${escapeHtml(bookId)}', this)">
-                                <i class="fas fa-heart"></i> পছন্দে রাখুন
+                            <button type="button" class="action-chip" onclick="handleCardFav('${escapeAttr(bookId)}', this)">
+                                <i class="fas fa-heart"></i> Save Favorite
                             </button>
                         </div>
                     </div>
@@ -2928,16 +3036,16 @@
                 const meta = await res.json();
                 const descEl = document.getElementById('previewDesc');
                 if (descEl) {
-                    const desc = cleanText(meta.metadata?.description, 'এই বইটির সংক্ষিপ্ত বিবরণ পাওয়া যায়নি। নিচের "পড়ুন" বাটনে ক্লিক করে সরাসরি পড়া শুরু করতে পারেন।');
+                    const desc = cleanText(meta.metadata?.description, 'No summary available for this title. Click "Read Book" to begin reading immediately.');
                     descEl.textContent = desc.replace(/<[^>]+>/g, ' ').trim();
                 }
                 const pills = document.getElementById('previewPills');
                 if (pills && meta.metadata?.imagecount && !cached.imagecount) {
-                    pills.insertAdjacentHTML('beforeend', `<span class="preview-pill"><i class="fas fa-file-alt"></i> ${meta.metadata.imagecount} পৃষ্ঠা</span>`);
+                    pills.insertAdjacentHTML('beforeend', `<span class="preview-pill"><i class="fas fa-file-alt"></i> ${meta.metadata.imagecount} pages</span>`);
                 }
             } catch {
                 const descEl = document.getElementById('previewDesc');
-                if (descEl) descEl.textContent = 'বইটি পড়তে "পড়ুন" বাটনে ক্লিক করুন।';
+                if (descEl) descEl.textContent = 'Click "Read Book" to open the reader.';
             }
         }
 
@@ -2949,7 +3057,8 @@
                 return;
             }
             const historyItem = getFromStorage(STORAGE_KEYS.HISTORY)[bookId] || getFromStorage(STORAGE_KEYS.FAVORITES)[bookId];
-            openBook(bookId, historyItem?.title || 'বই', historyItem?.author || 'অজানা লেখক', 0);
+            const prog = getReadingProgress(bookId);
+            openBook(bookId, historyItem?.title || 'Book', historyItem?.author || 'Unknown Author', prog?.totalPages || 0);
         }
 
         async function openBook(bookId, title, author, hintPages = 0) {
@@ -2959,8 +3068,8 @@
             const thisSessionId = renderAbortId;
 
             currentBookId = bookId;
-            currentBookTitle = cleanText(title, 'বই');
-            currentBookAuthor = cleanText(author, 'অজানা লেখক');
+            currentBookTitle = cleanText(title, 'Book');
+            currentBookAuthor = cleanText(author, 'Unknown Author');
             currentZoom = 1;
             totalLoadedPages = 0;
             knownTotalPages = hintPages || 0;
@@ -2987,9 +3096,9 @@
             const loadingStatus = document.getElementById('loadingStatus');
 
             loadingScreen.classList.remove('hidden');
-            loadingBar.style.inlineSize = '5%';
-            loadingPercent.textContent = '5%';
-            loadingStatus.textContent = savedProgress ? `পৃষ্ঠা ${savedProgress.page} থেকে শুরু হবে...` : 'বইয়ের তথ্য যাচাই হচ্ছে...';
+            loadingBar.style.inlineSize = '10%';
+            loadingPercent.textContent = '10%';
+            loadingStatus.textContent = savedProgress ? `Resuming from page ${savedProgress.page}...` : 'Preparing book metadata...';
 
             if (offlineData?.pages?.length) {
                 knownTotalPages = offlineData.pages.length;
@@ -3029,7 +3138,7 @@
                 const pct = Math.round(((idx + 1) / pages.length) * 100);
                 loadingBar.style.inlineSize = `${pct}%`;
                 loadingPercent.textContent = `${pct}%`;
-                loadingStatus.textContent = `অফলাইন পৃষ্ঠা ${idx + 1}/${pages.length}`;
+                loadingStatus.textContent = `Offline page ${idx + 1}/${pages.length}`;
                 if (idx === 0) document.getElementById('loadingScreen').classList.add('hidden');
             });
 
@@ -3085,15 +3194,13 @@
                     state.maxCap = Math.min(metaCount, 1200);
                     document.getElementById('totalPages').textContent = knownTotalPages;
                 }
-            } catch {
-                // Fallback to /page/n*_medium.jpg if metadata fetch fails
-            }
+            } catch {}
 
-            loadingBar.style.inlineSize = '30%';
-            loadingPercent.textContent = '30%';
+            loadingBar.style.inlineSize = '35%';
+            loadingPercent.textContent = '35%';
             loadingStatus.textContent = resumePage > 1
-                ? `পৃষ্ঠা ${resumePage} সরাসরি প্রস্তুত হচ্ছে...`
-                : 'প্রথম পৃষ্ঠাগুলো দ্রুত লোড হচ্ছে...';
+                ? `Opening page ${resumePage}...`
+                : 'Loading initial pages...';
 
             let jumpedDirectly = false;
             const targetResume = Math.max(1, resumePage || 1);
@@ -3136,6 +3243,7 @@
                         document.getElementById('currentPage').textContent = String(landingPage);
                         updateProgressDisplay();
                         if (targetResume > 1) {
+                            jumpToPageNumber(landingPage, true);
                             requestAnimationFrame(() => jumpToPageNumber(landingPage, true));
                         }
                         loadingScreen.classList.add('hidden');
@@ -3148,8 +3256,8 @@
                 container.innerHTML = `
                     <div class="book-end-card">
                         <div style="font-size: 2.5rem; margin-block-end: 10px;">📄</div>
-                        <h3>এই বইটির ছবি-পৃষ্ঠা উপলব্ধ নয়</h3>
-                        <p style="margin-block-start: 8px; color: #cbd5e1;">অনুগ্রহ করে তালিকার অন্য একটি বই নির্বাচন করুন।</p>
+                        <h3>Pages Unavailable</h3>
+                        <p style="margin-block-start: 8px; color: #cbd5e1;">Please select another edition or title from the library.</p>
                     </div>
                 `;
                 return;
@@ -3229,7 +3337,7 @@
                 sentinel = document.createElement('div');
                 sentinel.id = 'pageSentinel';
                 sentinel.style.cssText = 'padding:16px;text-align:center;';
-                sentinel.innerHTML = `<button type="button" class="action-chip" onclick="loadNextPageBatch(6)"><i class="fas fa-plus"></i> আরও পৃষ্ঠা লোড করুন</button>`;
+                sentinel.innerHTML = `<button type="button" class="action-chip" onclick="loadNextPageBatch(6)"><i class="fas fa-plus"></i> Load More Pages</button>`;
             }
             container.appendChild(sentinel);
 
@@ -3248,13 +3356,11 @@
             return new Promise((resolve) => {
                 const img = new Image();
                 let done = false;
-
                 const finish = (payload) => {
                     if (done) return;
                     done = true;
                     resolve(payload);
                 };
-
                 img.onload = () => {
                     const isIcon = img.naturalWidth < 120 || img.naturalHeight < 120 || (Math.abs(img.naturalWidth - img.naturalHeight) <= 4 && img.naturalWidth <= 200);
                     finish({ success: true, src, isIcon });
@@ -3272,8 +3378,8 @@
             card.style.inlineSize = `${Math.round(760 * currentZoom)}px`;
             const isEager = !forceLazy && idx < 4;
             card.innerHTML = `
-                <img src="${src}" alt="পৃষ্ঠা ${idx + 1}" loading="${isEager ? 'eager' : 'lazy'}" decoding="async"${forceLazy ? ' fetchpriority="low"' : ''}>
-                <div class="page-caption">পৃষ্ঠা ${idx + 1}</div>
+                <img src="${src}" alt="Page ${idx + 1}" loading="${isEager ? 'eager' : 'lazy'}" decoding="async"${forceLazy ? ' fetchpriority="low"' : ''}>
+                <div class="page-caption">Page ${idx + 1}</div>
             `;
             container.appendChild(card);
         }
@@ -3282,10 +3388,10 @@
             const end = document.createElement('div');
             end.className = 'book-end-card';
             end.innerHTML = `
-                <div style="font-size: 2.8rem; margin-block-end: 10px;">📚</div>
-                <h3>বই পড়া সম্পন্ন</h3>
-                <p style="color: #cbd5e1; margin-block-start: 6px;">মোট ${totalLoadedPages}টি পৃষ্ঠা লোড হয়েছে</p>
-                <div style="margin-block-start: 14px; font-size: 0.78rem; color: var(--gold);">বইঘর — Dev: Nabiul Hasan</div>
+                <div style="font-size: 2.6rem; margin-block-end: 10px;">📚</div>
+                <h3>End of Book</h3>
+                <p style="color: #cbd5e1; margin-block-start: 6px;">${totalLoadedPages} pages loaded</p>
+                <div style="margin-block-start: 14px; font-size: 0.78rem; color: var(--gold);">Boighor Digital Library • Nabiul Hasan</div>
             `;
             container.appendChild(end);
         }
@@ -3304,7 +3410,7 @@
 
         async function saveForOffline() {
             if (!currentBookId || !loadedPageImages.length) {
-                showToast('অফলাইনে সংরক্ষণের আগে কমপক্ষে ১টি পৃষ্ঠা লোড হতে দিন');
+                showToast('Wait for at least 1 page to load first');
                 return;
             }
             const offline = getFromStorage(STORAGE_KEYS.OFFLINE);
@@ -3319,14 +3425,13 @@
             if ('caches' in window) {
                 try {
                     const cache = await caches.open('boighor-offline-v1');
-                    await Promise.allSettled(loadedPageImages.slice(0, 60).map((url) => cache.add(new Request(url, { mode: 'no-cors' }))));
-                } catch {
-                    // Metadata index in localStorage still preserves list
-                }
+                    await Promise.allSettled(loadedPageImages.slice(0, 60).map((url) => cache.add(url)));
+                } catch {}
             }
-
             updateReaderButtons();
-            showToast(`${loadedPageImages.length}টি পৃষ্ঠা অফলাইনে সংরক্ষিত হয়েছে`);
+            updateBadges();
+            refreshVisibleCardStates();
+            showToast(`${loadedPageImages.length} pages saved for offline reading`);
         }
 
         function zoomIn() {
@@ -3353,7 +3458,7 @@
             document.getElementById('singlePageControls').classList.toggle('hidden', readerMode !== 'single');
             updateReaderButtons();
             updateReaderVisibilityByMode();
-            showToast(readerMode === 'single' ? 'সিঙ্গেল-পেজ মোড চালু' : 'স্ক্রল মোড চালু');
+            showToast(readerMode === 'single' ? 'Single-Page Mode' : 'Continuous Scroll Mode');
         }
 
         function updateReaderVisibilityByMode() {
@@ -3397,7 +3502,7 @@
                 }
             }
             if (currentBookId && totalLoadedPages > 0) {
-                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages));
+                saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), instant || readerMode === 'single');
             }
         }
 
@@ -3422,7 +3527,7 @@
                 jumpToPageNumber(num);
                 toggleJumpBar(false);
             } else {
-                showToast(`১ থেকে ${totalLoadedPages} এর মধ্যে পৃষ্ঠা লিখুন`);
+                showToast(`Enter a page between 1 and ${totalLoadedPages}`);
             }
         }
 
@@ -3437,18 +3542,18 @@
             container.classList.remove('filter-sepia', 'filter-night');
             if (readerFilterIndex === 1) {
                 container.classList.add('filter-sepia');
-                showToast('সেপিয়া রিডিং ফিল্টার');
+                showToast('Sepia Eye Comfort');
             } else if (readerFilterIndex === 2) {
                 container.classList.add('filter-night');
-                showToast('নাইট রিডিং ফিল্টার');
+                showToast('Night Ink Filter');
             } else {
-                showToast('স্বাভাবিক রঙ');
+                showToast('Original Page Color');
             }
         }
 
         function updateProgressDisplay() {
             document.getElementById('currentPage').textContent = String(currentReadingPage);
-            const denom = Math.max(totalLoadedPages, 1);
+            const denom = Math.max(knownTotalPages || 0, totalLoadedPages, 1);
             const pct = Math.min(100, Math.round((currentReadingPage / denom) * 100));
             document.getElementById('readerProgressFill').style.inlineSize = `${pct}%`;
         }
@@ -3489,19 +3594,60 @@
             }
         });
 
-        // ==================== LIBRARY, ACCOUNT & CLOUD HELPERS ====================
-        function escapeAttr(str) {
-            return escapeHtml(str).replace(/"/g, '&quot;');
-        }
-
+        // ==================== NAVIGATION DRAWER, ACCOUNT & LIBRARY ====================
         function handleAuthButtonClick() {
             if (window.boighorCloud?.currentUser) {
                 openAccountModal();
             } else if (window.boighorCloud?.signIn) {
                 window.boighorCloud.signIn();
             } else {
-                showToast('গুগল লগইন প্রস্তুত হচ্ছে, ১ সেকেন্ড পর আবার চাপুন');
+                showToast('Preparing Google Sign-In...');
             }
+        }
+
+        function renderDrawerAccount() {
+            const box = document.getElementById('drawerAccountBox');
+            if (!box) return;
+            const user = window.boighorCloud?.currentUser;
+            if (user) {
+                const photo = user.photoURL || './favicon.png';
+                box.innerHTML = `
+                    <div class="drawer-user-row">
+                        <img src="${escapeAttr(photo)}" alt="" referrerpolicy="no-referrer">
+                        <div style="min-inline-size:0;">
+                            <div style="font-weight:800;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(user.displayName || 'Reader')}</div>
+                            <div style="font-size:0.74rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(user.email || '')}</div>
+                            <div style="font-size:0.7rem;color:var(--green);font-weight:700;margin-block-start:2px;">
+                                <i class="fas fa-check-circle"></i> Everything saved in Google
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="action-chip" style="flex:1;justify-content:center;" onclick="window.boighorCloud?.syncNow?.()">
+                            <i class="fas fa-sync-alt"></i> Sync
+                        </button>
+                        <button type="button" class="action-chip" style="flex:1;justify-content:center;color:var(--danger);" onclick="closeDialog('navDrawer'); window.boighorCloud?.signOut?.();">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </button>
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div style="font-size:0.86rem;font-weight:800;margin-block-end:4px;">Save Your Library in Google</div>
+                    <div style="font-size:0.76rem;color:var(--text-muted);margin-block-end:12px;line-height:1.45;">
+                        Sign in once with Google to permanently save all favorites, reading history, and exact page progress across every device.
+                    </div>
+                    <button type="button" class="google-login-btn" style="inline-size:100%;" onclick="closeDialog('navDrawer'); window.boighorCloud?.signIn?.();">
+                        ${GOOGLE_G_SVG} Continue with Google
+                    </button>
+                `;
+            }
+        }
+
+        function openNavDrawer() {
+            updateBadges();
+            renderDrawerAccount();
+            openDialog('navDrawer');
         }
 
         function renderLibrarySyncStrip() {
@@ -3512,27 +3658,20 @@
                 strip.innerHTML = `
                     <div class="sync-strip synced">
                         <div class="sync-strip-text">
-                            <i class="fas fa-check-circle" style="color: var(--green);"></i>
-                            <strong>${escapeHtml(user.displayName || user.email || 'Google অ্যাকাউন্ট')}</strong> — ক্লাউড সিঙ্ক সক্রিয় আছে
+                            <i class="fas fa-cloud-check" style="color: var(--green);"></i>
+                            <strong>${escapeHtml(user.displayName || user.email || 'Google Account')}</strong> — Reading history, favorites &amp; page bookmarks are saved to Google.
                         </div>
-                        <button type="button" class="action-chip" onclick="closeDialog('libraryDialog'); openAccountModal();">অ্যাকাউন্ট</button>
+                        <button type="button" class="action-chip" onclick="closeDialog('libraryDialog'); openAccountModal();">Account</button>
                     </div>
                 `;
             } else {
                 strip.innerHTML = `
                     <div class="sync-strip">
                         <div class="sync-strip-text">
-                            <strong>ক্লাউড সিঙ্ক বন্ধ আছে</strong> — ১-ক্লিকে Google লগইন করলে আপনার সব পড়া বই, ফেভারিট ও পৃষ্ঠা নম্বর স্থায়ীভাবে সংরক্ষিত থাকবে।
+                            <strong>Google Sync Inactive</strong> — Sign in with one click so your favorites, history, and exact reading page always stay backed up in Google.
                         </div>
                         <button type="button" class="google-login-btn" onclick="window.boighorCloud?.signIn?.()">
-                            <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
-                                <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
-                                <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
-                                <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
-                                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
-                            </svg>
-                            Google দিয়ে লগইন
+                            ${GOOGLE_G_SVG} Sign in with Google
                         </button>
                     </div>
                 `;
@@ -3554,27 +3693,27 @@
                 <div class="account-profile">
                     <img src="${escapeAttr(photo)}" alt="${escapeAttr(user.displayName || 'User')}" referrerpolicy="no-referrer">
                     <div style="min-inline-size:0;">
-                        <div style="font-size:1.05rem;font-weight:800;">${escapeHtml(user.displayName || 'পাঠক')}</div>
+                        <div style="font-size:1.05rem;font-weight:800;">${escapeHtml(user.displayName || 'Reader')}</div>
                         <div style="font-size:0.82rem;color:var(--text-muted);word-break:break-word;">${escapeHtml(user.email || '')}</div>
                         <div style="margin-block-start:6px;font-size:0.74rem;color:var(--green);font-weight:700;">
-                            <i class="fas fa-cloud-check"></i> রিয়েল-টাইম ক্লাউড সিঙ্ক চালু আছে
+                            <i class="fas fa-check-circle"></i> Real-time Google Cloud Sync active
                         </div>
                     </div>
                 </div>
                 <div class="account-stats">
-                    <div class="account-stat"><div class="num">${hCount}</div><div class="lbl">পড়া হয়েছে</div></div>
-                    <div class="account-stat"><div class="num">${fCount}</div><div class="lbl">ফেভারিট বই</div></div>
-                    <div class="account-stat"><div class="num">${pCount}</div><div class="lbl">চলমান অগ্রগতি</div></div>
+                    <div class="account-stat"><div class="num">${hCount}</div><div class="lbl">Books Read</div></div>
+                    <div class="account-stat"><div class="num">${fCount}</div><div class="lbl">Favorites</div></div>
+                    <div class="account-stat"><div class="num">${pCount}</div><div class="lbl">Bookmarks</div></div>
                 </div>
-                <p style="font-size:0.82rem;color:var(--text-muted);margin-block-end:16px;line-height:1.55;">
-                    আপনার সব পড়া বই, পছন্দের তালিকা এবং সর্বশেষ পড়া পৃষ্ঠা নম্বর স্বয়ংক্রিয়ভাবে আপনার Google অ্যাকাউন্টে সংরক্ষিত হচ্ছে। যেকোনো ডিভাইস থেকে লগইন করলেই ঠিক আগের পৃষ্ঠা থেকেই শুরু করতে পারবেন।
+                <p style="font-size:0.81rem;color:var(--text-muted);margin-block-end:16px;line-height:1.55;">
+                    Everything you read or favorite is automatically stored in your Google Cloud library (separate from your Google Drive storage). Sign in from any browser to resume from your exact page.
                 </p>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                     <button type="button" class="continue-btn" onclick="window.boighorCloud?.syncNow?.()">
-                        <i class="fas fa-sync-alt"></i> এখনই সিঙ্ক করুন
+                        <i class="fas fa-sync-alt"></i> Sync Now
                     </button>
                     <button type="button" class="action-chip" style="color:var(--danger);border-color:rgba(239,68,68,0.35);" onclick="closeDialog('accountDialog'); window.boighorCloud?.signOut?.();">
-                        <i class="fas fa-sign-out-alt"></i> লগআউট
+                        <i class="fas fa-sign-out-alt"></i> Sign Out
                     </button>
                 </div>
             `;
@@ -3593,13 +3732,13 @@
                     const isOffline = isOfflineAvailable(bookId);
                     const pct = prog && prog.totalPages ? Math.round((prog.page / prog.totalPages) * 100) : 0;
                     stack.innerHTML = `
-                        ${prog ? `<span class="mini-badge progress">${pct}% পড়া</span>` : ''}
-                        ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> অফলাইন</span>` : ''}
+                        ${prog ? `<span class="mini-badge progress">${pct}% Read</span>` : ''}
+                        ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> Offline</span>` : ''}
                     `;
                 }
                 const hoverBtn = card.querySelector('.hover-read-btn');
                 if (hoverBtn) {
-                    hoverBtn.textContent = prog ? 'পড়া চালিয়ে যান' : 'এখনই পড়ুন';
+                    hoverBtn.textContent = prog ? 'Resume' : 'Read Now';
                 }
             });
             if (currentBookId) updateReaderButtons();
@@ -3609,6 +3748,7 @@
             updateBadges();
             renderContinueBanner();
             refreshVisibleCardStates();
+            renderDrawerAccount();
             renderLibrarySyncStrip();
             if (document.getElementById('libraryDialog')?.open) renderLibraryTab();
             if (document.getElementById('accountDialog')?.open) openAccountModal();
@@ -3640,9 +3780,9 @@
                 offline: STORAGE_KEYS.OFFLINE
             };
             const emptyMap = {
-                history: { icon: 'fa-history', title: 'কোনো পড়ার ইতিহাস নেই', desc: 'আপনি যে বই পড়বেন তা এখানে স্বয়ংক্রিয়ভাবে জমা হবে' },
-                favorites: { icon: 'fa-heart', title: 'কোনো পছন্দের বই নেই', desc: 'বইয়ের ❤️ বাটনে ক্লিক করে পছন্দের তালিকায় রাখুন' },
-                offline: { icon: 'fa-download', title: 'অফলাইনে কোনো বই নেই', desc: 'বই পড়ার সময় ডাউনলোড বাটনে চাপ দিলে অফলাইনে সেভ হবে' }
+                history: { icon: 'fa-history', title: 'No reading history yet', desc: 'Books you open will automatically appear here and sync to Google.' },
+                favorites: { icon: 'fa-heart', title: 'No favorite books yet', desc: 'Tap the heart icon on any book to save it to your Google favorites.' },
+                offline: { icon: 'fa-download', title: 'No offline books saved', desc: 'Use the download button inside the reader to cache pages for offline reading.' }
             };
 
             const items = getSortedList(keyMap[currentLibraryTab]);
@@ -3655,7 +3795,7 @@
             listEl.innerHTML = '';
             items.forEach((book) => {
                 const prog = getReadingProgress(book.id);
-                const subText = prog ? `পৃষ্ঠা ${prog.page}/${prog.totalPages} (${Math.round((prog.page / prog.totalPages) * 100)}%)` : '';
+                const subText = prog ? `Page ${prog.page} / ${prog.totalPages} (${Math.round((prog.page / prog.totalPages) * 100)}%)` : '';
                 const thumbSrc = `${LIBRARY_API}/download/${encodeURIComponent(book.id)}/__ia_thumb.jpg`;
                 const row = document.createElement('div');
                 row.className = 'list-item';
@@ -3667,17 +3807,17 @@
                              onerror="this.remove();">
                     </div>
                     <div class="list-item-info">
-                        <h4>${escapeHtml(book.title || 'বই')}</h4>
-                        <p>${escapeHtml(book.author || 'অজানা লেখক')}</p>
+                        <h4>${escapeHtml(book.title || 'Book')}</h4>
+                        <p>${escapeHtml(book.author || 'Unknown Author')}</p>
                         ${subText ? `<div class="list-item-sub"><i class="fas fa-book-reader"></i> ${subText}</div>` : ''}
                     </div>
-                    <button type="button" class="list-del-btn" title="মুছুন">
+                    <button type="button" class="list-del-btn" title="Remove">
                         <i class="fas fa-trash"></i>
                     </button>
                 `;
                 row.addEventListener('click', () => {
                     closeDialog('libraryDialog');
-                    openBook(book.id, book.title || 'বই', book.author || 'অজানা লেখক', prog?.totalPages || 0);
+                    openBook(book.id, book.title || 'Book', book.author || 'Unknown Author', prog?.totalPages || 0);
                 });
                 row.querySelector('.list-del-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -3835,17 +3975,8 @@
         provider.setCustomParameters({ prompt: 'select_account' });
 
         let libraryUnsubscribe = null;
-        let userDocUnsubscribe = null;
         let pendingProgressTimers = new Map();
         const cloudDocsCache = new Map();
-
-        const GOOGLE_SVG = `<svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
-            <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
-            <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
-            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
-        </svg>`;
 
         function toDocId(bookId) {
             return encodeURIComponent(String(bookId)).slice(0, 300);
@@ -3867,22 +3998,29 @@
             return payload;
         }
 
-        function updateAuthButton(user) {
+        function updateAuthUI(user) {
             const btn = document.getElementById('authNavBtn');
-            if (!btn) return;
-            if (user) {
-                const firstName = (user.displayName || user.email || 'প্রোফাইল').split(' ')[0];
-                const avatar = user.photoURL || './favicon.png';
-                btn.classList.add('signed-in');
-                btn.title = `${user.displayName || user.email} — ক্লাউড সিঙ্ক চালু`;
-                btn.innerHTML = `
-                    <img class="auth-avatar" src="${escapeAttr(avatar)}" alt="" referrerpolicy="no-referrer">
-                    <span class="auth-name">${escapeHtml(firstName)}</span>
-                `;
-            } else {
-                btn.classList.remove('signed-in');
-                btn.title = 'Google দিয়ে ১-ক্লিক লগইন ও ক্লাউড সিঙ্ক';
-                btn.innerHTML = `${GOOGLE_SVG}<span class="auth-name">লগইন</span>`;
+            const tag = document.getElementById('stripCloudTag');
+            if (btn) {
+                if (user) {
+                    const firstName = (user.displayName || user.email || 'Account').split(' ')[0];
+                    const avatar = user.photoURL || './favicon.png';
+                    btn.classList.add('signed-in');
+                    btn.title = `${user.displayName || user.email} — Saved in Google`;
+                    btn.innerHTML = `
+                        <img class="auth-avatar" src="${escapeAttr(avatar)}" alt="" referrerpolicy="no-referrer">
+                        <span class="auth-label">${escapeHtml(firstName)}</span>
+                    `;
+                } else {
+                    btn.classList.remove('signed-in');
+                    btn.title = 'Sign in with Google to save everything in your account';
+                    btn.innerHTML = `${GOOGLE_G_SVG}<span class="auth-label">Sign in</span>`;
+                }
+            }
+            if (tag) {
+                tag.innerHTML = user
+                    ? `<i class="fas fa-check-circle" style="color:var(--green);"></i> Saved to ${escapeHtml(user.email || 'Google')}`
+                    : `<i class="fas fa-cloud"></i> Sync with Google`;
             }
         }
 
@@ -3895,8 +4033,8 @@
             let changed = false;
 
             for (const [bookId, docData] of cloudMap.entries()) {
-                const title = cleanText(docData.title, 'বই');
-                const author = cleanText(docData.author, 'অজানা লেখক');
+                const title = cleanText(docData.title, 'Book');
+                const author = cleanText(docData.author, 'Unknown Author');
 
                 if (typeof docData.historyTimestamp === 'number' && docData.historyTimestamp > 0) {
                     if (!history[bookId] || docData.historyTimestamp > (history[bookId].timestamp || 0)) {
@@ -4016,7 +4154,7 @@
                 const ref = doc(db, 'users', user.uid, 'library', toDocId(bookId));
                 await setDoc(ref, sanitizeBookPayload(bookId, fields), { merge: true });
             } catch (err) {
-                console.warn('Cloud sync write skipped:', err?.code || err);
+                console.warn('Google sync write error:', err?.code || err);
             }
         }
 
@@ -4049,7 +4187,6 @@
 
         function detachListeners() {
             if (libraryUnsubscribe) { libraryUnsubscribe(); libraryUnsubscribe = null; }
-            if (userDocUnsubscribe) { userDocUnsubscribe(); userDocUnsubscribe = null; }
             pendingProgressTimers.forEach((t) => clearTimeout(t));
             pendingProgressTimers.clear();
             cloudDocsCache.clear();
@@ -4094,26 +4231,33 @@
                 try {
                     const res = await signInWithPopup(auth, provider);
                     if (res?.user) {
-                        showToast('লগইন সফল — সব বই সিঙ্ক হচ্ছে...');
+                        showToast('Signed in — restoring your Google library...');
                     }
                 } catch (err) {
                     if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
                         await signInWithRedirect(auth, provider);
                     } else if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
                         console.error('Google Sign-In error:', err);
-                        showToast('লগইন করা যায়নি — আবার চেষ্টা করুন');
+                        showToast('Unable to sign in right now. Please try again.');
                     }
                 }
             },
             async signOut() {
+                detachListeners();
                 await firebaseSignOut(auth);
-                showToast('লগআউট সম্পন্ন হয়েছে');
+                localStorage.removeItem(STORAGE_KEYS.HISTORY);
+                localStorage.removeItem(STORAGE_KEYS.FAVORITES);
+                localStorage.removeItem(STORAGE_KEYS.FAV_REMOVED);
+                localStorage.removeItem(STORAGE_KEYS.PROGRESS);
+                localStorage.removeItem(STORAGE_KEYS.RECENT_SEARCHES);
+                refreshAllLibraryViews();
+                showToast('Signed out cleanly');
             },
             async syncNow() {
                 if (!auth.currentUser) return;
-                showToast('ক্লাউড সিঙ্ক চলছে...');
+                showToast('Syncing with Google...');
                 await hydrateAndSubscribe(auth.currentUser);
-                showToast('সব হিস্টোরি, ফেভারিট ও পৃষ্ঠা সিঙ্ক হয়েছে ✓');
+                showToast('All reading history, favorites & bookmarks synced ✓');
             },
             syncHistory(bookId, fields) {
                 writeBookDoc(bookId, fields);
@@ -4132,7 +4276,7 @@
                     const t = setTimeout(() => {
                         pendingProgressTimers.delete(bookId);
                         writeBookDoc(bookId, fields);
-                    }, 900);
+                    }, 600);
                     pendingProgressTimers.set(bookId, t);
                 }
             },
@@ -4166,19 +4310,20 @@
 
         getRedirectResult(auth).then((result) => {
             if (result?.user) {
-                showToast(`স্বাগতম ${result.user.displayName || ''}! আপনার লাইব্রেরি ফিরে এসেছে`);
+                showToast(`Welcome back, ${result.user.displayName || 'Reader'}!`);
             }
         }).catch(() => {});
 
         onAuthStateChanged(auth, async (user) => {
             window.boighorCloud.currentUser = user;
-            updateAuthButton(user);
+            updateAuthUI(user);
+            renderDrawerAccount();
             renderLibrarySyncStrip();
             if (user) {
                 await hydrateAndSubscribe(user);
                 if (!sessionStorage.getItem('boighor_welcomed_' + user.uid)) {
                     sessionStorage.setItem('boighor_welcomed_' + user.uid, '1');
-                    showToast(`স্বাগতম ${user.displayName || 'পাঠক'} — সব বই ও অগ্রগতি সিঙ্ক হয়েছে`);
+                    showToast(`Welcome back, ${user.displayName || 'Reader'} — Google library synced`);
                 }
             } else {
                 detachListeners();
@@ -4186,7 +4331,7 @@
             }
         });
 
-        updateAuthButton(auth.currentUser);
+        updateAuthUI(auth.currentUser);
     </script>
 </body>
 </html>
