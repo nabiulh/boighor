@@ -2131,6 +2131,10 @@
                     <span class="drawer-item-left"><i class="fas fa-user-circle"></i> About Nabiul Hasan</span>
                     <i class="fas fa-chevron-right" style="font-size:0.74rem;color:var(--text-dim);"></i>
                 </button>
+                <button type="button" class="drawer-item" onclick="closeDialog('navDrawer'); openPersonalVault();">
+                    <span class="drawer-item-left"><i class="fas fa-shield-alt" style="color:var(--gold);"></i> Personal Volt's</span>
+                    <i class="fas fa-lock" style="font-size:0.74rem;color:var(--gold);"></i>
+                </button>
             </div>
         </div>
     </dialog>
@@ -4118,6 +4122,206 @@
 
         function openAboutModal() {
             openDialog('aboutDialog');
+        }
+
+        // === Personal Volt's (SHA-256 Protected) & Site Activity Tracker ===
+        const VAULT_HASH = '73afdde8708a9f20df8bbe9873ab17f221606f5e980dd03cfd0f9a81746151b3';
+        const ANALYTICS_KEY = 'boighor_site_analytics_v1';
+        const sessionStartMs = Date.now();
+        let vaultUnlocked = false;
+
+        function getTodayKey(offsetDays = 0) {
+            const d = new Date(Date.now() - offsetDays * 86400000);
+            return d.toISOString().slice(0, 10);
+        }
+
+        function recordSiteVisit() {
+            try {
+                const data = JSON.parse(localStorage.getItem(ANALYTICS_KEY) || '{}');
+                const today = getTodayKey(0);
+                if (!data.days) data.days = {};
+                if (!data.days[today]) data.days[today] = { visits: 0, totalSeconds: 0 };
+                if (!sessionStorage.getItem('boighor_counted_visit')) {
+                    data.days[today].visits += 1;
+                    sessionStorage.setItem('boighor_counted_visit', '1');
+                }
+                localStorage.setItem(ANALYTICS_KEY, JSON.stringify(data));
+            } catch {}
+        }
+
+        function updateSiteTimeSpent() {
+            try {
+                const data = JSON.parse(localStorage.getItem(ANALYTICS_KEY) || '{}');
+                const today = getTodayKey(0);
+                if (!data.days) data.days = {};
+                if (!data.days[today]) data.days[today] = { visits: 1, totalSeconds: 0 };
+                const prevLogged = Number(sessionStorage.getItem('boighor_logged_sec') || '0');
+                const elapsed = Math.floor((Date.now() - sessionStartMs) / 1000);
+                const delta = Math.max(0, elapsed - prevLogged);
+                if (delta > 0) {
+                    data.days[today].totalSeconds += delta;
+                    sessionStorage.setItem('boighor_logged_sec', String(elapsed));
+                    localStorage.setItem(ANALYTICS_KEY, JSON.stringify(data));
+                }
+            } catch {}
+        }
+
+        recordSiteVisit();
+        setInterval(updateSiteTimeSpent, 15000);
+        window.addEventListener('beforeunload', updateSiteTimeSpent);
+
+        function formatDuration(sec) {
+            if (!sec || sec < 60) return `${Math.max(1, Math.round(sec || 0))}s`;
+            const m = Math.floor(sec / 60);
+            const s = Math.round(sec % 60);
+            if (m < 60) return `${m}m ${s}s`;
+            const h = Math.floor(m / 60);
+            return `${h}h ${m % 60}m`;
+        }
+
+        function getAnalyticsSummary() {
+            updateSiteTimeSpent();
+            let data = {};
+            try { data = JSON.parse(localStorage.getItem(ANALYTICS_KEY) || '{}'); } catch {}
+            const days = data.days || {};
+            const todayKey = getTodayKey(0);
+            const todayVisits = days[todayKey]?.visits || 1;
+
+            let weeklyVisits = 0;
+            let monthlyVisits = 0;
+            let totalSec = 0;
+            let totalVisits = 0;
+
+            for (let i = 0; i < 30; i++) {
+                const k = getTodayKey(i);
+                const entry = days[k];
+                if (entry) {
+                    if (i < 7) weeklyVisits += (entry.visits || 0);
+                    monthlyVisits += (entry.visits || 0);
+                    totalSec += (entry.totalSeconds || 0);
+                    totalVisits += (entry.visits || 0);
+                }
+            }
+            const avgSec = totalVisits > 0 ? Math.round(totalSec / totalVisits) : 0;
+            const liveSec = Math.floor((Date.now() - sessionStartMs) / 1000);
+            return { todayVisits, weeklyVisits, monthlyVisits, avgSec, liveSec };
+        }
+
+        async function sha256Hex(str) {
+            const buf = new TextEncoder().encode(str);
+            const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function ensureVaultDialog() {
+            let dlg = document.getElementById('personalVaultDialog');
+            if (dlg) return dlg;
+            dlg = document.createElement('dialog');
+            dlg.id = 'personalVaultDialog';
+            dlg.setAttribute('closedby', 'any');
+            dlg.style.cssText = 'width:min(94vw,520px);border:1px solid rgba(255,255,255,0.14);border-radius:22px;background:rgba(15,23,42,0.97);backdrop-filter:blur(20px);color:var(--text);padding:0;box-shadow:0 24px 60px rgba(0,0,0,0.65);';
+            dlg.innerHTML = `
+                <div class="dialog-header">
+                    <h1><i class="fas fa-shield-alt" style="color:var(--gold);"></i> Personal Volt's</h1>
+                    <button type="button" class="dialog-close" onclick="closeDialog('personalVaultDialog')" aria-label="Close"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="dialog-body" style="padding:20px;">
+                    <div id="vaultLockView">
+                        <div style="text-align:center;margin-bottom:16px;">
+                            <div style="width:54px;height:54px;border-radius:16px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.35);display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;color:var(--gold);margin-bottom:10px;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h2 style="font-size:1.05rem;margin-bottom:4px;">Protected Vault</h2>
+                            <p style="font-size:0.82rem;color:var(--text-dim);">Enter your secret passkey to view site activity.</p>
+                        </div>
+                        <form onsubmit="event.preventDefault(); unlockPersonalVault();" style="display:flex;flex-direction:column;gap:10px;">
+                            <input id="vaultPassInput" type="password" inputmode="numeric" placeholder="Enter Vault Password..." autocomplete="off"
+                                style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#fff;font-size:0.95rem;outline:none;">
+                            <div id="vaultErrorMsg" class="hidden" style="color:#f87171;font-size:0.8rem;font-weight:600;">Incorrect password. Access denied.</div>
+                            <button type="submit" class="search-submit" style="width:100%;justify-content:center;padding:12px;border-radius:12px;font-weight:700;">
+                                <i class="fas fa-unlock-alt"></i> Unlock Vault
+                            </button>
+                        </form>
+                    </div>
+                    <div id="vaultDashboardView" class="hidden">
+                        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px;">
+                            <div style="padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(99,102,241,0.06));border:1px solid rgba(99,102,241,0.3);">
+                                <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:6px;"><i class="fas fa-user-clock" style="color:var(--primary-light);"></i> Today's Visitors</div>
+                                <div id="vaultTodayVisitors" style="font-size:1.5rem;font-weight:800;">0</div>
+                            </div>
+                            <div style="padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(16,185,129,0.18),rgba(16,185,129,0.06));border:1px solid rgba(16,185,129,0.3);">
+                                <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:6px;"><i class="fas fa-calendar-week" style="color:#34d399;"></i> Weekly Visitors</div>
+                                <div id="vaultWeeklyVisitors" style="font-size:1.5rem;font-weight:800;">0</div>
+                            </div>
+                            <div style="padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(245,158,11,0.06));border:1px solid rgba(245,158,11,0.3);">
+                                <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:6px;"><i class="fas fa-calendar-alt" style="color:var(--gold);"></i> Monthly Visitors</div>
+                                <div id="vaultMonthlyVisitors" style="font-size:1.5rem;font-weight:800;">0</div>
+                            </div>
+                            <div style="padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(236,72,153,0.18),rgba(236,72,153,0.06));border:1px solid rgba(236,72,153,0.3);">
+                                <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:6px;"><i class="fas fa-hourglass-half" style="color:#f472b6;"></i> Avg. Time Spent</div>
+                                <div id="vaultAvgTime" style="font-size:1.35rem;font-weight:800;">0s</div>
+                                <div id="vaultLiveSession" style="font-size:0.72rem;color:var(--text-dim);margin-top:2px;">Live: 0s</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:10px;justify-content:flex-end;">
+                            <button type="button" class="action-chip" onclick="renderVaultStats()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                            <button type="button" class="action-chip" onclick="lockPersonalVault()"><i class="fas fa-lock"></i> Lock</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(dlg);
+            return dlg;
+        }
+
+        function openPersonalVault() {
+            const dlg = ensureVaultDialog();
+            document.getElementById('vaultErrorMsg').classList.add('hidden');
+            if (vaultUnlocked) {
+                document.getElementById('vaultLockView').classList.add('hidden');
+                document.getElementById('vaultDashboardView').classList.remove('hidden');
+                renderVaultStats();
+            } else {
+                document.getElementById('vaultLockView').classList.remove('hidden');
+                document.getElementById('vaultDashboardView').classList.add('hidden');
+                const inp = document.getElementById('vaultPassInput');
+                if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 60); }
+            }
+            dlg.showModal();
+        }
+
+        async function unlockPersonalVault() {
+            const inp = document.getElementById('vaultPassInput');
+            const err = document.getElementById('vaultErrorMsg');
+            const val = (inp ? inp.value : '').trim();
+            const digest = await sha256Hex(val);
+            if (digest === VAULT_HASH) {
+                vaultUnlocked = true;
+                err.classList.add('hidden');
+                document.getElementById('vaultLockView').classList.add('hidden');
+                document.getElementById('vaultDashboardView').classList.remove('hidden');
+                renderVaultStats();
+            } else {
+                err.classList.remove('hidden');
+                if (inp) { inp.value = ''; inp.focus(); }
+            }
+        }
+
+        function lockPersonalVault() {
+            vaultUnlocked = false;
+            document.getElementById('vaultDashboardView').classList.add('hidden');
+            document.getElementById('vaultLockView').classList.remove('hidden');
+            const inp = document.getElementById('vaultPassInput');
+            if (inp) { inp.value = ''; inp.focus(); }
+        }
+
+        function renderVaultStats() {
+            const s = getAnalyticsSummary();
+            document.getElementById('vaultTodayVisitors').textContent = s.todayVisits;
+            document.getElementById('vaultWeeklyVisitors').textContent = s.weeklyVisits;
+            document.getElementById('vaultMonthlyVisitors').textContent = s.monthlyVisits;
+            document.getElementById('vaultAvgTime').textContent = formatDuration(s.avgSec);
+            document.getElementById('vaultLiveSession').textContent = `Live session: ${formatDuration(s.liveSec)}`;
         }
 
         function openLibraryModal(tab = 'history') {
