@@ -190,48 +190,33 @@
             flex-shrink: 0;
         }
 
-        .auth-chip {
+        .gift-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 7px 13px;
+            gap: 6px;
+            padding: 6px 12px;
             border-radius: var(--radius-pill);
-            border: 1px solid var(--border-strong);
-            background: var(--primary-soft);
+            border: 1px solid rgba(245, 158, 11, 0.34);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(245, 158, 11, 0.12));
             color: var(--text);
-            font-family: inherit;
-            font-size: 0.79rem;
+            font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
             font-weight: 700;
-            cursor: pointer;
             white-space: nowrap;
-            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            max-inline-size: 56vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 16px -6px rgba(245, 158, 11, 0.25);
         }
 
-        .auth-chip:hover {
-            transform: translateY(-1px);
-            background: var(--bg-surface-hover);
-        }
-
-        .auth-chip.signed-in {
-            padding: 4px 11px 4px 4px;
-            background: rgba(16, 185, 129, 0.13);
-            border-color: rgba(16, 185, 129, 0.36);
-        }
-
-        .auth-avatar {
-            inline-size: 26px;
-            block-size: 26px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid var(--green);
+        .gift-pill i {
+            color: var(--gold);
+            font-size: 0.78rem;
             flex-shrink: 0;
         }
 
-        .auth-label {
-            max-inline-size: 90px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+        .menu-dot.synced {
+            background: var(--green);
         }
 
         .google-g-icon {
@@ -1654,14 +1639,24 @@
             text-overflow: ellipsis;
         }
 
+        .reader-actions-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-inline-size: 0;
+            max-inline-size: 74vw;
+            flex-shrink: 0;
+        }
+
         .reader-toolbar {
             display: flex;
             align-items: center;
             gap: 4px;
             flex-wrap: nowrap;
-            flex-shrink: 0;
-            max-inline-size: 72vw;
+            flex: 1 1 auto;
+            min-inline-size: 0;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
 
@@ -1888,16 +1883,10 @@
             </button>
 
             <div class="header-controls">
-                <button type="button" class="auth-chip" id="authNavBtn" onclick="handleAuthButtonClick()" title="Sign in with Google to keep everything saved permanently">
-                    <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
-                        <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
-                        <path fill="#FBBC05" d="M5.27 14.29a7.14 7.14 0 0 1 0-4.58l-3.4-2.64a11.96 11.96 0 0 0 0 9.86l3.4-2.64z"/>
-                        <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.3-2.56c-1.07.72-2.44 1.15-4.65 1.15-3.58 0-6.61-2.41-7.69-5.65l-3.4 2.64C2.9 20.66 7.12 24 12 24z"/>
-                        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0 7.12 0 2.9 3.34 1.87 7.07l3.4 2.64C6.39 7.16 9.42 4.75 12 4.75z"/>
-                    </svg>
-                    <span class="auth-label">Sign in</span>
-                </button>
+                <div class="gift-pill" id="headerGiftPill" title="বই প্রেমীদের জন্য উপহার">
+                    <i class="fas fa-gift" aria-hidden="true"></i>
+                    <span>বই প্রেমীদের জন্য উপহার</span>
+                </div>
 
                 <button type="button" class="hamburger-btn" id="menuToggleBtn" onclick="openNavDrawer()" aria-label="Open menu">
                     <div class="hamburger-lines" aria-hidden="true">
@@ -2203,35 +2192,37 @@
                 <div class="reader-brand-badge"><img src="./favicon.png" alt="Boighor"></div>
                 <h1 class="reader-book-title" id="readerTitle">Reading</h1>
             </div>
-            <div class="reader-toolbar">
-                <button type="button" class="reader-page-pill" onclick="promptJumpToPage()" title="Jump to page">
-                    <span id="currentPage">0</span>/<span id="totalPages">0</span>
-                </button>
-                <button type="button" class="reader-icon-btn" id="modeToggleBtn" onclick="toggleReaderMode()" title="Toggle Scroll / Single Page">
-                    <i class="fas fa-columns"></i>
-                </button>
-                <button type="button" class="reader-icon-btn" id="filterToggleBtn" onclick="cycleReaderFilter()" title="Reading Filter (Normal / Sepia / Night)">
-                    <i class="fas fa-eye"></i>
-                </button>
-                <button type="button" class="reader-icon-btn fav" id="readerFavBtn" onclick="toggleFavoriteFromReader()" title="Add to Favorites">
-                    <i class="fas fa-heart"></i>
-                </button>
-                <button type="button" class="reader-icon-btn" id="pdfDownloadBtn" onclick="downloadBookPdf()" title="Download PDF">
-                    <i class="fas fa-download"></i>
-                </button>
-                <button type="button" class="reader-icon-btn" id="offlineBtn" onclick="saveForOffline()" title="Save Pages Offline">
-                    <i class="fas fa-bookmark"></i>
-                </button>
-                <button type="button" class="reader-icon-btn" onclick="zoomOut()" title="Zoom Out">
-                    <i class="fas fa-minus"></i>
-                </button>
-                <button type="button" class="reader-icon-btn" onclick="zoomIn()" title="Zoom In">
-                    <i class="fas fa-plus"></i>
-                </button>
-                <button type="button" class="reader-icon-btn" id="fullscreenBtn" onclick="toggleReaderFullscreen()" title="Toggle Fullscreen">
-                    <i class="fas fa-expand"></i>
-                </button>
-                <button type="button" class="reader-icon-btn close" onclick="closeReader()" title="Close Reader">
+            <div class="reader-actions-wrap">
+                <div class="reader-toolbar" id="readerToolbar" title="Slide for more tools">
+                    <button type="button" class="reader-icon-btn" id="filterToggleBtn" onclick="cycleReaderFilter()" title="Reading Filter (Normal / Sepia / Night)">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn" id="modeToggleBtn" onclick="toggleReaderMode()" title="Toggle Scroll / Single Page">
+                        <i class="fas fa-columns"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn" onclick="zoomOut()" title="Zoom Out">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn" onclick="zoomIn()" title="Zoom In">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn" id="offlineBtn" onclick="saveForOffline()" title="Save Pages Offline">
+                        <i class="fas fa-bookmark"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn" id="fullscreenBtn" onclick="toggleReaderFullscreen()" title="Toggle Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn fav" id="readerFavBtn" onclick="toggleFavoriteFromReader()" title="Add to Favorites">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button type="button" class="reader-icon-btn" id="pdfDownloadBtn" onclick="downloadBookPdf()" title="Download PDF">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button type="button" class="reader-page-pill" onclick="promptJumpToPage()" title="Jump to page">
+                        <span id="currentPage">0</span>/<span id="totalPages">0</span>
+                    </button>
+                </div>
+                <button type="button" class="reader-icon-btn close" id="readerCloseBtn" onclick="closeReader()" title="Close Reader">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -2418,23 +2409,11 @@
         }
 
         function paintAuthChips(user) {
-            const btn = document.getElementById('authNavBtn');
+            const dot = document.getElementById('menuActivityDot');
             const tag = document.getElementById('stripCloudTag');
-            if (btn) {
-                if (user) {
-                    const firstName = (user.displayName || user.email || 'Account').split(' ')[0];
-                    const avatar = user.photoURL || './favicon.png';
-                    btn.classList.add('signed-in');
-                    btn.title = `${user.displayName || user.email} — Saved in Google`;
-                    btn.innerHTML = `
-                        <img class="auth-avatar" src="${escapeAttr(avatar)}" alt="" referrerpolicy="no-referrer">
-                        <span class="auth-label">${escapeHtml(firstName)}</span>
-                    `;
-                } else {
-                    btn.classList.remove('signed-in');
-                    btn.title = 'Sign in with Google to save everything permanently';
-                    btn.innerHTML = `${GOOGLE_G_SVG}<span class="auth-label">Sign in</span>`;
-                }
+            if (dot) {
+                dot.classList.toggle('synced', !!user);
+                if (user) dot.classList.remove('hidden');
             }
             if (tag) {
                 tag.innerHTML = user
@@ -2661,7 +2640,7 @@
             if (dh) dh.textContent = String(hCount);
             if (df) df.textContent = String(fCount);
             if (dof) dof.textContent = String(oCount);
-            if (dot) dot.classList.toggle('hidden', hCount === 0 && fCount === 0);
+            if (dot) dot.classList.toggle('hidden', hCount === 0 && fCount === 0 && !getActiveUser());
         }
 
         function renderContinueBanner() {
@@ -3271,6 +3250,8 @@
             updateReaderButtons();
             openDialog('readerDialog');
             enterReaderFullscreen();
+            const tb = document.getElementById('readerToolbar');
+            if (tb) requestAnimationFrame(() => { tb.scrollLeft = tb.scrollWidth; });
 
             const loadingScreen = document.getElementById('loadingScreen');
             const loadingBar = document.getElementById('loadingBar');
