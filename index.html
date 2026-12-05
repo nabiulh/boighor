@@ -1562,7 +1562,7 @@
         }
         .preview-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-        /* Fullscreen Reader Dialog */
+        /* Fullscreen Reader Dialog & Slim Top Bar */
         dialog.reader-dialog {
             inline-size: 100vw;
             max-inline-size: 100vw;
@@ -1574,6 +1574,12 @@
             color: #f8fafc;
         }
 
+        dialog.reader-dialog:fullscreen {
+            inline-size: 100vw;
+            block-size: 100vh;
+            max-block-size: 100vh;
+        }
+
         dialog.reader-dialog[open] {
             display: flex;
             flex-direction: column;
@@ -1583,25 +1589,27 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 10px 14px;
-            background: rgba(9, 13, 24, 0.96);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            flex-wrap: wrap;
+            gap: 8px;
+            min-block-size: 42px;
+            padding: 5px 10px;
+            background: rgba(8, 12, 22, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: nowrap;
         }
 
         .reader-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             min-inline-size: 0;
-            flex: 1 1 170px;
+            flex: 1 1 auto;
         }
 
         .reader-brand-badge {
-            inline-size: 28px;
-            block-size: 28px;
-            border-radius: 8px;
+            inline-size: 22px;
+            block-size: 22px;
+            border-radius: 6px;
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -1609,7 +1617,7 @@
         .reader-brand-badge img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
         .reader-book-title {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
@@ -1619,42 +1627,53 @@
         .reader-toolbar {
             display: flex;
             align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
+            gap: 4px;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+            max-inline-size: 70vw;
+            overflow-x: auto;
+            scrollbar-width: none;
         }
 
+        .reader-toolbar::-webkit-scrollbar { display: none; }
+
         .reader-page-pill {
-            padding: 6px 12px;
+            padding: 4px 9px;
             border-radius: var(--radius-pill);
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #fff;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
             cursor: pointer;
         }
 
         .reader-icon-btn {
-            inline-size: 34px;
-            block-size: 34px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.13);
+            inline-size: 28px;
+            block-size: 28px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             background: rgba(255, 255, 255, 0.06);
             color: #e2e8f0;
             cursor: pointer;
             display: grid;
             place-items: center;
-            font-size: 0.84rem;
+            font-size: 0.76rem;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
-        .reader-icon-btn:hover { background: rgba(99, 102, 241, 0.4); }
+        .reader-icon-btn:hover { background: rgba(99, 102, 241, 0.42); }
         .reader-icon-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
         .reader-icon-btn.fav.active { background: var(--secondary); color: #fff; }
+        .reader-icon-btn.pdf-busy i { animation: spin 0.9s linear infinite; }
         .reader-icon-btn.close { background: rgba(239, 68, 68, 0.88); color: #fff; border-color: transparent; }
 
         .reader-progress-track {
-            block-size: 3px;
+            block-size: 2px;
             background: rgba(255, 255, 255, 0.08);
         }
 
@@ -1691,7 +1710,7 @@
             position: relative;
             flex: 1;
             overflow-y: auto;
-            padding: 18px 14px 38px;
+            padding: 10px 8px 28px;
             background: #0a0f1d;
             overscroll-behavior: contain;
         }
@@ -2149,7 +2168,7 @@
             </div>
             <div class="reader-toolbar">
                 <button type="button" class="reader-page-pill" onclick="promptJumpToPage()" title="Jump to page">
-                    Page <span id="currentPage">0</span> / <span id="totalPages">0</span>
+                    <span id="currentPage">0</span>/<span id="totalPages">0</span>
                 </button>
                 <button type="button" class="reader-icon-btn" id="modeToggleBtn" onclick="toggleReaderMode()" title="Toggle Scroll / Single Page">
                     <i class="fas fa-columns"></i>
@@ -2160,14 +2179,20 @@
                 <button type="button" class="reader-icon-btn fav" id="readerFavBtn" onclick="toggleFavoriteFromReader()" title="Add to Favorites">
                     <i class="fas fa-heart"></i>
                 </button>
-                <button type="button" class="reader-icon-btn" id="offlineBtn" onclick="saveForOffline()" title="Save Offline">
+                <button type="button" class="reader-icon-btn" id="pdfDownloadBtn" onclick="downloadBookPdf()" title="Download PDF">
                     <i class="fas fa-download"></i>
+                </button>
+                <button type="button" class="reader-icon-btn" id="offlineBtn" onclick="saveForOffline()" title="Save Pages Offline">
+                    <i class="fas fa-bookmark"></i>
                 </button>
                 <button type="button" class="reader-icon-btn" onclick="zoomOut()" title="Zoom Out">
                     <i class="fas fa-minus"></i>
                 </button>
                 <button type="button" class="reader-icon-btn" onclick="zoomIn()" title="Zoom In">
                     <i class="fas fa-plus"></i>
+                </button>
+                <button type="button" class="reader-icon-btn" id="fullscreenBtn" onclick="toggleReaderFullscreen()" title="Toggle Fullscreen">
+                    <i class="fas fa-expand"></i>
                 </button>
                 <button type="button" class="reader-icon-btn close" onclick="closeReader()" title="Close Reader">
                     <i class="fas fa-times"></i>
@@ -3061,6 +3086,46 @@
             openBook(bookId, historyItem?.title || 'Book', historyItem?.author || 'Unknown Author', prog?.totalPages || 0);
         }
 
+        const PDF_PROXY_URL = 'https://boighor-pdf.nabiulwap.workers.dev';
+
+        function enterReaderFullscreen() {
+            const dlg = document.getElementById('readerDialog');
+            if (!dlg || document.fullscreenElement) return;
+            const req = dlg.requestFullscreen || dlg.webkitRequestFullscreen || dlg.mozRequestFullScreen;
+            if (typeof req === 'function') {
+                try {
+                    const p = req.call(dlg, { navigationUI: 'hide' });
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                } catch {}
+            }
+        }
+
+        function exitReaderFullscreen() {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen;
+            if (document.fullscreenElement && typeof exit === 'function') {
+                try {
+                    const p = exit.call(document);
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                } catch {}
+            }
+        }
+
+        function toggleReaderFullscreen() {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                exitReaderFullscreen();
+            } else {
+                enterReaderFullscreen();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('fullscreenBtn');
+            if (!btn) return;
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            btn.classList.toggle('active', isFs);
+            btn.innerHTML = isFs ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+        });
+
         async function openBook(bookId, title, author, hintPages = 0) {
             if (isBookLoading) return;
             isBookLoading = true;
@@ -3089,6 +3154,7 @@
 
             updateReaderButtons();
             openDialog('readerDialog');
+            enterReaderFullscreen();
 
             const loadingScreen = document.getElementById('loadingScreen');
             const loadingBar = document.getElementById('loadingBar');
@@ -3400,6 +3466,56 @@
             document.getElementById('readerFavBtn').classList.toggle('active', isFavorite(currentBookId));
             document.getElementById('offlineBtn').classList.toggle('active', isOfflineAvailable(currentBookId));
             document.getElementById('modeToggleBtn').classList.toggle('active', readerMode === 'single');
+            const fsBtn = document.getElementById('fullscreenBtn');
+            if (fsBtn) {
+                const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                fsBtn.classList.toggle('active', isFs);
+                fsBtn.innerHTML = isFs ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+            }
+        }
+
+        async function downloadBookPdf() {
+            if (!currentBookId) return;
+            const btn = document.getElementById('pdfDownloadBtn');
+            if (btn?.classList.contains('pdf-busy')) return;
+            const bookId = currentBookId;
+            const bookTitle = currentBookTitle || 'Boighor_Book';
+
+            if (btn) {
+                btn.classList.add('pdf-busy');
+                btn.innerHTML = '<i class="fas fa-spinner"></i>';
+            }
+            showToast('Preparing PDF download...');
+
+            try {
+                const checkUrl = `${PDF_PROXY_URL}/?id=${encodeURIComponent(bookId)}&title=${encodeURIComponent(bookTitle)}&mode=check`;
+                const res = await fetch(checkUrl);
+                const data = res.ok ? await res.json() : { ok: false };
+
+                if (data?.ok) {
+                    const sizeMb = data.size ? ` (${(data.size / (1024 * 1024)).toFixed(1)} MB)` : '';
+                    const dlUrl = `${PDF_PROXY_URL}/?id=${encodeURIComponent(bookId)}&title=${encodeURIComponent(bookTitle)}&file=${encodeURIComponent(data.name || '')}`;
+                    const a = document.createElement('a');
+                    a.href = dlUrl;
+                    a.download = `${bookTitle}.pdf`;
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => a.remove(), 1200);
+                    showToast(`Downloading PDF${sizeMb}...`);
+                } else {
+                    showToast('Standalone PDF unavailable — saving pages offline instead');
+                    await saveForOffline();
+                }
+            } catch {
+                showToast('Network issue starting PDF — saving pages offline instead');
+                await saveForOffline();
+            } finally {
+                if (btn) {
+                    btn.classList.remove('pdf-busy');
+                    btn.innerHTML = '<i class="fas fa-download"></i>';
+                }
+            }
         }
 
         function toggleFavoriteFromReader() {
@@ -3569,6 +3685,7 @@
             if (currentBookId && totalLoadedPages > 0) {
                 saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
             }
+            exitReaderFullscreen();
             closeDialog('readerDialog');
             document.getElementById('pagesContainer').innerHTML = '';
             loadedPageImages = [];
@@ -3914,6 +4031,7 @@
             if (currentBookId && totalLoadedPages > 0) {
                 saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
             }
+            exitReaderFullscreen();
         });
 
         window.addEventListener('pagehide', () => {
