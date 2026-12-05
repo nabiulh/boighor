@@ -138,12 +138,12 @@
             cursor: pointer;
             text-align: left;
             min-inline-size: 0;
-            flex: 1 1 auto;
+            flex: 0 0 auto;
         }
 
         .brand-mark {
-            inline-size: 38px;
-            block-size: 38px;
+            inline-size: 34px;
+            block-size: 34px;
             border-radius: 11px;
             overflow: hidden;
             flex-shrink: 0;
@@ -161,13 +161,13 @@
         .brand-text { min-inline-size: 0; display: flex; flex-direction: column; }
 
         .brand-title {
-            font-size: 1.12rem;
+            font-size: 1.05rem;
             font-weight: 800;
             letter-spacing: -0.025em;
             line-height: 1.15;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow: visible;
+            text-overflow: clip;
             background: linear-gradient(135deg, var(--text) 18%, var(--primary-light) 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -193,17 +193,17 @@
         .gift-pill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
+            gap: 4px;
+            padding: 4px 9px;
             border-radius: var(--radius-pill);
             border: 1px solid rgba(245, 158, 11, 0.34);
             background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(245, 158, 11, 0.12));
             color: var(--text);
             font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.76rem;
+            font-size: 0.65rem;
             font-weight: 700;
             white-space: nowrap;
-            max-inline-size: 56vw;
+            max-inline-size: none;
             overflow: hidden;
             text-overflow: ellipsis;
             box-shadow: 0 4px 16px -6px rgba(245, 158, 11, 0.25);
@@ -1697,6 +1697,50 @@
         .reader-icon-btn.pdf-busy i { animation: spin 0.9s linear infinite; }
         .reader-icon-btn.close { background: rgba(239, 68, 68, 0.88); color: #fff; border-color: transparent; }
 
+        /* Pure Zen Fullscreen Reading Mode */
+        #readerDialog.zen-fullscreen .reader-topbar,
+        #readerDialog.zen-fullscreen .reader-progress-track,
+        #readerDialog.zen-fullscreen .reader-jumpbar,
+        #readerDialog.zen-fullscreen .reader-bottombar,
+        #readerDialog.zen-fullscreen .page-caption {
+            display: none !important;
+        }
+
+        #readerDialog.zen-fullscreen .reader-viewport {
+            padding: 0 !important;
+        }
+
+        .zen-exit-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 30;
+            inline-size: 36px;
+            block-size: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .zen-exit-btn.hidden {
+            display: none !important;
+        }
+
+        .zen-exit-btn:hover {
+            background: rgba(15, 23, 42, 0.82);
+            transform: scale(1.06);
+        }
+
         .reader-progress-track {
             block-size: 2px;
             background: rgba(255, 255, 255, 0.08);
@@ -2187,6 +2231,9 @@
 
     <!-- Auto-Fullscreen Book Reader Dialog with Slim Single-Row Bar -->
     <dialog id="readerDialog" class="reader-dialog" aria-labelledby="readerTitle">
+        <button type="button" class="zen-exit-btn hidden" id="zenExitBtn" onclick="toggleReaderFullscreen()" title="Exit Fullscreen">
+            <i class="fas fa-compress"></i>
+        </button>
         <div class="reader-topbar">
             <div class="reader-left">
                 <div class="reader-brand-badge"><img src="./favicon.png" alt="Boighor"></div>
@@ -3195,10 +3242,21 @@
         }
 
         function toggleReaderFullscreen() {
-            if (document.fullscreenElement || document.webkitFullscreenElement) {
-                exitReaderFullscreen();
-            } else {
+            const dlg = document.getElementById('readerDialog');
+            const exitBtn = document.getElementById('zenExitBtn');
+            const fsBtn = document.getElementById('fullscreenBtn');
+            if (!dlg) return;
+            const willEnable = !dlg.classList.contains('zen-fullscreen');
+            dlg.classList.toggle('zen-fullscreen', willEnable);
+            if (exitBtn) exitBtn.classList.toggle('hidden', !willEnable);
+            if (fsBtn) {
+                fsBtn.classList.toggle('active', willEnable);
+                fsBtn.innerHTML = willEnable ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+            }
+            if (willEnable) {
                 enterReaderFullscreen();
+            } else {
+                exitReaderFullscreen();
             }
         }
 
@@ -3753,6 +3811,15 @@
                 saveReadingProgress(currentBookId, currentReadingPage, Math.max(knownTotalPages || 0, totalLoadedPages), true);
             }
             exitReaderFullscreen();
+            const dlg = document.getElementById('readerDialog');
+            if (dlg) dlg.classList.remove('zen-fullscreen');
+            const exitBtn = document.getElementById('zenExitBtn');
+            if (exitBtn) exitBtn.classList.add('hidden');
+            const fsBtn = document.getElementById('fullscreenBtn');
+            if (fsBtn) {
+                fsBtn.classList.remove('active');
+                fsBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
             closeDialog('readerDialog');
             document.getElementById('pagesContainer').innerHTML = '';
             loadedPageImages = [];
