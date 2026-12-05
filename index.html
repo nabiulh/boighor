@@ -1946,69 +1946,22 @@
 
     <div class="editorial-strip">
         <p>
-            <span>Open Knowledge, Thoughtful Design — <strong>Boighor</strong> is free and distraction-free.</span>
+            <span>Open Knowledge, Thoughtful Design — <strong>Boighor</strong> is free and distraction-free. Developed by <button type="button" onclick="openAboutModal()" style="background:none;border:none;padding:0;font:inherit;font-weight:800;color:#fbbf24;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Nabiul Hasan</button></span>
             <span class="sync-status-tag" id="stripCloudTag"><i class="fas fa-cloud"></i> Google Sync</span>
         </p>
     </div>
 
-    <section class="hero" id="hero">
-        <div class="hero-eyebrow"><i class="fas fa-sparkles"></i> Curated Open Library • Persistent Google Sync</div>
-        <h1>Every Great Book, <span class="serif-accent">Thoughtfully Arranged</span></h1>
-        <p class="hero-desc">Discover thousands of timeless titles across world literature, Islamic heritage, science, and Bengali classics—with instant fullscreen reading, one-click PDF export, and permanent Google sync.</p>
-
-        <div class="search-wrap">
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Search titles, authors, or topics (e.g. Humayun, Quran, Python)..." autocomplete="off">
-                <span class="kbd-hint">/</span>
-                <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" onclick="clearSearchInput()" title="Clear search">
-                    <i class="fas fa-times"></i>
-                </button>
-                <button type="button" class="search-submit" onclick="search()">
-                    <i class="fas fa-arrow-right"></i> <span>Search</span>
-                </button>
-            </div>
-            <div class="search-suggestions hidden" id="searchSuggestions"></div>
-        </div>
-
-        <div class="quick-tags">
-            <button type="button" class="quick-tag" onclick="quickSearch('humayun ahmed', 'Humayun Ahmed')">Humayun Ahmed</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('rabindranath tagore', 'Rabindranath Tagore')">Rabindranath Tagore</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('quran bangla', 'Quran Translation')">Quran Translation</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('sherlock holmes', 'Sherlock Holmes')">Sherlock Holmes</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('bengali novel', 'Bengali Fiction')">Bengali Fiction</button>
-            <button type="button" class="quick-tag" onclick="quickSearch('python programming', 'Computer Science')">Computer Science</button>
-        </div>
-
-        <div class="highlights-row">
-            <div class="highlight-pill"><i class="fas fa-expand"></i> Auto-Fullscreen Reader</div>
-            <div class="highlight-pill"><i class="fas fa-file-pdf"></i> 1-Click PDF Download</div>
-            <div class="highlight-pill"><i class="fas fa-cloud"></i> Persistent Google Sync</div>
-            <div class="highlight-pill"><i class="fas fa-bookmark"></i> Exact Page Resume</div>
-        </div>
-    </section>
-
     <div class="continue-banner hidden" id="continueBanner"></div>
 
     <main class="container">
-        <section class="section" id="catSection">
+        <section class="section" id="featuredSection">
             <div class="section-header">
-                <h2 class="section-title"><span class="section-badge"><i class="fas fa-compass"></i></span> Browse by Subject</h2>
+                <h2 class="section-title"><span class="section-badge popular"><i class="fas fa-fire"></i></span> Nabiul's Picks</h2>
+                <button type="button" class="action-chip" onclick="refreshShelf('featured')" id="featuredRefreshBtn">
+                    <i class="fas fa-sync-alt"></i> Shuffle Books
+                </button>
             </div>
-            <div class="categories-grid">
-                <button type="button" class="cat-card" onclick="quickSearch('bengali novel fiction', 'Fiction')"><div class="emoji">📖</div><div class="name">Fiction</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('bangla poetry poems', 'Poetry')"><div class="emoji">✍️</div><div class="name">Poetry</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('islamic bangla quran hadith', 'Islamic')"><div class="emoji">🕌</div><div class="name">Islamic</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('science bengali physics chemistry', 'Science')"><div class="emoji">🔬</div><div class="name">Science</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('history bengali world', 'History')"><div class="emoji">🏛️</div><div class="name">History</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('children stories bangla fairy tales', 'Stories')"><div class="emoji">🧒</div><div class="name">Stories</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('programming coding javascript python', 'Programming')"><div class="emoji">💻</div><div class="name">Programming</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('biography bengali autobiography', 'Biography')"><div class="emoji">👤</div><div class="name">Biography</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('thriller mystery detective bengali', 'Mystery')"><div class="emoji">🔍</div><div class="name">Mystery</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('medical health doctor bangla', 'Health')"><div class="emoji">🏥</div><div class="name">Health</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('economics business finance', 'Economics')"><div class="emoji">📊</div><div class="name">Economics</div></button>
-                <button type="button" class="cat-card" onclick="quickSearch('philosophy bengali psychology', 'Philosophy')"><div class="emoji">🧠</div><div class="name">Philosophy</div></button>
-            </div>
+            <div class="books-grid" id="featuredBooks"></div>
         </section>
 
         <section class="section" id="islamicSection">
@@ -2031,16 +1984,6 @@
             <div class="books-grid" id="banglaBooks"></div>
         </section>
 
-        <section class="section" id="featuredSection">
-            <div class="section-header">
-                <h2 class="section-title"><span class="section-badge popular"><i class="fas fa-fire"></i></span> Editor's Picks</h2>
-                <button type="button" class="action-chip" onclick="refreshShelf('featured')" id="featuredRefreshBtn">
-                    <i class="fas fa-sync-alt"></i> Shuffle Books
-                </button>
-            </div>
-            <div class="books-grid" id="featuredBooks"></div>
-        </section>
-
         <section class="section hidden" id="resultsSection">
             <div class="section-header">
                 <h2 class="section-title" id="resultsTitle"><span class="section-badge search"><i class="fas fa-search"></i></span> Search Results</h2>
@@ -2060,6 +2003,63 @@
                 <i class="fas fa-search"></i>
                 <h3>No matching books found</h3>
                 <p>Try a different title, author, or subject keyword.</p>
+            </div>
+        </section>
+
+        <section class="section" id="catSection">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-badge"><i class="fas fa-compass"></i></span> Browse by Subject</h2>
+            </div>
+            <div class="categories-grid">
+                <button type="button" class="cat-card" onclick="quickSearch('bengali novel fiction', 'Fiction')"><div class="emoji">📖</div><div class="name">Fiction</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('bangla poetry poems', 'Poetry')"><div class="emoji">✍️</div><div class="name">Poetry</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('islamic bangla quran hadith', 'Islamic')"><div class="emoji">🕌</div><div class="name">Islamic</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('science bengali physics chemistry', 'Science')"><div class="emoji">🔬</div><div class="name">Science</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('history bengali world', 'History')"><div class="emoji">🏛️</div><div class="name">History</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('children stories bangla fairy tales', 'Stories')"><div class="emoji">🧒</div><div class="name">Stories</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('programming coding javascript python', 'Programming')"><div class="emoji">💻</div><div class="name">Programming</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('biography bengali autobiography', 'Biography')"><div class="emoji">👤</div><div class="name">Biography</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('thriller mystery detective bengali', 'Mystery')"><div class="emoji">🔍</div><div class="name">Mystery</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('medical health doctor bangla', 'Health')"><div class="emoji">🏥</div><div class="name">Health</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('economics business finance', 'Economics')"><div class="emoji">📊</div><div class="name">Economics</div></button>
+                <button type="button" class="cat-card" onclick="quickSearch('philosophy bengali psychology', 'Philosophy')"><div class="emoji">🧠</div><div class="name">Philosophy</div></button>
+            </div>
+        </section>
+
+        <section class="hero" id="hero">
+            <div class="hero-eyebrow"><i class="fas fa-sparkles"></i> Curated Open Library • Persistent Google Sync</div>
+            <h1>Every Great Book, <span class="serif-accent">Thoughtfully Arranged</span></h1>
+            <p class="hero-desc">Discover thousands of timeless titles across world literature, Islamic heritage, science, and Bengali classics—with instant fullscreen reading, one-click PDF export, and permanent Google sync.</p>
+
+            <div class="search-wrap">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search titles, authors, or topics (e.g. Humayun, Quran, Python)..." autocomplete="off">
+                    <span class="kbd-hint">/</span>
+                    <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" onclick="clearSearchInput()" title="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button type="button" class="search-submit" onclick="search()">
+                        <i class="fas fa-arrow-right"></i> <span>Search</span>
+                    </button>
+                </div>
+                <div class="search-suggestions hidden" id="searchSuggestions"></div>
+            </div>
+
+            <div class="quick-tags">
+                <button type="button" class="quick-tag" onclick="quickSearch('humayun ahmed', 'Humayun Ahmed')">Humayun Ahmed</button>
+                <button type="button" class="quick-tag" onclick="quickSearch('rabindranath tagore', 'Rabindranath Tagore')">Rabindranath Tagore</button>
+                <button type="button" class="quick-tag" onclick="quickSearch('quran bangla', 'Quran Translation')">Quran Translation</button>
+                <button type="button" class="quick-tag" onclick="quickSearch('sherlock holmes', 'Sherlock Holmes')">Sherlock Holmes</button>
+                <button type="button" class="quick-tag" onclick="quickSearch('bengali novel', 'Bengali Fiction')">Bengali Fiction</button>
+                <button type="button" class="quick-tag" onclick="quickSearch('python programming', 'Computer Science')">Computer Science</button>
+            </div>
+
+            <div class="highlights-row">
+                <div class="highlight-pill"><i class="fas fa-expand"></i> Auto-Fullscreen Reader</div>
+                <div class="highlight-pill"><i class="fas fa-file-pdf"></i> 1-Click PDF Download</div>
+                <div class="highlight-pill"><i class="fas fa-cloud"></i> Persistent Google Sync</div>
+                <div class="highlight-pill"><i class="fas fa-bookmark"></i> Exact Page Resume</div>
             </div>
         </section>
     </main>
@@ -2177,7 +2177,9 @@
         </div>
         <div class="dialog-body">
             <div class="about-card">
-                <div class="about-avatar">👨‍💻</div>
+                <div class="about-avatar" style="overflow: hidden; padding: 0;">
+                    <img src="https://github.com/nabiulh.png" alt="Nabiul Hasan" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+                </div>
                 <div class="about-name">Nabiul Hasan</div>
                 <div class="about-role"><i class="fas fa-star"></i> Full Stack Developer &amp; Educator</div>
             </div>
@@ -2371,8 +2373,8 @@
             featured: {
                 container: 'featuredBooks',
                 btn: 'featuredRefreshBtn',
-                priority: false,
-                keywords: ['"sherlock holmes"', '"satyajit ray"', '"bengali story"', 'bangla book', 'feluda', '"science fiction"']
+                priority: true,
+                keywords: ['"english grammar"', '"bangla grammar"', '"bengali novel"', '"bangla story"', '"english novel"', '"sherlock holmes"', '"madrasa"', '"arabic grammar"', '"quran tafsir"', '"tafsir bangla"']
             }
         };
 
