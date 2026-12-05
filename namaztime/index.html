@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>নামাজের সময় (Namaz Time) • কলকাতা ও পশ্চিমবঙ্গ</title>
+  <meta name="description" content="কলকাতা ও পশ্চিমবঙ্গের প্রামাণ্য ওয়াক্তভিত্তিক ৩৬৫ দিনের নামাজের সময়সূচী, কুরআন-হাদিস ব্লগ, কিবলা কম্পাস ও ডিজিটাল তসবিহ।" />
+  <meta name="theme-color" content="#07090F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atma:wght@600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="outer-frame" id="outerFrame">
+      <!-- TAB 1: NAMAZ POSTER -->
+      <main id="tab-namaz" class="tab-panel active">
+        <!-- Dome Header -->
+        <header class="dome-header">
+          <svg class="dome-bg-svg" viewBox="0 0 400 185" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="domeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--dome-top)" />
+                <stop offset="55%" stop-color="var(--dome-bottom)" />
+                <stop offset="100%" stop-color="var(--dome-top)" />
+              </linearGradient>
+            </defs>
+            <path d="M 0 185 L 0 102 C 100 92, 168 50, 200 22 C 232 50, 300 92, 400 102 L 400 185 Z" fill="url(#domeGrad)" />
+            <path d="M 0 102 C 100 92, 168 50, 200 22 C 232 50, 300 92, 400 102" fill="none" stroke="var(--arch-outer)" stroke-width="6" stroke-linecap="round" />
+            <path d="M 0 102 C 100 92, 168 50, 200 22 C 232 50, 300 92, 400 102" fill="none" stroke="var(--arch-inner)" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+
+          <div class="header-actions">
+            <button class="icon-btn" id="btnAnnualCalendar" title="বাৎসরিক ক্যালেন্ডার" aria-label="বাৎসরিক ক্যালেন্ডার">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+            </button>
+            <div class="header-actions-right">
+              <button class="icon-btn" id="btnShareApp" title="শেয়ার করুন" aria-label="শেয়ার করুন">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+              </button>
+              <button class="icon-btn" id="btnThemeQuick" title="থিম প্রিভিউ" aria-label="থিম প্রিভিউ">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="bismillah-pill">
+            <span class="arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+          </div>
+
+          <div class="dome-middle-row">
+            <!-- Masjid al-Nabawi SVG -->
+            <svg class="mosque-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="8" y="14" width="11" height="62" fill="#F5F0E1"/>
+              <rect x="6" y="27" width="15" height="3" fill="#D7CCC8"/>
+              <rect x="6" y="45" width="15" height="3" fill="#D7CCC8"/>
+              <polygon points="8,14 13.5,4 19,14" fill="#E0D6C3"/>
+              <line x1="13.5" y1="4" x2="13.5" y2="1" stroke="#FFD600" stroke-width="1.5"/>
+              <path d="M 20 58 C 20 28, 36 25, 45 22 C 54 25, 70 28, 70 58 Z" fill="#00A846"/>
+              <line x1="45" y1="22" x2="45" y2="15" stroke="#FFD600" stroke-width="1.8"/>
+              <rect x="20" y="58" width="54" height="18" fill="#EFEBE0"/>
+              <rect x="25" y="63" width="7" height="10" rx="3.5" fill="#1B5E20"/>
+              <rect x="37" y="63" width="7" height="10" rx="3.5" fill="#1B5E20"/>
+              <rect x="49" y="63" width="7" height="10" rx="3.5" fill="#1B5E20"/>
+              <rect x="61" y="63" width="7" height="10" rx="3.5" fill="#1B5E20"/>
+            </svg>
+
+            <div class="quran-verse-box">
+              <div class="arabic-ayah">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</div>
+              <div class="bangla-ayah">“নিশ্চয়ই সালাত নির্ধারিত সময়ে আদায় করা মু’মিনদের উপর ফার্য (ফরয)।” (সূরাহ্ আন-নিসা ৪/১০৩)</div>
+            </div>
+
+            <!-- Kaaba SVG -->
+            <svg class="mosque-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="11" y="18" width="6" height="58" fill="#F5F5F5"/>
+              <polygon points="11,18 14,9 17,18" fill="#E0E0E0"/>
+              <rect x="63" y="18" width="6" height="58" fill="#F5F5F5"/>
+              <polygon points="63,18 66,9 69,18" fill="#E0E0E0"/>
+              <rect x="21" y="34" width="38" height="42" rx="2" fill="#141414"/>
+              <rect x="21" y="42" width="38" height="5" fill="#FFD600"/>
+              <rect x="46" y="54" width="7" height="13" fill="#FFD600"/>
+              <rect x="14" y="74" width="52" height="4" fill="#9E9E9E"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="divider-primary"></div>
+
+        <!-- Calendar Banner with Flags -->
+        <section class="calendar-strip">
+          <div class="flag-box" aria-hidden="true">
+            <div class="flag-saffron"></div>
+            <div class="flag-white"><span class="chakra">☸</span></div>
+            <div class="flag-green"></div>
+          </div>
+          <div class="pill-banner">আজকের ক্যালেন্ডার</div>
+          <div class="flag-box" aria-hidden="true">
+            <div class="flag-saffron"></div>
+            <div class="flag-white"><span class="chakra">☸</span></div>
+            <div class="flag-green"></div>
+          </div>
+        </section>
+
+        <div class="divider-primary"></div>
+
+        <!-- Live Date & Clock Banner -->
+        <section class="date-banner">
+          <div id="dateLine1" class="date-line-1">তারিখ লোড হচ্ছে...</div>
+          <div id="dateLine2" class="date-line-2"></div>
+          <div class="live-clock-row">
+            <span class="live-dot"></span>
+            <span id="liveClockBn" class="live-clock-text">--:--:--</span>
+            <span id="nextPrayerCountdown" class="next-prayer-pill"></span>
+          </div>
+        </section>
+
+        <div class="divider-secondary"></div>
+
+        <!-- Main Two-Column Table -->
+        <section class="poster-table-grid">
+          <!-- Left: Prayer Times -->
+          <div class="table-left">
+            <div class="pill-banner small-pill">নামাজের সময়সূচী</div>
+            <div class="waqt-header-row">
+              <span>ওয়াক্ত</span>
+              <span>আরম্ভ</span>
+              <span>শেষ</span>
+            </div>
+            <div class="divider-cyan"></div>
+            <div id="prayerRowsContainer" class="waqt-rows"></div>
+          </div>
+
+          <div class="vertical-divider"></div>
+
+          <!-- Right: Publication + Note + Glowing Blog Card -->
+          <div class="table-right">
+            <div class="pub-box">
+              <div class="pub-title">প্রকাশনায় :</div>
+              <div class="pub-name">মাও: নাবিউল হাসান</div>
+              <div class="pub-name">হা: মনোয়ার রহমান</div>
+            </div>
+
+            <div class="divider-cyan"></div>
+
+            <p class="note-text">
+              <span class="note-label">নোটঃ - </span>
+              এটি কলকাতা ও পার্শ্ববর্তী অঞ্চলের সময়সূচী , কলকাতা থেকে প্রতি ১৭ মাইল বা ২৮ কি.মি. পূর্বের স্থানগুলিতে ১ মিনিট বিয়োগ এবং প্রতি ১৭ মাইল বা ২৮ কি.মি. পশ্চিমে অবস্থিত স্থানগুলিতে ১ মিনিট যোগ করলে উক্ত স্থানের ওয়াক্ত জানা যাবে ।
+            </p>
+
+            <button class="blog-spotlight-card" id="btnOpenBlogSpotlight">
+              <span class="blog-card-title">📖 আমাদের ব্লগ</span>
+              <span class="blog-click-pill">✨ Click Here ✨</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- TAB 2: BLOG / DAILY LEARNING WALL -->
+      <section id="tab-blog" class="tab-panel">
+        <div class="subpage-header">
+          <div>
+            <h2 class="subpage-title">প্রতিদিনের দ্বীনি শিক্ষা</h2>
+            <p class="subpage-subtitle">কুরআন, হাদিস ও ইসলামী জ্ঞান (টপিকে ক্লিক করে পড়ুন)</p>
+          </div>
+          <button class="icon-btn" id="btnRefreshPosts" title="রিফ্রেশ করুন">↻</button>
+        </div>
+
+        <div class="blog-controls">
+          <input type="search" id="blogSearchInput" class="search-input" placeholder="টপিক খুঁজুন..." />
+          <div class="category-chips" id="categoryChips"></div>
+        </div>
+
+        <div id="blogWallList" class="blog-wall-list">
+          <div class="loading-state">পোস্ট লোড হচ্ছে...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: QIBLA COMPASS -->
+      <section id="tab-qibla" class="tab-panel">
+        <div class="subpage-header">
+          <div>
+            <h2 class="subpage-title">কিবলা কম্পাস</h2>
+            <p class="subpage-subtitle">পবিত্র কাবা শরীফের দিকনির্দেশনা (কলকাতা ও পশ্চিমবঙ্গ)</p>
+          </div>
+        </div>
+
+        <div class="qibla-container">
+          <div class="compass-ring">
+            <div class="compass-needle" id="compassNeedle">
+              <div class="needle-kaaba">🕋</div>
+              <div class="needle-arrow"></div>
+            </div>
+            <div class="compass-cardinal n">উ</div>
+            <div class="compass-cardinal e">পূ</div>
+            <div class="compass-cardinal s">দ</div>
+            <div class="compass-cardinal w">প</div>
+          </div>
+
+          <div class="qibla-info-card">
+            <div class="qibla-deg" id="qiblaBearingText">২৭৭.৯° পশ্চিম-উত্তর-পশ্চিম</div>
+            <div class="qibla-hint" id="qiblaSensorHint">মোবাইল সমতল রেখে কম্পাস সেন্সর চালু করুন অথবা লোকেশন ব্যবহার করুন</div>
+            <div class="qibla-btn-row">
+              <button class="primary-btn" id="btnEnableCompass">কম্পাস সেন্সর চালু করুন</button>
+              <button class="secondary-btn" id="btnDetectQiblaLoc">আমার লোকেশন</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DIGITAL TASBIH -->
+      <section id="tab-tasbih" class="tab-panel">
+        <div class="subpage-header">
+          <div>
+            <h2 class="subpage-title">ডিজিটাল তসবিহ</h2>
+            <p class="subpage-subtitle">জিকির ও তসবিহ গণনা</p>
+          </div>
+          <button class="icon-btn" id="btnResetTasbih" title="রিসেট">↺</button>
+        </div>
+
+        <div class="tasbih-container">
+          <select id="zikrSelect" class="zikr-select">
+            <option value="সুবহানাল্লাহ (SubhanAllah)">সুবহানাল্লাহ (SubhanAllah)</option>
+            <option value="আলহামদুলিল্লাহ (Alhamdulillah)">আলহামদুলিল্লাহ (Alhamdulillah)</option>
+            <option value="আল্লাহু আকবার (Allahu Akbar)">আল্লাহু আকবার (Allahu Akbar)</option>
+            <option value="আস্তাগফিরুল্লাহ (Astaghfirullah)">আস্তাগফিরুল্লাহ (Astaghfirullah)</option>
+            <option value="লা ইলাহা ইল্লাল্লাহ (La ilaha illallah)">লা ইলাহা ইল্লাল্লাহ (La ilaha illallah)</option>
+            <option value="দুরূদ শরীফ (Durood Sharif)">দুরূদ শরীফ (Durood Sharif)</option>
+          </select>
+
+          <div class="target-chips">
+            <button class="target-chip active" data-target="33">৩৩</button>
+            <button class="target-chip" data-target="99">৯৯</button>
+            <button class="target-chip" data-target="100">১০০</button>
+            <button class="target-chip" data-target="0">অসীম</button>
+          </div>
+
+          <button class="tasbih-tap-circle" id="btnTasbihTap">
+            <span class="tasbih-count" id="tasbihCountDisplay">০</span>
+            <span class="tasbih-target-label" id="tasbihTargetLabel">লক্ষ্য: ৩৩</span>
+            <span class="tasbih-tap-hint">ট্যাপ করুন</span>
+          </button>
+
+          <div class="tasbih-total-bar">মোট গণনা: <strong id="tasbihTotalDisplay">০</strong></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ABOUT & DOWNLOAD APP -->
+      <section id="tab-about" class="tab-panel">
+        <div class="subpage-header">
+          <div>
+            <h2 class="subpage-title">এই অ্যাপ সম্পর্কে ও ডাউনলোড</h2>
+            <p class="subpage-subtitle">Namaz Time • অফিশিয়াল ওয়েব ও অ্যান্ড্রয়েড অ্যাপ</p>
+          </div>
+        </div>
+
+        <div class="about-scroll">
+          <div class="about-card highlight-card">
+            <h3>📱 অ্যান্ড্রয়েড অ্যাপ ডাউনলোড</h3>
+            <p>অফলাইন ৩৬৫ দিনের নামাজের সময়সূচী, আজান নোটিফিকেশন ও সব ফিচারসহ অ্যান্ড্রয়েড APK ডাউনলোড করুন।</p>
+            <div class="about-btn-row">
+              <a class="primary-btn link-btn" id="btnDownloadApk" href="https://github.com/nabiulhasan30-droid/Namaz-Time-Releases/releases/latest" target="_blank" rel="noopener">⬇ APK ডাউনলোড করুন</a>
+              <button class="secondary-btn" id="btnShareWeb">🔗 শেয়ার করুন</button>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <h3>🕌 কেন এই বিশেষ অ্যাপ?</h3>
+            <p>প্লে স্টোর এবং অ্যাপ স্টোরে লোকেশনভিত্তিক স্বয়ংক্রিয় নামাজের সময়সূচী প্রদর্শনের যতগুলো অ্যাপ পাওয়া যায়, আমরা তার প্রায় সবগুলোই পরীক্ষা করে দেখেছি। কিন্তু দুঃখের বিষয় হলো—কলকাতার ঐতিহ্যবাহী নাখোদা মসজিদের নির্ধারিত সময়সূচী কিংবা বিভিন্ন শহর ও গ্রামের মসজিদের প্রচলিত ক্যালেন্ডার ও বইয়ে প্রদত্ত সময়ের সাথে লোকেশনভিত্তিক ওই অ্যাপগুলোর কোনোটিরই নিখুঁত মিল পাওয়া যায় না।</p>
+            <p>এই সমস্যার স্থায়ী সমাধানের লক্ষ্যে আমরা বিভিন্ন প্রামাণ্য ওয়াক্তভিত্তিক গ্রন্থ এবং কলকাতা তথা পশ্চিমবঙ্গের সমস্ত মসজিদের সংরক্ষিত সময়সূচী ও ক্যালেন্ডারের সাথে পূর্ণ সামঞ্জস্য বজায় রেখে এই বিশেষ অ্যাপটি তৈরি করেছি, ইনশাআল্লাহ।</p>
+          </div>
+
+          <div class="about-card quran-card">
+            <h3>📖 কুরআনের নির্দেশনা ও আমাদের আহ্বান</h3>
+            <blockquote>“নিশ্চয়ই মুমিনদের ওপর নির্ধারিত সময়ে সালাত আদায় করা ফরজ করা হয়েছে।” — সূরা আন-নিসা (আয়াত ১০৩)</blockquote>
+            <p>পবিত্র কুরআনের সূরা আন-নিসার ১০৩ নম্বর আয়াতে আল্লাহ তাআলা নির্দিষ্ট সময়ে নামাজ আদায় করার যে নির্দেশ প্রদান করেছেন, বর্তমান যুগে আল্লাহ পাক রব্বুল আলামীনের সেই হুকুম সহজ ও সঠিকভাবে পালনের সুবিধার্থে আমরা এই অ্যাপ্লিকেশনটি তৈরি করেছি। তাই আপনাদের সকলের কাছে আন্তরিক অনুরোধ—এই অ্যাপের নির্ধারিত সময়সূচী অনুযায়ী নিয়মিত নামাজ আদায় করুন। ইনশাআল্লাহ, এর মাধ্যমে আপনাদের নামাজ সঠিক ও নির্ভুল সময়ে আদায় করা নিশ্চিত হবে।</p>
+          </div>
+
+          <div class="about-card">
+            <h3>👤 প্রকাশনা ও যোগাযোগ</h3>
+            <p><strong>মাও: নাবিউল হাসান</strong> (অ্যাপ ডেভেলপার ও অ্যাডমিন)<br/><strong>হা: মনোয়ার রহমান</strong> (অ্যাডমিন)</p>
+            <p class="muted-note">সমস্ত তথ্য ও ওয়েবসাইট সোর্স GitHub-এ সংরক্ষিত এবং Firebase-এর মাধ্যমে লাইভ সিঙ্ককৃত।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom 5-Tab Navigation Dock -->
+      <nav class="bottom-dock" aria-label="মূল নেভিগেশন">
+        <button class="dock-btn active" data-tab="tab-namaz">
+          <span class="dock-icon">🕌</span>
+          <span class="dock-label">নামাজ</span>
+        </button>
+        <button class="dock-btn" data-tab="tab-blog">
+          <span class="dock-icon">📖</span>
+          <span class="dock-label">শিক্ষা</span>
+        </button>
+        <button class="dock-btn" data-tab="tab-qibla">
+          <span class="dock-icon">🧭</span>
+          <span class="dock-label">কিবলা</span>
+        </button>
+        <button class="dock-btn" data-tab="tab-tasbih">
+          <span class="dock-icon">📿</span>
+          <span class="dock-label">তসবিহ</span>
+        </button>
+        <button class="dock-btn" data-tab="tab-about">
+          <span class="dock-icon">ℹ️</span>
+          <span class="dock-label">তথ্য ও অ্যাপ</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODAL: Full-Screen Blog Post Reader -->
+  <div id="readerModal" class="modal-backdrop" hidden>
+    <div class="modal-card reader-modal">
+      <div class="modal-header">
+        <span id="readerCategoryBadge" class="reader-badge">দ্বীনি শিক্ষা</span>
+        <button class="icon-btn" id="btnCloseReader" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="modal-body reader-body">
+        <h2 id="readerTitle" class="reader-title"></h2>
+        <div id="readerMeta" class="reader-meta"></div>
+        <div id="readerArabic" class="reader-arabic" hidden></div>
+        <div id="readerBengali" class="reader-text"></div>
+        <div id="readerExplanation" class="reader-explanation" hidden></div>
+        <div id="readerReference" class="reader-reference" hidden></div>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-btn" id="btnSharePost">শেয়ার করুন</button>
+        <button class="primary-btn" id="btnDoneReader">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Annual 365-Day Calendar -->
+  <div id="calendarModal" class="modal-backdrop" hidden>
+    <div class="modal-card calendar-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">বাৎসরিক নামাজের ক্যালেন্ডার (৩৬৫ দিন)</h3>
+        <button class="icon-btn" id="btnCloseCalendar" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="calendar-controls">
+        <select id="calMonthSelect" class="zikr-select"></select>
+      </div>
+      <div class="modal-body calendar-table-wrap">
+        <table class="annual-table">
+          <thead>
+            <tr>
+              <th>তারিখ</th>
+              <th>ফজর</th>
+              <th>যোহর</th>
+              <th>আসর</th>
+              <th>মাগরিব</th>
+              <th>ঈশা</th>
+            </tr>
+          </thead>
+          <tbody id="calTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Theme Preview Switcher -->
+  <div id="themeModal" class="modal-backdrop" hidden>
+    <div class="modal-card theme-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">১০টি প্রিমিয়াম ইসলামিক থিম</h3>
+        <button class="icon-btn" id="btnCloseTheme" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="modal-body" id="themeListContainer"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
