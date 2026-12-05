@@ -1932,6 +1932,10 @@
                     <span>কলকাতার নামাজের সময়সূচী</span>
                 </a>
 
+                <button type="button" class="hamburger-btn" id="headerSearchBtn" onclick="openHeaderSearch()" aria-label="Search books" title="Search any book">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+
                 <button type="button" class="hamburger-btn" id="menuToggleBtn" onclick="openNavDrawer()" aria-label="Open menu">
                     <div class="hamburger-lines" aria-hidden="true">
                         <span></span>
@@ -2969,6 +2973,63 @@
             btn.classList.remove('spinning');
         }
 
+        function openHeaderSearch() {
+            const existing = document.getElementById('headerSearchDialog');
+            if (existing) {
+                existing.showModal();
+                const inp = document.getElementById('headerSearchInput');
+                if (inp) { inp.focus(); inp.select(); }
+                return;
+            }
+            const dlg = document.createElement('dialog');
+            dlg.id = 'headerSearchDialog';
+            dlg.setAttribute('closedby', 'any');
+            dlg.style.cssText = 'margin: 14px auto auto; width: min(94vw, 560px); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; background: rgba(15,23,42,0.96); backdrop-filter: blur(18px); color: var(--text); padding: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.55);';
+            dlg.innerHTML = `
+                <form onsubmit="event.preventDefault(); submitHeaderSearch();" style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-search" style="color:var(--primary-light); font-size:1rem; padding-left:4px;"></i>
+                    <input id="headerSearchInput" type="text" placeholder="যেকোনো ভাষায় বই বা লেখকের নাম লিখুন..." autocomplete="off"
+                        style="flex:1; min-width:0; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px 12px; color:#fff; font-size:0.95rem; outline:none;">
+                    <button type="submit" class="search-submit" style="padding:10px 14px; border-radius:12px; flex-shrink:0;">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="button" onclick="document.getElementById('headerSearchDialog').close()" aria-label="Close"
+                        style="background:rgba(255,255,255,0.08); border:none; color:#fff; width:36px; height:36px; border-radius:10px; cursor:pointer; flex-shrink:0;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </form>
+            `;
+            document.body.appendChild(dlg);
+            dlg.showModal();
+            const inp = document.getElementById('headerSearchInput');
+            if (inp) inp.focus();
+        }
+
+        function submitHeaderSearch() {
+            const inp = document.getElementById('headerSearchInput');
+            const val = inp ? inp.value.trim() : '';
+            if (!val) return;
+            const dlg = document.getElementById('headerSearchDialog');
+            if (dlg) dlg.close();
+            searchInputEl.value = val;
+            clearBtnEl.classList.remove('hidden');
+            search();
+        }
+
+        function buildFuzzyQuery(raw) {
+            const normalized = raw
+                .replace(/ূ/g, 'ু')
+                .replace(/ী/g, 'ি')
+                .replace(/[শষ]/g, 'স');
+            const tokens = normalized.split(/\s+/).filter(Boolean);
+            const parts = tokens.map((t) => {
+                const clean = t.replace(/["'~*?]/g, '');
+                if (clean.length <= 2) return clean;
+                return `(${clean}~ OR ${clean}*)`;
+            });
+            return parts.join(' OR ');
+        }
+
         function search() {
             const raw = searchInputEl.value.trim();
             if (!raw) return;
@@ -3031,6 +3092,19 @@
                         filter: READABLE_FILTER_BROAD
                     });
                     docs = data.response?.docs || [];
+                }
+
+                if (!append && !docs.length) {
+                    const fuzzyQ = buildFuzzyQuery(activeSearchState.label);
+                    if (fuzzyQ) {
+                        data = await queryCatalog(fuzzyQ, {
+                            rows: 24,
+                            page: activeSearchState.page,
+                            sort: activeSearchState.sort,
+                            filter: READABLE_FILTER_BROAD
+                        });
+                        docs = data.response?.docs || [];
+                    }
                 }
 
                 if (!append && !docs.length) {
