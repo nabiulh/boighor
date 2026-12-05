@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boighor — Modern Digital Library | Nabiul Hasan</title>
-    <meta name="description" content="Boighor is a refined, ad-free digital library offering seamless reading across literature, Islamic classics, science, and world knowledge with instant Google Cloud sync.">
+    <title>Boighor — Curated Digital Library | Nabiul Hasan</title>
+    <meta name="description" content="Boighor is a modern, distraction-free digital library offering world literature, Islamic classics, science, and Bengali works with persistent Google Cloud sync and one-click PDF downloads.">
     <meta name="author" content="Nabiul Hasan">
-    <meta name="theme-color" content="#070a12">
+    <meta name="theme-color" content="#060911">
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="dns-prefetch" href="https://archive.org">
     <link rel="preconnect" href="https://archive.org" crossorigin>
@@ -31,18 +31,19 @@
             --green: #10b981;
             --danger: #ef4444;
 
-            --bg: #070a12;
-            --bg-elevated: #0d1322;
+            --bg: #060911;
+            --bg-elevated: #0c1220;
+            --bg-card: #10182b;
             --bg-surface: rgba(255, 255, 255, 0.045);
             --bg-surface-hover: rgba(255, 255, 255, 0.085);
-            --header-bg: rgba(7, 10, 18, 0.84);
-            --border: rgba(255, 255, 255, 0.09);
+            --header-bg: rgba(6, 9, 17, 0.84);
+            --border: rgba(255, 255, 255, 0.085);
             --border-strong: rgba(165, 180, 252, 0.34);
             --text: #f8fafc;
             --text-muted: #94a3b8;
             --text-dim: #64748b;
-            --shadow-card: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
-            --shadow-glow: 0 12px 34px -8px rgba(99, 102, 241, 0.36);
+            --shadow-card: 0 20px 44px -14px rgba(0, 0, 0, 0.72);
+            --shadow-glow: 0 14px 36px -10px rgba(99, 102, 241, 0.4);
             --radius-lg: 22px;
             --radius-md: 16px;
             --radius-sm: 11px;
@@ -50,18 +51,19 @@
         }
 
         [data-theme="light"] {
-            --bg: #f6f7fb;
+            --bg: #f5f7fb;
             --bg-elevated: #ffffff;
+            --bg-card: #ffffff;
             --bg-surface: rgba(15, 23, 42, 0.04);
             --bg-surface-hover: rgba(15, 23, 42, 0.08);
-            --header-bg: rgba(246, 247, 251, 0.88);
-            --border: rgba(15, 23, 42, 0.09);
+            --header-bg: rgba(245, 247, 251, 0.88);
+            --border: rgba(15, 23, 42, 0.085);
             --border-strong: rgba(99, 102, 241, 0.32);
             --text: #0f172a;
             --text-muted: #475569;
             --text-dim: #64748b;
-            --shadow-card: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
-            --shadow-glow: 0 10px 26px -8px rgba(99, 102, 241, 0.22);
+            --shadow-card: 0 14px 34px -12px rgba(15, 23, 42, 0.11);
+            --shadow-glow: 0 12px 28px -10px rgba(99, 102, 241, 0.24);
         }
 
         html {
@@ -79,37 +81,47 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
 
-        /* Ambient Background */
+        /* Architectural Aurora + Hairline Grid Backdrop */
         .ambient-bg {
             position: fixed;
             inset: 0;
             z-index: -1;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 68% 48% at 12% 0%, rgba(99, 102, 241, 0.16), transparent 68%),
-                radial-gradient(ellipse 56% 42% at 90% 10%, rgba(6, 182, 212, 0.12), transparent 66%),
-                radial-gradient(ellipse 46% 36% at 50% 96%, rgba(236, 72, 153, 0.09), transparent 72%);
+                radial-gradient(ellipse 72% 48% at 10% 0%, rgba(99, 102, 241, 0.16), transparent 65%),
+                radial-gradient(ellipse 56% 42% at 92% 8%, rgba(6, 182, 212, 0.12), transparent 65%),
+                radial-gradient(ellipse 46% 36% at 50% 98%, rgba(236, 72, 153, 0.08), transparent 72%);
         }
 
-        /* Top Navigation (Clean, Zero-Overlap) */
+        .ambient-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--border) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+            background-size: 48px 48px;
+            opacity: 0.22;
+            mask-image: radial-gradient(ellipse 80% 55% at 50% 10%, #000 10%, transparent 100%);
+        }
+
+        /* Clean Uncluttered Top Bar */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 40;
             background: var(--header-bg);
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
             border-bottom: 1px solid var(--border);
         }
 
         .header-inner {
             max-inline-size: 1380px;
             margin-inline: auto;
-            padding: 12px 18px;
+            padding: 11px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -130,15 +142,13 @@
         }
 
         .brand-mark {
-            inline-size: 40px;
-            block-size: 40px;
-            border-radius: 12px;
+            inline-size: 38px;
+            block-size: 38px;
+            border-radius: 11px;
             overflow: hidden;
             flex-shrink: 0;
             background: linear-gradient(135deg, var(--primary), var(--accent));
             box-shadow: var(--shadow-glow);
-            display: grid;
-            place-items: center;
         }
 
         .brand-mark img {
@@ -148,28 +158,24 @@
             display: block;
         }
 
-        .brand-text {
-            min-inline-size: 0;
-            display: flex;
-            flex-direction: column;
-        }
+        .brand-text { min-inline-size: 0; display: flex; flex-direction: column; }
 
         .brand-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.025em;
             line-height: 1.15;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            background: linear-gradient(135deg, var(--text) 15%, var(--primary-light) 100%);
+            background: linear-gradient(135deg, var(--text) 18%, var(--primary-light) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .brand-sub {
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             font-weight: 600;
             color: var(--text-dim);
             white-space: nowrap;
@@ -187,14 +193,14 @@
         .auth-chip {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 13px;
+            gap: 7px;
+            padding: 7px 13px;
             border-radius: var(--radius-pill);
             border: 1px solid var(--border-strong);
             background: var(--primary-soft);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
@@ -207,8 +213,8 @@
         }
 
         .auth-chip.signed-in {
-            padding: 4px 11px 4px 5px;
-            background: rgba(16, 185, 129, 0.12);
+            padding: 4px 11px 4px 4px;
+            background: rgba(16, 185, 129, 0.13);
             border-color: rgba(16, 185, 129, 0.36);
         }
 
@@ -222,23 +228,23 @@
         }
 
         .auth-label {
-            max-inline-size: 92px;
+            max-inline-size: 90px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
         .google-g-icon {
-            inline-size: 16px;
-            block-size: 16px;
+            inline-size: 15px;
+            block-size: 15px;
             flex-shrink: 0;
         }
 
-        /* Crisp 3-Line Menu Button */
+        /* Crisp 3-Line Menu Trigger */
         .hamburger-btn {
-            inline-size: 40px;
-            block-size: 40px;
-            border-radius: 12px;
+            inline-size: 38px;
+            block-size: 38px;
+            border-radius: 11px;
             border: 1px solid var(--border);
             background: var(--bg-surface);
             color: var(--text);
@@ -247,7 +253,7 @@
             place-items: center;
             position: relative;
             flex-shrink: 0;
-            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .hamburger-btn:hover {
@@ -256,10 +262,10 @@
         }
 
         .hamburger-lines {
-            inline-size: 18px;
+            inline-size: 17px;
             display: flex;
             flex-direction: column;
-            gap: 4.5px;
+            gap: 4px;
         }
 
         .hamburger-lines span {
@@ -268,18 +274,17 @@
             inline-size: 100%;
             border-radius: 99px;
             background: currentColor;
-            transition: inline-size 0.2s ease;
         }
 
         .hamburger-lines span:nth-child(2) {
-            inline-size: 76%;
+            inline-size: 74%;
             margin-inline-start: auto;
         }
 
         .menu-dot {
             position: absolute;
-            top: 6px;
-            right: 6px;
+            top: 5px;
+            right: 5px;
             inline-size: 7px;
             block-size: 7px;
             border-radius: 50%;
@@ -287,18 +292,18 @@
             box-shadow: 0 0 0 2px var(--header-bg);
         }
 
-        /* Editorial Banner Strip */
+        /* Editorial Status Bar */
         .editorial-strip {
             border-bottom: 1px solid var(--border);
-            background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), rgba(6, 182, 212, 0.06), rgba(236, 72, 153, 0.06));
-            padding: 8px 16px;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.07), rgba(6, 182, 212, 0.05), rgba(236, 72, 153, 0.05));
+            padding: 7px 16px;
             text-align: center;
         }
 
         .editorial-strip p {
-            font-size: 0.77rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
-            max-inline-size: 820px;
+            max-inline-size: 860px;
             margin-inline: auto;
             display: flex;
             align-items: center;
@@ -307,10 +312,7 @@
             flex-wrap: wrap;
         }
 
-        .editorial-strip strong {
-            color: var(--text);
-            font-weight: 700;
-        }
+        .editorial-strip strong { color: var(--text); font-weight: 700; }
 
         .sync-status-tag {
             display: inline-flex;
@@ -320,7 +322,7 @@
             border-radius: var(--radius-pill);
             background: var(--bg-surface);
             border: 1px solid var(--border);
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             font-weight: 700;
             color: var(--primary-light);
         }
@@ -329,7 +331,7 @@
         .hero {
             max-inline-size: 1380px;
             margin-inline: auto;
-            padding: 42px 20px 26px;
+            padding: 38px 20px 22px;
             text-align: center;
         }
 
@@ -337,31 +339,31 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 14px;
+            padding: 5px 14px;
             border-radius: var(--radius-pill);
             background: var(--primary-soft);
             border: 1px solid var(--border-strong);
             color: var(--primary-light);
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             letter-spacing: 0.02em;
-            margin-block-end: 16px;
+            margin-block-end: 14px;
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 4.6vw, 3.3rem);
+            font-size: clamp(1.95rem, 4.7vw, 3.35rem);
             font-weight: 800;
-            line-height: 1.12;
+            line-height: 1.1;
             letter-spacing: -0.03em;
-            margin-block-end: 14px;
+            margin-block-end: 13px;
         }
 
         .hero h1 .serif-accent {
             font-family: 'Instrument Serif', Georgia, serif;
             font-style: italic;
             font-weight: 400;
-            font-size: 1.08em;
-            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 52%, var(--secondary) 100%);
+            font-size: 1.09em;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 50%, var(--secondary) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -369,15 +371,15 @@
 
         .hero-desc {
             color: var(--text-muted);
-            font-size: clamp(0.92rem, 1.8vw, 1.05rem);
-            max-inline-size: 620px;
+            font-size: clamp(0.9rem, 1.8vw, 1.03rem);
+            max-inline-size: 640px;
             margin-inline: auto;
-            margin-block-end: 26px;
+            margin-block-end: 24px;
         }
 
-        /* Search Bar & Suggestions */
+        /* Command Search Bar */
         .search-wrap {
-            max-inline-size: 680px;
+            max-inline-size: 690px;
             margin-inline: auto;
             position: relative;
         }
@@ -389,7 +391,7 @@
             background: var(--bg-elevated);
             border: 1.5px solid var(--border);
             border-radius: var(--radius-pill);
-            padding: 7px 7px 7px 18px;
+            padding: 6px 6px 6px 18px;
             box-shadow: var(--shadow-card);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -399,10 +401,7 @@
             box-shadow: var(--shadow-glow);
         }
 
-        .search-bar i.fa-search {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-        }
+        .search-bar i.fa-search { color: var(--text-dim); font-size: 0.94rem; }
 
         .search-bar input {
             flex: 1;
@@ -411,17 +410,25 @@
             background: transparent;
             color: var(--text);
             font-family: inherit;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             outline: none;
         }
 
-        .search-bar input::placeholder {
+        .search-bar input::placeholder { color: var(--text-dim); }
+
+        .kbd-hint {
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
             color: var(--text-dim);
+            font-size: 0.7rem;
+            font-weight: 700;
         }
 
         .clear-search-btn {
-            inline-size: 30px;
-            block-size: 30px;
+            inline-size: 28px;
+            block-size: 28px;
             border-radius: 50%;
             border: none;
             background: var(--bg-surface);
@@ -438,7 +445,7 @@
             background: linear-gradient(135deg, var(--primary), #4f46e5);
             color: #fff;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -474,7 +481,7 @@
             background: transparent;
             color: var(--text);
             font-family: inherit;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -484,24 +491,24 @@
 
         .suggestion-item:last-child { border-bottom: none; }
         .suggestion-item:hover { background: var(--bg-surface-hover); }
-        .suggestion-meta { font-size: 0.72rem; color: var(--text-dim); }
+        .suggestion-meta { font-size: 0.71rem; color: var(--text-dim); }
 
         .quick-tags {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 8px;
-            margin-block-start: 16px;
+            margin-block-start: 15px;
         }
 
         .quick-tag {
-            padding: 6px 14px;
+            padding: 6px 13px;
             border-radius: var(--radius-pill);
             border: 1px solid var(--border);
             background: var(--bg-surface);
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.77rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -513,10 +520,35 @@
             color: var(--text);
         }
 
-        /* Continue Reading Banner */
+        /* Executive Feature Highlights Strip */
+        .highlights-row {
+            max-inline-size: 980px;
+            margin: 22px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .highlight-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .highlight-pill i { color: var(--accent); font-size: 0.82rem; }
+
+        /* Continue Reading Card */
         .continue-banner {
             max-inline-size: 1380px;
-            margin: 0 auto 26px;
+            margin: 0 auto 24px;
             padding-inline: 20px;
         }
 
@@ -542,8 +574,8 @@
         }
 
         .continue-thumb {
-            inline-size: 44px;
-            block-size: 62px;
+            inline-size: 46px;
+            block-size: 66px;
             border-radius: 6px;
             overflow: hidden;
             background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -552,7 +584,7 @@
             place-items: center;
             flex-shrink: 0;
             position: relative;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34);
         }
 
         .continue-thumb img {
@@ -569,7 +601,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.71rem;
+            font-size: 0.7rem;
             font-weight: 800;
             color: var(--accent);
             text-transform: uppercase;
@@ -585,19 +617,15 @@
             text-overflow: ellipsis;
         }
 
-        .continue-progress {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-block-start: 2px;
-        }
+        .continue-progress { font-size: 0.78rem; color: var(--text-muted); margin-block-start: 2px; }
 
         .continue-progress-bar {
             margin-block-start: 6px;
             inline-size: 100%;
-            max-inline-size: 240px;
+            max-inline-size: 260px;
             block-size: 4px;
             border-radius: 99px;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             overflow: hidden;
         }
 
@@ -613,7 +641,7 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: #fff;
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -622,11 +650,11 @@
             box-shadow: var(--shadow-glow);
         }
 
-        /* Main Sections & Grids */
+        /* Main Sections */
         .container {
             max-inline-size: 1380px;
             margin-inline: auto;
-            padding: 0 20px 68px;
+            padding: 0 20px 72px;
         }
 
         .section {
@@ -648,9 +676,9 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 1.15rem;
+            font-size: 1.14rem;
             font-weight: 800;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.015em;
         }
 
         .section-badge {
@@ -661,7 +689,7 @@
             color: var(--primary-light);
             display: grid;
             place-items: center;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .section-badge.islamic { background: rgba(16, 185, 129, 0.14); color: var(--green); }
@@ -669,12 +697,7 @@
         .section-badge.popular { background: rgba(236, 72, 153, 0.14); color: var(--secondary); }
         .section-badge.search { background: rgba(6, 182, 212, 0.14); color: var(--accent); }
 
-        .section-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .section-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
         .action-chip {
             display: inline-flex;
@@ -686,7 +709,7 @@
             border: 1px solid var(--border);
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.79rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -705,7 +728,7 @@
             }
         }
 
-        /* Curated Genres */
+        /* Subject Cards */
         .categories-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
@@ -713,7 +736,7 @@
         }
 
         .cat-card {
-            background: var(--bg-elevated);
+            background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 15px 10px;
@@ -730,10 +753,10 @@
             box-shadow: var(--shadow-glow);
         }
 
-        .cat-card .emoji { font-size: 1.48rem; margin-block-end: 6px; }
+        .cat-card .emoji { font-size: 1.46rem; margin-block-end: 6px; }
         .cat-card .name { font-size: 0.8rem; font-weight: 700; }
 
-        /* Books Grid */
+        /* Books Grid & 3D Book Cards */
         .books-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -745,7 +768,7 @@
             display: flex;
             flex-direction: column;
             min-inline-size: 0;
-            background: var(--bg-elevated);
+            background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 10px 10px 0;
@@ -773,7 +796,7 @@
             box-shadow:
                 3px 3px 0 rgba(255, 255, 255, 0.08),
                 5px 5px 0 rgba(0, 0, 0, 0.34),
-                0 10px 22px rgba(0, 0, 0, 0.38);
+                0 10px 22px rgba(0, 0, 0, 0.4);
         }
 
         .book-cover::after {
@@ -785,6 +808,21 @@
             z-index: 2;
             pointer-events: none;
             background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0px, rgba(0, 0, 0, 0.32) 4px, rgba(255, 255, 255, 0.1) 7px, transparent 12px);
+        }
+
+        .card-progress-line {
+            position: absolute;
+            inset-inline: 0;
+            bottom: 0;
+            block-size: 3px;
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .card-progress-line > span {
+            display: block;
+            block-size: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--green));
         }
 
         .generated-cover {
@@ -870,16 +908,12 @@
             pointer-events: none;
         }
 
-        .badge-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .badge-stack { display: flex; flex-direction: column; gap: 4px; }
 
         .mini-badge {
             padding: 3px 8px;
             border-radius: var(--radius-pill);
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             font-weight: 700;
             color: #fff;
             backdrop-filter: blur(8px);
@@ -898,7 +932,7 @@
             color: #cbd5e1;
             display: grid;
             place-items: center;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             cursor: pointer;
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
@@ -915,8 +949,8 @@
             inset-inline: 0;
             bottom: 0;
             z-index: 2;
-            padding: 28px 10px 10px;
-            background: linear-gradient(to top, rgba(7, 10, 18, 0.95) 0%, transparent 100%);
+            padding: 26px 10px 10px;
+            background: linear-gradient(to top, rgba(6, 9, 17, 0.95) 0%, transparent 100%);
             display: flex;
             gap: 6px;
             opacity: 0;
@@ -931,10 +965,7 @@
         }
 
         @media (hover: none) {
-            .book-hover-bar {
-                opacity: 1;
-                transform: none;
-            }
+            .book-hover-bar { opacity: 1; transform: none; }
         }
 
         .hover-read-btn {
@@ -945,7 +976,7 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: #fff;
             font-family: inherit;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -986,9 +1017,8 @@
             text-overflow: ellipsis;
         }
 
-        /* Skeleton Shimmer */
         .shimmer-card {
-            background: var(--bg-elevated);
+            background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 10px 10px 0;
@@ -1014,10 +1044,7 @@
         }
         .shimmer-line.short { inline-size: 62%; margin-block-end: 0; }
 
-        .load-more-wrap {
-            margin-block-start: 26px;
-            text-align: center;
-        }
+        .load-more-wrap { margin-block-start: 26px; text-align: center; }
 
         .empty-state {
             text-align: center;
@@ -1025,10 +1052,34 @@
             color: var(--text-muted);
         }
 
-        .empty-state i {
-            font-size: 2.5rem;
-            opacity: 0.45;
-            margin-block-end: 12px;
+        .empty-state i { font-size: 2.5rem; opacity: 0.45; margin-block-end: 12px; }
+
+        /* Back to top floating button */
+        .back-to-top {
+            position: fixed;
+            bottom: 22px;
+            right: 20px;
+            z-index: 35;
+            inline-size: 40px;
+            block-size: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--primary-light);
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
         }
 
         /* Footer */
@@ -1048,20 +1099,11 @@
             flex-wrap: wrap;
         }
 
-        .footer-brand {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-        }
-
+        .footer-brand { font-size: 0.85rem; color: var(--text-muted); }
         .footer-brand strong { color: var(--text); }
+        .footer-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
-        .footer-links {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        /* Native Dialog Modals */
+        /* Native Dialogs */
         dialog {
             margin: auto;
             border: 1px solid var(--border-strong);
@@ -1076,7 +1118,7 @@
         }
 
         dialog::backdrop {
-            background: rgba(4, 7, 15, 0.76);
+            background: rgba(4, 7, 15, 0.78);
             backdrop-filter: blur(8px);
         }
 
@@ -1088,13 +1130,13 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 16px 20px;
+            padding: 15px 20px;
             background: var(--bg-elevated);
             border-bottom: 1px solid var(--border);
         }
 
         .dialog-header h1 {
-            font-size: 1.05rem;
+            font-size: 1.03rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -1102,8 +1144,8 @@
         }
 
         .dialog-close {
-            inline-size: 34px;
-            block-size: 34px;
+            inline-size: 32px;
+            block-size: 32px;
             border-radius: 50%;
             border: 1px solid var(--border);
             background: var(--bg-surface);
@@ -1122,10 +1164,10 @@
         .dialog-body {
             padding: 20px;
             overflow-y: auto;
-            max-block-size: calc(min(88dvh, 780px) - 67px);
+            max-block-size: calc(min(88dvh, 780px) - 64px);
         }
 
-        /* Right Slide-Over 3-Line Navigation Drawer */
+        /* 3-Line Navigation Drawer */
         dialog.nav-drawer {
             margin: 0 0 0 auto;
             inline-size: min(90vw, 370px);
@@ -1138,7 +1180,7 @@
         }
 
         dialog.nav-drawer .dialog-body {
-            max-block-size: calc(100dvh - 67px);
+            max-block-size: calc(100dvh - 64px);
             padding: 16px 18px 28px;
         }
 
@@ -1175,11 +1217,7 @@
             margin: 16px 4px 8px;
         }
 
-        .drawer-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .drawer-menu { display: flex; flex-direction: column; gap: 6px; }
 
         .drawer-item {
             inline-size: 100%;
@@ -1189,7 +1227,7 @@
             background: var(--bg-surface);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -1205,17 +1243,8 @@
             border-color: var(--border-strong);
         }
 
-        .drawer-item-left {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-        }
-
-        .drawer-item-left i {
-            inline-size: 20px;
-            text-align: center;
-            color: var(--primary-light);
-        }
+        .drawer-item-left { display: flex; align-items: center; gap: 11px; }
+        .drawer-item-left i { inline-size: 20px; text-align: center; color: var(--primary-light); }
 
         .drawer-count {
             min-inline-size: 22px;
@@ -1224,17 +1253,13 @@
             border-radius: var(--radius-pill);
             background: var(--primary-soft);
             color: var(--primary-light);
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 800;
             display: inline-grid;
             place-items: center;
         }
 
-        .drawer-genre-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 7px;
-        }
+        .drawer-genre-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 
         .drawer-genre-btn {
             padding: 9px 10px;
@@ -1258,7 +1283,7 @@
             border-color: var(--border-strong);
         }
 
-        /* Sync Strip & Google Button */
+        /* Sync Strip & Google Login */
         .sync-strip {
             display: flex;
             align-items: center;
@@ -1277,13 +1302,7 @@
             border-color: rgba(16, 185, 129, 0.3);
         }
 
-        .sync-strip-text {
-            font-size: 0.79rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-            flex: 1 1 200px;
-        }
-
+        .sync-strip-text { font-size: 0.79rem; color: var(--text-muted); line-height: 1.45; flex: 1 1 200px; }
         .sync-strip-text strong { color: var(--text); }
 
         .google-login-btn {
@@ -1309,7 +1328,7 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
         }
 
-        /* Account & Library Lists */
+        /* Account & Library Modals */
         .account-profile {
             display: flex;
             align-items: center;
@@ -1348,31 +1367,51 @@
         .account-stat .num { font-size: 1.25rem; font-weight: 800; color: var(--primary-light); }
         .account-stat .lbl { font-size: 0.72rem; color: var(--text-muted); margin-block-start: 2px; }
 
+        .lib-tools-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-block-end: 12px;
+            flex-wrap: wrap;
+        }
+
+        .lib-filter-input {
+            flex: 1;
+            min-inline-size: 150px;
+            padding: 8px 13px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.82rem;
+            outline: none;
+        }
+
+        .lib-filter-input:focus { border-color: var(--primary); }
+
         .lib-tabs {
             display: flex;
             gap: 6px;
-            margin-block-end: 14px;
+            margin-block-end: 12px;
             border-bottom: 1px solid var(--border);
             padding-block-end: 10px;
             flex-wrap: wrap;
         }
 
         .lib-tab {
-            padding: 8px 15px;
+            padding: 7px 14px;
             border-radius: var(--radius-pill);
             border: 1px solid transparent;
             background: var(--bg-surface);
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.81rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
         }
 
-        .lib-tab.active {
-            background: var(--primary);
-            color: #fff;
-        }
+        .lib-tab.active { background: var(--primary); color: #fff; }
 
         .list-item {
             display: flex;
@@ -1394,7 +1433,7 @@
 
         .list-thumb {
             inline-size: 46px;
-            block-size: 64px;
+            block-size: 66px;
             border-radius: 6px;
             background: linear-gradient(135deg, var(--primary), var(--accent));
             overflow: clip;
@@ -1490,11 +1529,7 @@
             gap: 8px;
         }
 
-        .degree-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 10px;
-        }
+        .degree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 
         .degree-card {
             padding: 12px;
@@ -1517,12 +1552,7 @@
             color: var(--text-muted);
         }
 
-        .preview-grid {
-            display: grid;
-            grid-template-columns: 126px 1fr;
-            gap: 18px;
-            align-items: start;
-        }
+        .preview-grid { display: grid; grid-template-columns: 126px 1fr; gap: 18px; align-items: start; }
 
         .preview-cover {
             aspect-ratio: 2 / 3;
@@ -1560,9 +1590,9 @@
             overflow-y: auto;
             margin-block-end: 16px;
         }
-        .preview-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .preview-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        /* Fullscreen Reader Dialog & Slim Top Bar */
+        /* Fullscreen Reader Dialog & Slim Single-Row Bar */
         dialog.reader-dialog {
             inline-size: 100vw;
             max-inline-size: 100vw;
@@ -1630,7 +1660,7 @@
             gap: 4px;
             flex-wrap: nowrap;
             flex-shrink: 0;
-            max-inline-size: 70vw;
+            max-inline-size: 72vw;
             overflow-x: auto;
             scrollbar-width: none;
         }
@@ -1661,7 +1691,7 @@
             cursor: pointer;
             display: grid;
             place-items: center;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             flex-shrink: 0;
             transition: background-color 0.2s ease, transform 0.15s ease;
         }
@@ -1688,22 +1718,28 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
             padding: 8px 14px;
-            background: rgba(15, 23, 42, 0.96);
+            background: rgba(15, 23, 42, 0.97);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .reader-jumpbar input {
-            inline-size: 92px;
-            padding: 6px 10px;
+        .reader-jumpbar input[type="number"] {
+            inline-size: 76px;
+            padding: 5px 8px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             background: rgba(255, 255, 255, 0.08);
             color: #fff;
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             text-align: center;
+        }
+
+        .reader-jumpbar input[type="range"] {
+            inline-size: min(44vw, 220px);
+            accent-color: var(--primary);
         }
 
         .reader-viewport {
@@ -1745,32 +1781,23 @@
             transition: inline-size 0.25s ease;
         }
 
-        .reader-pages {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-        }
+        .reader-pages { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
         .page-card {
             background: #fff;
-            border-radius: 10px;
+            border-radius: 9px;
             overflow: hidden;
             box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
             max-inline-size: 100%;
             transition: inline-size 0.2s ease;
         }
 
-        .page-card img {
-            display: block;
-            inline-size: 100%;
-            block-size: auto;
-        }
+        .page-card img { display: block; inline-size: 100%; block-size: auto; }
 
         .page-caption {
             text-align: center;
-            padding: 7px;
-            font-size: 0.74rem;
+            padding: 6px;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #475569;
             background: #f1f5f9;
@@ -1784,9 +1811,9 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            padding: 10px 14px;
-            background: rgba(9, 13, 24, 0.96);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            background: rgba(8, 12, 22, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .book-end-card {
@@ -1807,23 +1834,21 @@
             transform: translate(-50%, 18px);
             padding: 10px 18px;
             border-radius: var(--radius-pill);
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(15, 23, 42, 0.96);
             color: #fff;
             border: 1px solid var(--border-strong);
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 600;
             opacity: 0;
             pointer-events: none;
             z-index: 99;
             max-inline-size: min(92vw, 440px);
             text-align: center;
+            box-shadow: var(--shadow-card);
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
 
-        .toast.visible {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
+        .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes fadeUp {
@@ -1837,26 +1862,25 @@
 
         @media (max-width: 720px) {
             .header-inner { padding: 10px 14px; }
-            .brand-sub { display: none; }
+            .brand-sub, .kbd-hint { display: none; }
             .search-submit span { display: none; }
+            .highlights-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
             .categories-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .preview-grid { grid-template-columns: 1fr; }
             .preview-cover { max-inline-size: 148px; margin-inline: auto; }
-            .reader-book-title { font-size: 0.8rem; }
+            .reader-book-title { font-size: 0.78rem; }
         }
     </style>
 </head>
 <body>
     <div class="ambient-bg" aria-hidden="true"></div>
 
-    <!-- Clean Uncluttered Top Bar -->
+    <!-- Clean Uncluttered Header -->
     <header class="site-header">
         <div class="header-inner">
             <button type="button" class="brand" onclick="goHome()">
-                <div class="brand-mark">
-                    <img src="./favicon.png" alt="Boighor">
-                </div>
+                <div class="brand-mark"><img src="./favicon.png" alt="Boighor"></div>
                 <div class="brand-text">
                     <span class="brand-title">Boighor</span>
                     <span class="brand-sub">Curated Digital Library • Nabiul Hasan</span>
@@ -1864,7 +1888,7 @@
             </button>
 
             <div class="header-controls">
-                <button type="button" class="auth-chip" id="authNavBtn" onclick="handleAuthButtonClick()" title="Sign in with Google to save everything in your account">
+                <button type="button" class="auth-chip" id="authNavBtn" onclick="handleAuthButtonClick()" title="Sign in with Google to keep everything saved permanently">
                     <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.49 0-.72-.06-1.41-.19-2.08H12z"/>
                         <path fill="#4285F4" d="M21.8 12.18c0-.72-.06-1.41-.19-2.08H12v3.9h5.5a4.7 4.7 0 0 1-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.39z"/>
@@ -1889,22 +1913,21 @@
 
     <div class="editorial-strip">
         <p>
-            <span>Open Knowledge, Refined Reading — <strong>Boighor</strong> is free and distraction-free.</span>
-            <span class="sync-status-tag" id="stripCloudTag"><i class="fas fa-cloud"></i> Sync with Google</span>
+            <span>Open Knowledge, Thoughtful Design — <strong>Boighor</strong> is free and distraction-free.</span>
+            <span class="sync-status-tag" id="stripCloudTag"><i class="fas fa-cloud"></i> Google Sync</span>
         </p>
     </div>
 
     <section class="hero" id="hero">
-        <div class="hero-eyebrow">
-            <i class="fas fa-sparkles"></i> Curated Open Library • Zero Ads
-        </div>
+        <div class="hero-eyebrow"><i class="fas fa-sparkles"></i> Curated Open Library • Persistent Google Sync</div>
         <h1>Every Great Book, <span class="serif-accent">Thoughtfully Arranged</span></h1>
-        <p class="hero-desc">Explore thousands of works across world literature, Islamic heritage, science, and Bengali classics—with instant page resume saved directly to your Google account.</p>
+        <p class="hero-desc">Discover thousands of timeless titles across world literature, Islamic heritage, science, and Bengali classics—with instant fullscreen reading, one-click PDF export, and permanent Google sync.</p>
 
         <div class="search-wrap">
             <div class="search-bar">
                 <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Search titles, authors, or subjects (e.g. Humayun, Quran, Python)..." autocomplete="off">
+                <input type="text" id="searchInput" placeholder="Search titles, authors, or topics (e.g. Humayun, Quran, Python)..." autocomplete="off">
+                <span class="kbd-hint">/</span>
                 <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" onclick="clearSearchInput()" title="Clear search">
                     <i class="fas fa-times"></i>
                 </button>
@@ -1922,6 +1945,13 @@
             <button type="button" class="quick-tag" onclick="quickSearch('sherlock holmes', 'Sherlock Holmes')">Sherlock Holmes</button>
             <button type="button" class="quick-tag" onclick="quickSearch('bengali novel', 'Bengali Fiction')">Bengali Fiction</button>
             <button type="button" class="quick-tag" onclick="quickSearch('python programming', 'Computer Science')">Computer Science</button>
+        </div>
+
+        <div class="highlights-row">
+            <div class="highlight-pill"><i class="fas fa-expand"></i> Auto-Fullscreen Reader</div>
+            <div class="highlight-pill"><i class="fas fa-file-pdf"></i> 1-Click PDF Download</div>
+            <div class="highlight-pill"><i class="fas fa-cloud"></i> Persistent Google Sync</div>
+            <div class="highlight-pill"><i class="fas fa-bookmark"></i> Exact Page Resume</div>
         </div>
     </section>
 
@@ -1996,20 +2026,24 @@
             <div class="empty-state hidden" id="noResults">
                 <i class="fas fa-search"></i>
                 <h3>No matching books found</h3>
-                <p>Try a broader keyword, author name, or subject.</p>
+                <p>Try a different title, author, or subject keyword.</p>
             </div>
         </section>
     </main>
 
+    <button type="button" class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <strong>Boighor</strong> — Crafted with care by <strong>Nabiul Hasan</strong> • Built for open reading &amp; lifelong learning.
+                <strong>Boighor</strong> — Crafted with precision by <strong>Nabiul Hasan</strong> • Built for open reading &amp; lifelong learning.
             </div>
             <div class="footer-links">
                 <button type="button" class="action-chip" onclick="openLibraryModal('favorites')"><i class="fas fa-heart"></i> Favorites</button>
                 <button type="button" class="action-chip" onclick="openLibraryModal('history')"><i class="fas fa-history"></i> History</button>
-                <button type="button" class="action-chip" onclick="openLibraryModal('offline')"><i class="fas fa-download"></i> Offline</button>
+                <button type="button" class="action-chip" onclick="openLibraryModal('offline')"><i class="fas fa-bookmark"></i> Offline</button>
                 <button type="button" class="action-chip" onclick="openAboutModal()"><i class="fas fa-user"></i> Developer</button>
             </div>
         </div>
@@ -2035,7 +2069,7 @@
                     <span class="drawer-count" id="drawerFavCount">0</span>
                 </button>
                 <button type="button" class="drawer-item" onclick="closeDialog('navDrawer'); openLibraryModal('offline');">
-                    <span class="drawer-item-left"><i class="fas fa-download" style="color:var(--green);"></i> Offline Library</span>
+                    <span class="drawer-item-left"><i class="fas fa-bookmark" style="color:var(--green);"></i> Offline Cache</span>
                     <span class="drawer-count" id="drawerOfflineCount">0</span>
                 </button>
             </div>
@@ -2085,6 +2119,9 @@
                 <button type="button" class="lib-tab" data-tab="history" onclick="switchLibraryTab('history')">History</button>
                 <button type="button" class="lib-tab" data-tab="favorites" onclick="switchLibraryTab('favorites')">Favorites</button>
                 <button type="button" class="lib-tab" data-tab="offline" onclick="switchLibraryTab('offline')">Offline</button>
+            </div>
+            <div class="lib-tools-row">
+                <input type="search" id="libFilterInput" class="lib-filter-input" placeholder="Filter saved books..." oninput="renderLibraryTab()">
             </div>
             <div id="libraryList"></div>
         </div>
@@ -2159,7 +2196,7 @@
         </div>
     </dialog>
 
-    <!-- Fullscreen Book Reader Dialog -->
+    <!-- Auto-Fullscreen Book Reader Dialog with Slim Single-Row Bar -->
     <dialog id="readerDialog" class="reader-dialog" aria-labelledby="readerTitle">
         <div class="reader-topbar">
             <div class="reader-left">
@@ -2203,8 +2240,9 @@
             <div class="reader-progress-fill" id="readerProgressFill"></div>
         </div>
         <div class="reader-jumpbar hidden" id="readerJumpBar">
-            <label for="jumpPageInput" style="font-size:0.8rem;color:#cbd5e1;">Go to page:</label>
-            <input type="number" id="jumpPageInput" min="1" placeholder="1" onkeydown="if(event.key==='Enter')submitJumpPage()">
+            <label for="jumpPageInput" style="font-size:0.78rem;color:#cbd5e1;">Page:</label>
+            <input type="range" id="jumpPageRange" min="1" value="1" oninput="document.getElementById('jumpPageInput').value=this.value">
+            <input type="number" id="jumpPageInput" min="1" placeholder="1" oninput="document.getElementById('jumpPageRange').value=this.value" onkeydown="if(event.key==='Enter')submitJumpPage()">
             <button type="button" class="action-chip active" onclick="submitJumpPage()">Go</button>
             <button type="button" class="action-chip" onclick="toggleJumpBar(false)">Cancel</button>
         </div>
@@ -2228,6 +2266,7 @@
 
     <script>
         const LIBRARY_API = 'https://archive.org';
+        const PDF_PROXY_URL = 'https://boighor-pdf.nabiulwap.workers.dev';
         const READABLE_FILTER = 'mediatype:texts AND format:("Single Page Processed JP2 ZIP") AND format:("JPEG Thumb") AND -access-restricted-item:true';
         const READABLE_FILTER_BROAD = 'mediatype:texts AND format:("Single Page Processed JP2 ZIP") AND -access-restricted-item:true';
         const STORAGE_KEYS = {
@@ -2239,7 +2278,8 @@
             THEME: 'boighor_theme',
             RECENT_SEARCHES: 'boighor_recent_searches',
             SHELF_POOL: 'boighor_shelf_pool_v3',
-            SEEN_IDS: 'boighor_seen_ids_v3'
+            SEEN_IDS: 'boighor_seen_ids_v3',
+            USER_CACHE: 'boighor_user_profile_v1'
         };
 
         const BOOK_PALETTES = [
@@ -2350,7 +2390,7 @@
             if (dlg && dlg.open) dlg.close();
         }
 
-        // ==================== STORAGE ====================
+        // ==================== STORAGE & INSTANT AUTH UI HYDRATION ====================
         function getFromStorage(key, fallback = {}) {
             try {
                 const raw = localStorage.getItem(key);
@@ -2368,12 +2408,47 @@
             }
         }
 
+        function getCachedUser() {
+            const u = getFromStorage(STORAGE_KEYS.USER_CACHE, null);
+            return u && u.uid ? u : null;
+        }
+
+        function getActiveUser() {
+            return window.boighorCloud?.currentUser || getCachedUser();
+        }
+
+        function paintAuthChips(user) {
+            const btn = document.getElementById('authNavBtn');
+            const tag = document.getElementById('stripCloudTag');
+            if (btn) {
+                if (user) {
+                    const firstName = (user.displayName || user.email || 'Account').split(' ')[0];
+                    const avatar = user.photoURL || './favicon.png';
+                    btn.classList.add('signed-in');
+                    btn.title = `${user.displayName || user.email} — Saved in Google`;
+                    btn.innerHTML = `
+                        <img class="auth-avatar" src="${escapeAttr(avatar)}" alt="" referrerpolicy="no-referrer">
+                        <span class="auth-label">${escapeHtml(firstName)}</span>
+                    `;
+                } else {
+                    btn.classList.remove('signed-in');
+                    btn.title = 'Sign in with Google to save everything permanently';
+                    btn.innerHTML = `${GOOGLE_G_SVG}<span class="auth-label">Sign in</span>`;
+                }
+            }
+            if (tag) {
+                tag.innerHTML = user
+                    ? `<i class="fas fa-check-circle" style="color:var(--green);"></i> Saved to ${escapeHtml(user.email || 'Google')}`
+                    : `<i class="fas fa-cloud"></i> Google Sync`;
+            }
+        }
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
             toast.classList.add('visible');
             clearTimeout(showToast._t);
-            showToast._t = setTimeout(() => toast.classList.remove('visible'), 2600);
+            showToast._t = setTimeout(() => toast.classList.remove('visible'), 2700);
         }
 
         // ==================== THEME ====================
@@ -2472,7 +2547,7 @@
             }
         }
 
-        function buildCoverMarkup(bookId, title, author, isPriority = false) {
+        function buildCoverMarkup(bookId, title, author, isPriority = false, pct = 0) {
             const [c1, c2] = getPalette(bookId + title);
             const safeTitle = escapeHtml(title);
             const safeAuthor = escapeHtml(author);
@@ -2488,10 +2563,11 @@
                 <img src="${coverSrc}" alt="${safeTitle}" loading="${loadingAttr}" decoding="async"${priorityAttr}
                      onload="handleCoverLoad(this)"
                      onerror="handleCoverError(this)">
+                ${pct > 0 ? `<div class="card-progress-line"><span style="inline-size:${Math.min(100, pct)}%"></span></div>` : ''}
             `;
         }
 
-        // ==================== LIBRARY & GOOGLE PERSISTENCE ====================
+        // ==================== LIBRARY & GOOGLE SYNC ====================
         function saveReadingProgress(bookId, page, totalPages, immediateCloud = false) {
             const safePage = Math.max(1, Math.min(50000, Math.round(page || 1)));
             const safeTotal = Math.max(safePage, Math.min(50000, Math.round(totalPages || knownTotalPages || safePage)));
@@ -2561,9 +2637,9 @@
             if (window.boighorCloud?.syncFavorite) {
                 window.boighorCloud.syncFavorite(bookId, { title, author, isFavorite: added, favTimestamp: now });
             }
-            const signedIn = !!window.boighorCloud?.currentUser;
+            const signedIn = !!getActiveUser();
             showToast(added
-                ? (signedIn ? 'Saved to Favorites & synced to Google ❤️' : 'Added to Favorites ❤️')
+                ? (signedIn ? 'Saved to Google Favorites ❤️' : 'Added to Favorites ❤️')
                 : 'Removed from Favorites');
             return added;
         }
@@ -2599,7 +2675,7 @@
             const prog = getReadingProgress(latest.id);
             const pct = prog && prog.totalPages ? Math.round((prog.page / prog.totalPages) * 100) : 0;
             const thumbSrc = `${LIBRARY_API}/download/${encodeURIComponent(latest.id)}/__ia_thumb.jpg`;
-            const signedIn = !!window.boighorCloud?.currentUser;
+            const signedIn = !!getActiveUser();
 
             banner.innerHTML = `
                 <div class="continue-card">
@@ -2619,7 +2695,7 @@
                         </div>
                     </div>
                     <button type="button" class="continue-btn" onclick="openBookById('${escapeAttr(latest.id)}')">
-                        <i class="fas fa-play"></i> Resume
+                        <i class="fas fa-play"></i> Resume${prog ? ` p.${prog.page}` : ''}
                     </button>
                 </div>
             `;
@@ -2776,9 +2852,7 @@
                         const data = await queryCatalog(keyword, { rows: 24, page, sort, filter });
                         addDocs(data.response?.docs || []);
                         if (collected.size >= 12) break;
-                    } catch {
-                        // Try next fallback
-                    }
+                    } catch {}
                 }
             }
 
@@ -2991,20 +3065,20 @@
                 card.innerHTML = `
                     <div class="book-badges">
                         <div class="badge-stack">
-                            ${progress ? `<span class="mini-badge progress">${pct}% Read</span>` : ''}
-                            ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> Offline</span>` : ''}
+                            ${progress ? `<span class="mini-badge progress">p.${progress.page}</span>` : ''}
+                            ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-bookmark"></i> Offline</span>` : ''}
                         </div>
                         <button type="button" class="fav-toggle ${isFav ? 'active' : ''}" aria-label="Favorite" onclick="event.stopPropagation(); handleCardFav('${escapeAttr(bookId)}', this)">
                             <i class="fas fa-heart"></i>
                         </button>
                     </div>
                     <div class="book-cover">
-                        ${buildCoverMarkup(bookId, title, author, prioritizeCovers && idx < 6)}
+                        ${buildCoverMarkup(bookId, title, author, prioritizeCovers && idx < 6, pct)}
                         <div class="book-hover-bar">
                             <button type="button" class="hover-read-btn" onclick="event.stopPropagation(); openBookById('${escapeAttr(bookId)}')">
-                                ${progress ? 'Resume' : 'Read Now'}
+                                ${progress ? `Resume p.${progress.page}` : 'Read Now'}
                             </button>
-                            <button type="button" class="hover-info-btn" title="Book details" onclick="event.stopPropagation(); openPreviewModal('${escapeAttr(bookId)}')">
+                            <button type="button" class="hover-info-btn" title="Book details & PDF" onclick="event.stopPropagation(); openPreviewModal('${escapeAttr(bookId)}')">
                                 <i class="fas fa-info"></i>
                             </button>
                         </div>
@@ -3027,9 +3101,49 @@
             btn.classList.toggle('active', active);
         }
 
-        // ==================== BOOK PREVIEW MODAL ====================
+        // ==================== BOOK PREVIEW MODAL (WITH 1-CLICK PDF) ====================
+        async function triggerPdfDownloadForBook(bookId, bookTitle, btnEl = null) {
+            if (!bookId) return;
+            if (btnEl?.classList.contains('pdf-busy')) return;
+            const origHtml = btnEl?.innerHTML;
+            if (btnEl) {
+                btnEl.classList.add('pdf-busy');
+                btnEl.innerHTML = '<i class="fas fa-spinner"></i>' + (btnEl.classList.contains('action-chip') ? ' Preparing PDF...' : '');
+            }
+            showToast('Preparing PDF download...');
+
+            try {
+                const checkUrl = `${PDF_PROXY_URL}/?id=${encodeURIComponent(bookId)}&title=${encodeURIComponent(bookTitle)}&mode=check`;
+                const res = await fetch(checkUrl);
+                const data = res.ok ? await res.json() : { ok: false };
+
+                if (data?.ok) {
+                    const sizeMb = data.size ? ` (${(data.size / (1024 * 1024)).toFixed(1)} MB)` : '';
+                    const dlUrl = `${PDF_PROXY_URL}/?id=${encodeURIComponent(bookId)}&title=${encodeURIComponent(bookTitle)}&file=${encodeURIComponent(data.name || '')}`;
+                    const a = document.createElement('a');
+                    a.href = dlUrl;
+                    a.download = `${bookTitle}.pdf`;
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => a.remove(), 1200);
+                    showToast(`Downloading PDF${sizeMb}...`);
+                    return true;
+                }
+                return false;
+            } catch {
+                return false;
+            } finally {
+                if (btnEl && origHtml !== undefined) {
+                    btnEl.classList.remove('pdf-busy');
+                    btnEl.innerHTML = origHtml;
+                }
+            }
+        }
+
         async function openPreviewModal(bookId) {
             const cached = bookCache.get(bookId) || { id: bookId, title: 'Book', author: 'Unknown Author' };
+            const prog = getReadingProgress(bookId);
             const body = document.getElementById('previewBody');
             body.innerHTML = `
                 <div class="preview-grid">
@@ -3041,14 +3155,18 @@
                             ${cached.year ? `<span class="preview-pill"><i class="fas fa-calendar"></i> ${escapeHtml(cached.year)}</span>` : ''}
                             ${cached.imagecount ? `<span class="preview-pill"><i class="fas fa-file-alt"></i> ${cached.imagecount} pages</span>` : ''}
                             ${cached.downloads ? `<span class="preview-pill"><i class="fas fa-book-reader"></i> ${Number(cached.downloads).toLocaleString('en-US')} reads</span>` : ''}
+                            ${prog ? `<span class="preview-pill" style="color:var(--green);border-color:rgba(16,185,129,0.35);"><i class="fas fa-bookmark"></i> Resumes p.${prog.page}</span>` : ''}
                         </div>
                         <div class="preview-desc" id="previewDesc">Loading book summary...</div>
                         <div class="preview-actions">
                             <button type="button" class="continue-btn" onclick="closeDialog('previewDialog'); openBookById('${escapeAttr(bookId)}')">
-                                <i class="fas fa-book-open"></i> Read Book
+                                <i class="fas fa-book-open"></i> ${prog ? `Resume p.${prog.page}` : 'Read Book'}
+                            </button>
+                            <button type="button" class="action-chip" onclick="triggerPdfDownloadForBook('${escapeAttr(bookId)}', '${escapeAttr(cached.title)}', this)">
+                                <i class="fas fa-download"></i> Download PDF
                             </button>
                             <button type="button" class="action-chip" onclick="handleCardFav('${escapeAttr(bookId)}', this)">
-                                <i class="fas fa-heart"></i> Save Favorite
+                                <i class="fas fa-heart"></i> Favorite
                             </button>
                         </div>
                     </div>
@@ -3061,7 +3179,7 @@
                 const meta = await res.json();
                 const descEl = document.getElementById('previewDesc');
                 if (descEl) {
-                    const desc = cleanText(meta.metadata?.description, 'No summary available for this title. Click "Read Book" to begin reading immediately.');
+                    const desc = cleanText(meta.metadata?.description, 'No summary available for this title. Click "Read Book" to start reading in fullscreen.');
                     descEl.textContent = desc.replace(/<[^>]+>/g, ' ').trim();
                 }
                 const pills = document.getElementById('previewPills');
@@ -3070,24 +3188,11 @@
                 }
             } catch {
                 const descEl = document.getElementById('previewDesc');
-                if (descEl) descEl.textContent = 'Click "Read Book" to open the reader.';
+                if (descEl) descEl.textContent = 'Click "Read Book" to open the fullscreen reader.';
             }
         }
 
-        // ==================== FULLSCREEN BOOK READER ====================
-        function openBookById(bookId) {
-            const cached = bookCache.get(bookId);
-            if (cached) {
-                openBook(bookId, cached.title, cached.author, cached.imagecount || 0);
-                return;
-            }
-            const historyItem = getFromStorage(STORAGE_KEYS.HISTORY)[bookId] || getFromStorage(STORAGE_KEYS.FAVORITES)[bookId];
-            const prog = getReadingProgress(bookId);
-            openBook(bookId, historyItem?.title || 'Book', historyItem?.author || 'Unknown Author', prog?.totalPages || 0);
-        }
-
-        const PDF_PROXY_URL = 'https://boighor-pdf.nabiulwap.workers.dev';
-
+        // ==================== AUTO-FULLSCREEN READER & PDF EXPORT ====================
         function enterReaderFullscreen() {
             const dlg = document.getElementById('readerDialog');
             if (!dlg || document.fullscreenElement) return;
@@ -3125,6 +3230,17 @@
             btn.classList.toggle('active', isFs);
             btn.innerHTML = isFs ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
         });
+
+        function openBookById(bookId) {
+            const cached = bookCache.get(bookId);
+            if (cached) {
+                openBook(bookId, cached.title, cached.author, cached.imagecount || 0);
+                return;
+            }
+            const historyItem = getFromStorage(STORAGE_KEYS.HISTORY)[bookId] || getFromStorage(STORAGE_KEYS.FAVORITES)[bookId];
+            const prog = getReadingProgress(bookId);
+            openBook(bookId, historyItem?.title || 'Book', historyItem?.author || 'Unknown Author', prog?.totalPages || 0);
+        }
 
         async function openBook(bookId, title, author, hintPages = 0) {
             if (isBookLoading) return;
@@ -3477,44 +3593,10 @@
         async function downloadBookPdf() {
             if (!currentBookId) return;
             const btn = document.getElementById('pdfDownloadBtn');
-            if (btn?.classList.contains('pdf-busy')) return;
-            const bookId = currentBookId;
-            const bookTitle = currentBookTitle || 'Boighor_Book';
-
-            if (btn) {
-                btn.classList.add('pdf-busy');
-                btn.innerHTML = '<i class="fas fa-spinner"></i>';
-            }
-            showToast('Preparing PDF download...');
-
-            try {
-                const checkUrl = `${PDF_PROXY_URL}/?id=${encodeURIComponent(bookId)}&title=${encodeURIComponent(bookTitle)}&mode=check`;
-                const res = await fetch(checkUrl);
-                const data = res.ok ? await res.json() : { ok: false };
-
-                if (data?.ok) {
-                    const sizeMb = data.size ? ` (${(data.size / (1024 * 1024)).toFixed(1)} MB)` : '';
-                    const dlUrl = `${PDF_PROXY_URL}/?id=${encodeURIComponent(bookId)}&title=${encodeURIComponent(bookTitle)}&file=${encodeURIComponent(data.name || '')}`;
-                    const a = document.createElement('a');
-                    a.href = dlUrl;
-                    a.download = `${bookTitle}.pdf`;
-                    a.style.display = 'none';
-                    document.body.appendChild(a);
-                    a.click();
-                    setTimeout(() => a.remove(), 1200);
-                    showToast(`Downloading PDF${sizeMb}...`);
-                } else {
-                    showToast('Standalone PDF unavailable — saving pages offline instead');
-                    await saveForOffline();
-                }
-            } catch {
-                showToast('Network issue starting PDF — saving pages offline instead');
+            const ok = await triggerPdfDownloadForBook(currentBookId, currentBookTitle || 'Boighor_Book', btn);
+            if (!ok) {
+                showToast('Standalone PDF unavailable — saving pages offline instead');
                 await saveForOffline();
-            } finally {
-                if (btn) {
-                    btn.classList.remove('pdf-busy');
-                    btn.innerHTML = '<i class="fas fa-download"></i>';
-                }
             }
         }
 
@@ -3574,7 +3656,7 @@
             document.getElementById('singlePageControls').classList.toggle('hidden', readerMode !== 'single');
             updateReaderButtons();
             updateReaderVisibilityByMode();
-            showToast(readerMode === 'single' ? 'Single-Page Mode' : 'Continuous Scroll Mode');
+            showToast(readerMode === 'single' ? 'Single-Page Mode (swipe left/right)' : 'Continuous Scroll Mode');
         }
 
         function updateReaderVisibilityByMode() {
@@ -3625,12 +3707,16 @@
         function toggleJumpBar(show) {
             const bar = document.getElementById('readerJumpBar');
             const input = document.getElementById('jumpPageInput');
+            const range = document.getElementById('jumpPageRange');
             if (!bar) return;
             const shouldShow = show === undefined ? bar.classList.contains('hidden') : show;
             bar.classList.toggle('hidden', !shouldShow);
             if (shouldShow && input) {
-                input.max = String(totalLoadedPages || 1);
-                input.value = String(currentReadingPage || 1);
+                const maxVal = String(totalLoadedPages || 1);
+                const curVal = String(currentReadingPage || 1);
+                input.max = maxVal;
+                input.value = curVal;
+                if (range) { range.max = maxVal; range.value = curVal; }
                 input.focus();
                 input.select();
             }
@@ -3692,7 +3778,8 @@
             currentBookId = null;
         }
 
-        document.getElementById('readerBody').addEventListener('scroll', function () {
+        const readerBodyEl = document.getElementById('readerBody');
+        readerBodyEl.addEventListener('scroll', function () {
             if (readerMode !== 'scroll') return;
             const cards = document.querySelectorAll('#pagesContainer .page-card');
             const mid = this.getBoundingClientRect().top + this.clientHeight * 0.35;
@@ -3711,9 +3798,26 @@
             }
         });
 
+        let touchStartX = 0;
+        let touchStartY = 0;
+        readerBodyEl.addEventListener('touchstart', (e) => {
+            if (readerMode !== 'single' || e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        readerBodyEl.addEventListener('touchend', (e) => {
+            if (readerMode !== 'single' || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                stepSinglePage(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
         // ==================== NAVIGATION DRAWER, ACCOUNT & LIBRARY ====================
         function handleAuthButtonClick() {
-            if (window.boighorCloud?.currentUser) {
+            if (getActiveUser()) {
                 openAccountModal();
             } else if (window.boighorCloud?.signIn) {
                 window.boighorCloud.signIn();
@@ -3725,7 +3829,7 @@
         function renderDrawerAccount() {
             const box = document.getElementById('drawerAccountBox');
             if (!box) return;
-            const user = window.boighorCloud?.currentUser;
+            const user = getActiveUser();
             if (user) {
                 const photo = user.photoURL || './favicon.png';
                 box.innerHTML = `
@@ -3735,7 +3839,7 @@
                             <div style="font-weight:800;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(user.displayName || 'Reader')}</div>
                             <div style="font-size:0.74rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(user.email || '')}</div>
                             <div style="font-size:0.7rem;color:var(--green);font-weight:700;margin-block-start:2px;">
-                                <i class="fas fa-check-circle"></i> Everything saved in Google
+                                <i class="fas fa-check-circle"></i> Persistent Google Sync On
                             </div>
                         </div>
                     </div>
@@ -3752,7 +3856,7 @@
                 box.innerHTML = `
                     <div style="font-size:0.86rem;font-weight:800;margin-block-end:4px;">Save Your Library in Google</div>
                     <div style="font-size:0.76rem;color:var(--text-muted);margin-block-end:12px;line-height:1.45;">
-                        Sign in once with Google to permanently save all favorites, reading history, and exact page progress across every device.
+                        Sign in once with Google to stay logged in permanently and sync all favorites, reading history, and exact page bookmarks.
                     </div>
                     <button type="button" class="google-login-btn" style="inline-size:100%;" onclick="closeDialog('navDrawer'); window.boighorCloud?.signIn?.();">
                         ${GOOGLE_G_SVG} Continue with Google
@@ -3770,13 +3874,13 @@
         function renderLibrarySyncStrip() {
             const strip = document.getElementById('librarySyncStrip');
             if (!strip) return;
-            const user = window.boighorCloud?.currentUser;
+            const user = getActiveUser();
             if (user) {
                 strip.innerHTML = `
                     <div class="sync-strip synced">
                         <div class="sync-strip-text">
-                            <i class="fas fa-cloud-check" style="color: var(--green);"></i>
-                            <strong>${escapeHtml(user.displayName || user.email || 'Google Account')}</strong> — Reading history, favorites &amp; page bookmarks are saved to Google.
+                            <i class="fas fa-check-circle" style="color: var(--green);"></i>
+                            <strong>${escapeHtml(user.displayName || user.email || 'Google Account')}</strong> — History, favorites &amp; page progress are permanently synced with Google.
                         </div>
                         <button type="button" class="action-chip" onclick="closeDialog('libraryDialog'); openAccountModal();">Account</button>
                     </div>
@@ -3785,7 +3889,7 @@
                 strip.innerHTML = `
                     <div class="sync-strip">
                         <div class="sync-strip-text">
-                            <strong>Google Sync Inactive</strong> — Sign in with one click so your favorites, history, and exact reading page always stay backed up in Google.
+                            <strong>Google Sync Inactive</strong> — Sign in once with Google so every book &amp; page stays saved forever.
                         </div>
                         <button type="button" class="google-login-btn" onclick="window.boighorCloud?.signIn?.()">
                             ${GOOGLE_G_SVG} Sign in with Google
@@ -3796,16 +3900,18 @@
         }
 
         function openAccountModal() {
-            const user = window.boighorCloud?.currentUser;
+            const user = getActiveUser();
             if (!user) {
                 handleAuthButtonClick();
                 return;
             }
             const body = document.getElementById('accountBody');
-            const hCount = Object.keys(getFromStorage(STORAGE_KEYS.HISTORY)).length;
-            const fCount = Object.keys(getFromStorage(STORAGE_KEYS.FAVORITES)).length;
-            const pCount = Object.keys(getFromStorage(STORAGE_KEYS.PROGRESS)).length;
+            const historyObj = getFromStorage(STORAGE_KEYS.HISTORY);
+            const favObj = getFromStorage(STORAGE_KEYS.FAVORITES);
+            const progObj = getFromStorage(STORAGE_KEYS.PROGRESS);
+            const totalPagesRead = Object.values(progObj).reduce((acc, p) => acc + (p?.page || 0), 0);
             const photo = user.photoURL || './favicon.png';
+
             body.innerHTML = `
                 <div class="account-profile">
                     <img src="${escapeAttr(photo)}" alt="${escapeAttr(user.displayName || 'User')}" referrerpolicy="no-referrer">
@@ -3813,17 +3919,17 @@
                         <div style="font-size:1.05rem;font-weight:800;">${escapeHtml(user.displayName || 'Reader')}</div>
                         <div style="font-size:0.82rem;color:var(--text-muted);word-break:break-word;">${escapeHtml(user.email || '')}</div>
                         <div style="margin-block-start:6px;font-size:0.74rem;color:var(--green);font-weight:700;">
-                            <i class="fas fa-check-circle"></i> Real-time Google Cloud Sync active
+                            <i class="fas fa-check-circle"></i> Persistent Google Session &amp; Real-time Sync
                         </div>
                     </div>
                 </div>
                 <div class="account-stats">
-                    <div class="account-stat"><div class="num">${hCount}</div><div class="lbl">Books Read</div></div>
-                    <div class="account-stat"><div class="num">${fCount}</div><div class="lbl">Favorites</div></div>
-                    <div class="account-stat"><div class="num">${pCount}</div><div class="lbl">Bookmarks</div></div>
+                    <div class="account-stat"><div class="num">${Object.keys(historyObj).length}</div><div class="lbl">Books Read</div></div>
+                    <div class="account-stat"><div class="num">${Object.keys(favObj).length}</div><div class="lbl">Favorites</div></div>
+                    <div class="account-stat"><div class="num">${totalPagesRead}</div><div class="lbl">Pages Tracked</div></div>
                 </div>
                 <p style="font-size:0.81rem;color:var(--text-muted);margin-block-end:16px;line-height:1.55;">
-                    Everything you read or favorite is automatically stored in your Google Cloud library (separate from your Google Drive storage). Sign in from any browser to resume from your exact page.
+                    You stay signed in automatically across visits. Everything you read or favorite is saved directly to your Google Cloud library (separate from your Google Drive storage).
                 </p>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                     <button type="button" class="continue-btn" onclick="window.boighorCloud?.syncNow?.()">
@@ -3845,17 +3951,32 @@
                 if (favBtn) favBtn.classList.toggle('active', isFavorite(bookId));
                 const stack = card.querySelector('.badge-stack');
                 const prog = getReadingProgress(bookId);
+                const pct = prog && prog.totalPages ? Math.round((prog.page / prog.totalPages) * 100) : 0;
                 if (stack) {
                     const isOffline = isOfflineAvailable(bookId);
-                    const pct = prog && prog.totalPages ? Math.round((prog.page / prog.totalPages) * 100) : 0;
                     stack.innerHTML = `
-                        ${prog ? `<span class="mini-badge progress">${pct}% Read</span>` : ''}
-                        ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-download"></i> Offline</span>` : ''}
+                        ${prog ? `<span class="mini-badge progress">p.${prog.page}</span>` : ''}
+                        ${isOffline ? `<span class="mini-badge offline"><i class="fas fa-bookmark"></i> Offline</span>` : ''}
                     `;
+                }
+                const cov = card.querySelector('.book-cover');
+                if (cov) {
+                    let bar = cov.querySelector('.card-progress-line');
+                    if (pct > 0) {
+                        if (!bar) {
+                            bar = document.createElement('div');
+                            bar.className = 'card-progress-line';
+                            bar.innerHTML = '<span></span>';
+                            cov.appendChild(bar);
+                        }
+                        bar.querySelector('span').style.inlineSize = `${Math.min(100, pct)}%`;
+                    } else if (bar) {
+                        bar.remove();
+                    }
                 }
                 const hoverBtn = card.querySelector('.hover-read-btn');
                 if (hoverBtn) {
-                    hoverBtn.textContent = prog ? 'Resume' : 'Read Now';
+                    hoverBtn.textContent = prog ? `Resume p.${prog.page}` : 'Read Now';
                 }
             });
             if (currentBookId) updateReaderButtons();
@@ -3877,6 +3998,8 @@
 
         function openLibraryModal(tab = 'history') {
             renderLibrarySyncStrip();
+            const fInput = document.getElementById('libFilterInput');
+            if (fInput) fInput.value = '';
             switchLibraryTab(tab);
             openDialog('libraryDialog');
         }
@@ -3891,21 +4014,29 @@
 
         function renderLibraryTab() {
             const listEl = document.getElementById('libraryList');
+            const filterText = (document.getElementById('libFilterInput')?.value || '').trim().toLowerCase();
             const keyMap = {
                 history: STORAGE_KEYS.HISTORY,
                 favorites: STORAGE_KEYS.FAVORITES,
                 offline: STORAGE_KEYS.OFFLINE
             };
             const emptyMap = {
-                history: { icon: 'fa-history', title: 'No reading history yet', desc: 'Books you open will automatically appear here and sync to Google.' },
+                history: { icon: 'fa-history', title: 'No reading history yet', desc: 'Books you open will appear here and sync automatically to Google.' },
                 favorites: { icon: 'fa-heart', title: 'No favorite books yet', desc: 'Tap the heart icon on any book to save it to your Google favorites.' },
-                offline: { icon: 'fa-download', title: 'No offline books saved', desc: 'Use the download button inside the reader to cache pages for offline reading.' }
+                offline: { icon: 'fa-bookmark', title: 'No offline books saved', desc: 'Use the bookmark icon inside the reader to cache pages offline.' }
             };
 
-            const items = getSortedList(keyMap[currentLibraryTab]);
+            let items = getSortedList(keyMap[currentLibraryTab]);
+            if (filterText) {
+                items = items.filter((b) =>
+                    (b.title || '').toLowerCase().includes(filterText) ||
+                    (b.author || '').toLowerCase().includes(filterText)
+                );
+            }
+
             if (!items.length) {
                 const em = emptyMap[currentLibraryTab];
-                listEl.innerHTML = `<div class="empty-state"><i class="fas ${em.icon}"></i><h3>${em.title}</h3><p>${em.desc}</p></div>`;
+                listEl.innerHTML = `<div class="empty-state"><i class="fas ${em.icon}"></i><h3>${filterText ? 'No matching saved books' : em.title}</h3><p>${filterText ? 'Try clearing your filter.' : em.desc}</p></div>`;
                 return;
             }
 
@@ -4010,13 +4141,24 @@
             }
         });
 
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (btn) btn.classList.toggle('visible', window.scrollY > 420);
+        }, { passive: true });
+
         document.addEventListener('keydown', (e) => {
-            if (!document.getElementById('readerDialog').open) return;
-            if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomIn(); }
-            if (e.key === '-') { e.preventDefault(); zoomOut(); }
-            if (readerMode === 'single') {
-                if (e.key === 'ArrowRight') stepSinglePage(1);
-                if (e.key === 'ArrowLeft') stepSinglePage(-1);
+            if (document.getElementById('readerDialog').open) {
+                if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomIn(); }
+                if (e.key === '-') { e.preventDefault(); zoomOut(); }
+                if (readerMode === 'single') {
+                    if (e.key === 'ArrowRight') stepSinglePage(1);
+                    if (e.key === 'ArrowLeft') stepSinglePage(-1);
+                }
+                return;
+            }
+            if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && !document.querySelector('dialog[open]')) {
+                e.preventDefault();
+                searchInputEl.focus();
             }
         });
 
@@ -4048,6 +4190,7 @@
 
         // ==================== INIT ====================
         initTheme();
+        paintAuthChips(getCachedUser());
         updateBadges();
         renderContinueBanner();
         loadShelf('islamic');
@@ -4058,7 +4201,11 @@
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
         import {
-            getAuth,
+            initializeAuth,
+            indexedDBLocalPersistence,
+            browserLocalPersistence,
+            browserPopupRedirectResolver,
+            setPersistence,
             GoogleAuthProvider,
             signInWithPopup,
             signInWithRedirect,
@@ -4087,10 +4234,12 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        const auth = initializeAuth(app, {
+            persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+            popupRedirectResolver: browserPopupRedirectResolver
+        });
         const db = getFirestore(app);
         const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
 
         let libraryUnsubscribe = null;
         let pendingProgressTimers = new Map();
@@ -4114,32 +4263,6 @@
             if (typeof fields.totalPages === 'number') payload.totalPages = Math.max(1, Math.min(50000, Math.round(fields.totalPages)));
             if (typeof fields.progressTimestamp === 'number' && fields.progressTimestamp >= 0) payload.progressTimestamp = Math.floor(fields.progressTimestamp);
             return payload;
-        }
-
-        function updateAuthUI(user) {
-            const btn = document.getElementById('authNavBtn');
-            const tag = document.getElementById('stripCloudTag');
-            if (btn) {
-                if (user) {
-                    const firstName = (user.displayName || user.email || 'Account').split(' ')[0];
-                    const avatar = user.photoURL || './favicon.png';
-                    btn.classList.add('signed-in');
-                    btn.title = `${user.displayName || user.email} — Saved in Google`;
-                    btn.innerHTML = `
-                        <img class="auth-avatar" src="${escapeAttr(avatar)}" alt="" referrerpolicy="no-referrer">
-                        <span class="auth-label">${escapeHtml(firstName)}</span>
-                    `;
-                } else {
-                    btn.classList.remove('signed-in');
-                    btn.title = 'Sign in with Google to save everything in your account';
-                    btn.innerHTML = `${GOOGLE_G_SVG}<span class="auth-label">Sign in</span>`;
-                }
-            }
-            if (tag) {
-                tag.innerHTML = user
-                    ? `<i class="fas fa-check-circle" style="color:var(--green);"></i> Saved to ${escapeHtml(user.email || 'Google')}`
-                    : `<i class="fas fa-cloud"></i> Sync with Google`;
-            }
         }
 
         function applyCloudLibraryToLocal(cloudMap) {
@@ -4347,9 +4470,14 @@
             currentUser: null,
             async signIn() {
                 try {
+                    try {
+                        await setPersistence(auth, indexedDBLocalPersistence);
+                    } catch {
+                        await setPersistence(auth, browserLocalPersistence).catch(() => {});
+                    }
                     const res = await signInWithPopup(auth, provider);
                     if (res?.user) {
-                        showToast('Signed in — restoring your Google library...');
+                        showToast('Signed in permanently with Google — syncing library...');
                     }
                 } catch (err) {
                     if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
@@ -4362,12 +4490,14 @@
             },
             async signOut() {
                 detachListeners();
+                localStorage.removeItem(STORAGE_KEYS.USER_CACHE);
                 await firebaseSignOut(auth);
                 localStorage.removeItem(STORAGE_KEYS.HISTORY);
                 localStorage.removeItem(STORAGE_KEYS.FAVORITES);
                 localStorage.removeItem(STORAGE_KEYS.FAV_REMOVED);
                 localStorage.removeItem(STORAGE_KEYS.PROGRESS);
                 localStorage.removeItem(STORAGE_KEYS.RECENT_SEARCHES);
+                paintAuthChips(null);
                 refreshAllLibraryViews();
                 showToast('Signed out cleanly');
             },
@@ -4394,7 +4524,7 @@
                     const t = setTimeout(() => {
                         pendingProgressTimers.delete(bookId);
                         writeBookDoc(bookId, fields);
-                    }, 600);
+                    }, 550);
                     pendingProgressTimers.set(bookId, t);
                 }
             },
@@ -4434,22 +4564,27 @@
 
         onAuthStateChanged(auth, async (user) => {
             window.boighorCloud.currentUser = user;
-            updateAuthUI(user);
-            renderDrawerAccount();
-            renderLibrarySyncStrip();
             if (user) {
+                saveToStorage(STORAGE_KEYS.USER_CACHE, {
+                    uid: user.uid,
+                    displayName: user.displayName || '',
+                    email: user.email || '',
+                    photoURL: user.photoURL || ''
+                });
+                paintAuthChips(user);
+                renderDrawerAccount();
+                renderLibrarySyncStrip();
                 await hydrateAndSubscribe(user);
-                if (!sessionStorage.getItem('boighor_welcomed_' + user.uid)) {
-                    sessionStorage.setItem('boighor_welcomed_' + user.uid, '1');
-                    showToast(`Welcome back, ${user.displayName || 'Reader'} — Google library synced`);
-                }
             } else {
-                detachListeners();
-                refreshAllLibraryViews();
+                await auth.authStateReady().catch(() => {});
+                if (!auth.currentUser) {
+                    localStorage.removeItem(STORAGE_KEYS.USER_CACHE);
+                    paintAuthChips(null);
+                    detachListeners();
+                    refreshAllLibraryViews();
+                }
             }
         });
-
-        updateAuthUI(auth.currentUser);
     </script>
 </body>
 </html>
