@@ -182,7 +182,10 @@ async function syncFromFirestore() {
             const overrideStr = ttJson.fields?.overrideJson?.stringValue;
             if (overrideStr) {
               prayerDb = JSON.parse(overrideStr);
-              updateDatesAndClock();
+              window._cloudPrayerDbApplied = true;
+              renderPosterTable();
+              const calSel = document.getElementById("calendarMonthSelect");
+              if (calSel && calSel.value) renderAnnualCalendar(calSel.value);
             }
           }
         } catch {}
@@ -504,7 +507,8 @@ async function boot() {
   // Load 365-day database.json from GitHub
   try {
     const dbRes = await fetch("database.json");
-    prayerDb = await dbRes.json();
+    const defaultDb = await dbRes.json();
+    if (!window._cloudPrayerDbApplied) prayerDb = defaultDb;
     const calSel = document.getElementById("calMonthSelect");
     const curMonth = String(new Date().getMonth() + 1);
     calSel.innerHTML = Object.keys(prayerDb.months).sort((a, b) => Number(a) - Number(b)).map((m) =>
