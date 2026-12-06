@@ -134,11 +134,37 @@ function updateDatesAndClock() {
   const wd = weekdaysBn[now.getDay()];
   const gregStr = `${toBn(now.getDate())} ${monthsBn[now.getMonth()]} ${toBn(now.getFullYear())} খ্রিষ্টাব্দ`;
 
+function getBengaliHijriDate(date) {
+  const HIJRI_MONTHS_BN = [
+    "মহররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি",
+    "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান",
+    "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"
+  ];
+  const day = date.getDate();
+  const month = date.getMonth() + 1;
+  const year = date.getFullYear();
+  let m = month;
+  let y = year;
+  if (m < 3) { y -= 1; m += 12; }
+  const a = Math.floor(y / 100);
+  let b = 2 - a + Math.floor(a / 4);
+  if (y < 1583) b = 0;
+  const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + b - 1524;
+  const z = jd - 1948440 + 10632;
+  const n = Math.floor((z - 1) / 10631);
+  const z2 = z - 10631 * n + 354;
+  const j = (Math.floor((10985 - z2) / 5316)) * (Math.floor((50 * z2) / 17719)) + (Math.floor(z2 / 5670)) * (Math.floor((43 * z2) / 15238));
+  const z3 = z2 - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+  const hMonth = Math.floor((24 * z3) / 709);
+  const hDay = z3 - Math.floor((709 * hMonth) / 24);
+  const hYear = 30 * n + j - 30;
+  return `${toBn(hDay)} ${HIJRI_MONTHS_BN[hMonth - 1] || ""} ${toBn(hYear)} হিজরী`;
+}
+
   let hijriStr = "";
   try {
     const adjDate = new Date(now.getTime() + calendarAdjustment * 86400000);
-    const hijriFmt = new Intl.DateTimeFormat("bn-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" });
-    hijriStr = hijriFmt.format(adjDate) + " হিজরী";
+    hijriStr = getBengaliHijriDate(adjDate);
   } catch {
     hijriStr = "";
   }
