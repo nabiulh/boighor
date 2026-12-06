@@ -3,11 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boighor — Curated Digital Library | Nabiul Hasan</title>
-    <meta name="description" content="Boighor is a modern, distraction-free digital library offering world literature, Islamic classics, science, and Bengali works with persistent Google Cloud sync and one-click PDF downloads.">
+    <title>Boighor — Curated Digital Library | Nabiul Hasan (nabiul.in)</title>
+    <meta name="description" content="Boighor (nabiul.in) is a modern, distraction-free digital library by Nabiul Hasan offering Bengali literature, Islamic classics, Quran Tafsir, science, and world books with online reading and one-click PDF downloads.">
+    <meta name="keywords" content="Boighor, nabiul.in, Nabiul Hasan, Bangla books PDF, Bengali literature online, Islamic books Bangla, Quran Tafsir Bangla, Humayun Ahmed, Rabindranath Tagore, free digital library">
     <meta name="author" content="Nabiul Hasan">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#060911">
+    <link rel="canonical" href="https://nabiul.in/">
     <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Boighor — nabiul.in">
+    <meta property="og:title" content="Boighor — Curated Digital Library | Nabiul Hasan">
+    <meta property="og:description" content="Read and download Bengali literature, Islamic classics, science, and world books free online at Boighor (nabiul.in).">
+    <meta property="og:url" content="https://nabiul.in/">
+    <meta property="og:image" content="https://nabiul.in/favicon.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="bn_BD">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Boighor — Curated Digital Library | Nabiul Hasan">
+    <meta name="twitter:description" content="Read and download Bengali literature, Islamic classics, science, and world books free online at Boighor (nabiul.in).">
+    <meta name="twitter:image" content="https://nabiul.in/favicon.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://nabiul.in/#website",
+          "url": "https://nabiul.in/",
+          "name": "Boighor",
+          "alternateName": ["Boighor Digital Library", "nabiul.in", "বইঘর"],
+          "description": "Curated digital library offering Bengali literature, Islamic heritage, science, and world classics with online reading and PDF downloads.",
+          "inLanguage": ["en", "bn"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://nabiul.in/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Library",
+          "@id": "https://nabiul.in/#library",
+          "name": "Boighor Digital Library",
+          "url": "https://nabiul.in/",
+          "logo": "https://nabiul.in/favicon.png",
+          "founder": {
+            "@type": "Person",
+            "name": "Nabiul Hasan",
+            "url": "https://nabiul.in/"
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="dns-prefetch" href="https://archive.org">
     <link rel="preconnect" href="https://archive.org" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2078,6 +2136,7 @@
                 <strong>Boighor</strong> — Crafted with precision by <strong>Nabiul Hasan</strong> • Built for open reading &amp; lifelong learning.
             </div>
             <div class="footer-links">
+                <a href="./books/" class="action-chip" style="text-decoration:none;"><i class="fas fa-book"></i> Book Catalog</a>
                 <button type="button" class="action-chip" onclick="openLibraryModal('favorites')"><i class="fas fa-heart"></i> Favorites</button>
                 <button type="button" class="action-chip" onclick="openLibraryModal('history')"><i class="fas fa-history"></i> History</button>
                 <button type="button" class="action-chip" onclick="openLibraryModal('offline')"><i class="fas fa-bookmark"></i> Offline</button>
@@ -4524,6 +4583,18 @@
         loadShelf('islamic');
         loadShelf('bangla');
         loadShelf('featured');
+
+        // Deep-link support for SEO pages & Google SearchAction (?book=... or ?q=...)
+        (function handleDeepLinks() {
+            const params = new URLSearchParams(window.location.search);
+            const bookParam = params.get('book');
+            const queryParam = params.get('q');
+            if (bookParam) {
+                openBook(bookParam, params.get('title') || 'Book', params.get('author') || 'Unknown Author', 0);
+            } else if (queryParam) {
+                quickSearch(queryParam, queryParam);
+            }
+        })();
     </script>
 
     <script type="module">
