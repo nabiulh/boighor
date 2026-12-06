@@ -84,8 +84,8 @@ function getTodaySchedule() {
   const rows = [
     { name: "ফজর", start: slots[0], end: slots[1], startMin: parseSlotMinutes(slots[0], false), endMin: parseSlotMinutes(slots[1], false) },
     { name: "ইশরাক", start: slots[2], end: slots[3], startMin: parseSlotMinutes(slots[2], false), endMin: parseSlotMinutes(slots[3], false) },
-    { name: "জোয়াল", start: slots[4], end: slots[5], startMin: parseSlotMinutes(slots[4], false), endMin: parseSlotMinutes(slots[5], true) },
-    { name: "যোহর", start: slots[5], end: slots[6], startMin: parseSlotMinutes(slots[5], true), endMin: parseSlotMinutes(slots[6], true) },
+    { name: "জোয়াল", start: slots[4], end: slots[5], startMin: parseSlotMinutes(slots[4], false), endMin: parseSlotMinutes(slots[5], false) },
+    { name: "যোহর", start: slots[5], end: slots[6], startMin: parseSlotMinutes(slots[5], false), endMin: parseSlotMinutes(slots[6], true) },
     { name: "আসর", start: slots[6], end: slots[7], startMin: parseSlotMinutes(slots[6], true), endMin: parseSlotMinutes(slots[7], true) },
     { name: "মাগরিব", start: slots[8], end: slots[9], startMin: parseSlotMinutes(slots[8], true), endMin: parseSlotMinutes(slots[9], true) },
     { name: "ঈশা", start: slots[9], end: "= =", startMin: parseSlotMinutes(slots[9], true), endMin: parseSlotMinutes(slots[10], true) },
@@ -163,7 +163,7 @@ function getBengaliHijriDate(date) {
 
   let hijriStr = "";
   try {
-    const adjDate = new Date(now.getTime() + calendarAdjustment * 86400000);
+    const adjDate = new Date(now.getTime() + (calendarAdjustment + 2) * 86400000);
     hijriStr = getBengaliHijriDate(adjDate);
   } catch {
     hijriStr = "";
