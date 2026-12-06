@@ -169,8 +169,32 @@ function getBengaliHijriDate(date) {
     hijriStr = "";
   }
 
+function getBanglaCalendarDate(date) {
+  const BANGLA_MONTHS = [
+    "বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন",
+    "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"
+  ];
+  const gDay = date.getDate();
+  const gMonth = date.getMonth() + 1;
+  const gYear = date.getFullYear();
+  const isLeap = (gYear % 4 === 0 && gYear % 100 !== 0) || (gYear % 400 === 0);
+  const startOfBanglaYear = new Date(gYear, 3, 14);
+  let bYear = gYear - 593;
+  if (date < startOfBanglaYear) bYear -= 1;
+  const monthDays = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, isLeap ? 30 : 29, 30];
+  const refStart = new Date(date < startOfBanglaYear ? gYear - 1 : gYear, 3, 14);
+  let diffDays = Math.floor((new Date(gYear, gMonth - 1, gDay) - refStart) / 86400000);
+  let bMonthIdx = 0;
+  while (bMonthIdx < 11 && diffDays >= monthDays[bMonthIdx]) {
+    diffDays -= monthDays[bMonthIdx];
+    bMonthIdx++;
+  }
+  const bDay = diffDays + 1;
+  return `${toBn(bDay)} ${BANGLA_MONTHS[bMonthIdx]} ${toBn(bYear)} বঙ্গাব্দ`;
+}
+
   document.getElementById("dateLine1").textContent = hijriStr ? `আজ ${wd}। ${hijriStr}।` : `আজ ${wd}।`;
-  document.getElementById("dateLine2").textContent = `${gregStr}।`;
+  document.getElementById("dateLine2").textContent = `${gregStr} • ${getBanglaCalendarDate(now)}।`;
 
   const hrs = now.getHours();
   const ampm = hrs >= 12 ? "PM" : "AM";
