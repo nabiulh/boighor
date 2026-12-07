@@ -282,6 +282,7 @@ function renderSitemap(allBooks) {
   const urls = [
     { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${SITE_URL}/books/`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE_URL}/namaztime/`, priority: '0.9', changefreq: 'daily' },
     ...allBooks.map((b) => ({
       loc: `${SITE_URL}/books/${b.slug}.html`,
       priority: '0.8',
